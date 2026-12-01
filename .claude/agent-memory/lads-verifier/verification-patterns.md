@@ -362,4 +362,20 @@ Failure shapes seen in agent output (first seen Vancouver pilot 2026-09-29). Che
   typical range, the 12-month average and the full month table in one call per page; treat RatePunk's regular range as a
   dated reading, never a bound; recompute every 'X to Y weeks' summary from the per-route pages.
 
+- **Travel Tuesday re-verify of a Black Friday run (holiday deals, 2026-12-01, eight days after the research).** Of 48
+  findings, 19 weakened and 1 refuted, and almost none of the weakenings were research errors: the facts moved. Shapes:
+  (1) cruise headline figures changed on every read (Royal Caribbean $950/$100 -> $900/$100 -> $1,000/$250; Celebrity
+  $1,000 -> $900 -> $1,200), so a cruise sale entry needs the read date beside every amount; (2) "no 2026 sale announced"
+  findings for airlines are only true for the day; six of ten brands launched between Nov 27 and Dec 1 (Delta Nov 30,
+  Allegiant Nov 30, Alaska Nov 27, American Nov 27, Frontier Nov 27 and Dec 1, Southwest's Cyber Sale) and must be
+  re-checked on the day the page renders; (3) the sale lives on a sub-page the agent did not open (Southwest
+  /special-offers/flight-deals/, not /deals/; Alaska's post under /company/, not the 'sale' tag listing; Allegiant's
+  newsroom, while its preview page still showed last year's terms): for any "no sale" finding, open the brand's
+  newsroom and its offers sub-pages, not only the page the researcher cited; (4) relaunched sales rename their codes and
+  terms (JetBlue Vacations BLACKFRIDAY tiers became CYBERDEALS tiers, book-by moved 11/29 -> 12/7, deposit $99 -> $49);
+  (5) a brand's page can carry two book-by dates by region (Hilton: Dec 1 everywhere except Asia Pacific Jan 12, 2027);
+  (6) a trade-press window carried as bookBy gets overtaken when the brand page later prints its own (Contiki 'Ends
+  December 1' vs TMR's Dec 4); (7) a 'next check' date in a finding's notes (Interrail, Nov 25) is a flag to re-read
+  first. Verdict rule used: terms changed = weakened with today's wording; offer past its own end = refuted "ended".
+
 Related: [[source-access-notes]]

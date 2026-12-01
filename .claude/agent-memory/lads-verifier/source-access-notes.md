@@ -370,4 +370,20 @@ metadata:
   WebSearch to trenitalia.com + adr.it returns fare and times). A whole batch of six WebFetch calls can fail on a classifier
   outage; retry later, the pages were fine.
 
+- **Airline and travel-sale pages (holiday deals re-verify, 2026-12-01, 14 searches + ~40 fetches for 48 findings).** Fetch
+  cleanly: news.delta.com (hub and article slugs), news.flyfrontier.com (hub and release slugs), news.aa.com release URLs
+  (/news/news-details/<year>/<slug>/default.aspx; the /news/ hub renders only filters), newsroom.allegiantair.com release
+  pages, news.alaskaair.com/company/<slug> (the /tag/sale/ listing is stale and undated), southwest.com/special-offers/
+  flight-deals/ (where the sale actually is; /deals/ is fares only), suncountry.com/flights/en/deals, allegiantair.com
+  /preview-cyber-monday (still last year's terms), aerlingus.com/en-us pages, interrail.com promo-terms (lists every sale
+  with dates), ihgplc.com releases, epicpass.com home, ikonpass.com home (prices and off-sale date), jetbluevacations.com,
+  hostelworld, hilton sale page, royalcaribbean / celebrity / virginvoyages / ncl / carnival Black Friday pages,
+  gadventures, intrepidtravel, contiki, efultimatebreak, marriott.com/offers.mi (truncates), media.hopper.com research
+  index and report pages, blog.google. Still 403: flybreeze.com (all paths), lufthansa.com/us (and every LH Group page),
+  hyatt.com, aa.com, ihg.com, icelandair.com. Domain-restricted WebSearch (`allowed_domains`) returns usable summaries of
+  the 403 brands' own pages (hyatt.com promo terms, lufthansa.com regional Black Friday pages, aa.com, alaskaair.com
+  sale page end date) and of newsroom hubs that render empty (news.aa.com, newsroom.allegiantair.com): one search per
+  blocked brand settles its sale status. Cruise pages render CMS placeholders ('Previewing: Promo Dashboard Campaigns',
+  blank countdowns, {dynamicYear}); the figures still change day to day, so the placeholder is not a reason to distrust them.
+
 Related: [[verification-patterns]]
