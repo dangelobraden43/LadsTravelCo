@@ -133,7 +133,7 @@ export default defineConfig({
       hostname: 'https://ladstravel.com',
       dynamicRoutes: [
         '/',
-        '/global', '/outdoors', '/bucket-list', '/local',
+        '/global', '/outdoors', '/bucket-list', '/local', '/2027',
         '/dublin', '/rome', '/spain', '/australia', '/iceland', '/prague', '/vienna',
         '/munich', '/poland', '/michigan',
         '/peru',
@@ -149,7 +149,7 @@ export default defineConfig({
       changefreq: 'weekly',
       priority: {
         '/': 1.0,
-        '/global': 0.9, '/outdoors': 0.9, '/bucket-list': 0.9, '/local': 0.9,
+        '/global': 0.9, '/outdoors': 0.9, '/bucket-list': 0.9, '/local': 0.9, '/2027': 0.9,
         '/dublin': 0.9, '/rome': 0.9, '/spain': 0.9,
         '/australia': 0.8, '/iceland': 0.8, '/prague': 0.8, '/vienna': 0.8,
         '/munich': 0.7, '/poland': 0.7,

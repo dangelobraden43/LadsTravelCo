@@ -1,5 +1,5 @@
 # THE LADS TRAVEL CO. — CLAUDE.md
-## Last Updated: November 10, 2026 (the Parks Map is /outdoors; /deals and markets refreshed; agents on Fable 5.2)
+## Last Updated: December 1, 2026 (SHIPPED: the 3D /local with its landmark layer and researched fares, the /bucket-list calendar, /2027, the deals refresh, the "free" pass; feature/local-3d merged to main; the Nov 10 ship before it)
 > Sept 29: trimmed 3,005 → ~1,700 lines. Old session logs and shipped queues moved
 > verbatim to **`docs/history.md`** (a record, never a work order); their durable
 > rules are distilled in **`HARD-WON LESSONS`** below.
@@ -43,20 +43,19 @@ Canonical total: **227 places · 14 validated cities · 11 countries · 4 contin
   serves. Then **`THE SEPTEMBER 8 QUEUE`**, which is the live work order, and
   `THE NEW FRAMEWORK AGENDA` behind it. **`THE OCTOBER VISION` sets next month.**
 Peru completed. Ford started May 18.
-LIVE: **`/local` IS THE MAP** (graduated Sept 2, 2026). Full MIDWEST canvas
-  (MN·WI·MI·IL·IN·OH + the Ontario shore) as the page hero, under the banner
-  identity **"Good Brews · Good Views · Good News"**. Indexed, in nav, with a
-  companion list beside it. **83 markers: 25 gold validated · 58 copper
-  candidates**, plus 14 validated-but-unplaceable spots named in the list only.
+🟢 **`/local`, `/bucket-list` AND `/2027` SHIPPED December 1, 2026** (`feature/local-3d` merged to `main`
+  in the same push as this record; read `git log` for the merge hash). `/local` is the Midwest as a 3D
+  relief model, an **information page with no walked/researched split**: each city leads with its
+  best-known places ordered by Wikipedia coverage read from Wikidata; dated events from venues' own
+  calendars; 18 airports proven on Wikidata by IATA code with researched fare ranges from the four
+  gateways; 16 model cities, runways and a plane on approach from OpenStreetMap. `/bucket-list` is a
+  2027 calendar of verified trips and `/2027` the full-year schedule on the same data. Every count is
+  derived from `src/data/localIndex.js`, `src/data/bucketList.js`, `src/data/localFares.js` and
+  `src/data/localLandmarks.js`. See the **NOVEMBER 22 – DECEMBER 1**, **NOVEMBER 17** and
+  **NOVEMBER 11–16** records. The Sept 2 SVG map (`GoodNews.jsx`) and the `/outdoors` phone fix both
+  rode in this merge; `fix/outdoors-phone-title` was deleted as a duplicate.
   ⛔ **`/good-news` is RETIRED** — it permanently redirects to `/local`. Do not
   re-add its route or its rewrite.
-  ✅ **SHIPPED TO PRODUCTION** (`f9af4b7`, merged from `feature/travel-windows`).
-  `/local` carries **113 places** (16 Good Views across all six states) plus
-  **THE LIVE PULSE** — 58 sourced events at 9 venues with a This Weekend filter
-  — and Golfweek's cited top-20 golf slate. Every framework gained a **"When to
-  Go"** section; Dublin/Spain gained **Flight Intelligence**. The branch/
-  production split that used to be described here is GONE: both figures are now
-  the same figure.
 🟣 **PERU IS MERGED, LIVE AND INDEXED.** ✅ Shipped Sept 8 (`2446f94`), `noindex`
   lifted, in the sitemap at 0.9, and registered in `canonical.js` on Sept 16.
   ⛔ **The old "built but not merged" record in `THE PERU STANDARD-SETTER` below
@@ -278,6 +277,287 @@ own branch** (see Parallel Agent Workflow at the foot of this file), never in th
 shared checkout someone else is serving localhost from.
 
 ---
+
+## 🟢 NOVEMBER 22 – DECEMBER 1, 2026 — THE `/local` LANDMARK LAYER, THE FARES RUN, `/2027`, THE DEALS REFRESH, THE "FREE" PASS (merged to `main` Dec 1 with this record)
+
+Brady, Nov 22, after reviewing the reworked page: keep going on `/local` "research forward"; add landmarks and
+animations around airports, stadiums and concert venues "where we can show the most information"; act as a
+design engineer; side task: improvement passes on all frameworks. Brainstormed in chat and in the visual
+companion: he chose **"Model city"** (B) over survey marks or a lit night map, and for airports **researched
+fares to six destinations (Dublin, Rome, Barcelona, Prague, Munich, Sydney) as a gateway to the intake**.
+Spec: `docs/superpowers/specs/2026-11-22-local-landmarks-design.md`. Read `git log` for the branch tip.
+
+1. **The landmark layer** (`tools/build-local-landmarks.mjs` → `src/data/localLandmarks.js` +
+   `public/local/build/<hub>.json`; rendering in `LocalMap.jsx`: `CityBuild`, `Runways`, `Planes`,
+   `AirportLabels`):
+   - **Airports by proof, not by name:** each of 18 airports is the Wikidata entity whose P238 equals the IATA
+     code (a search hit without that property is rejected; Green Bay and South Bend needed alternate search
+     names). Coordinates P625, passengers P3872 with year. Four gateways carry fares (ORD, DTW, MSP, GRR);
+     every other airport points at its nearest gateway. Airports are a layer ("Airports") and a ring mark;
+     the IATA chip sits above the ring (gateways always, all airports when flying in).
+   - **Model cities from OpenStreetMap:** for each hub, the centre is the member with the most neighbours
+     within 2 km (never typed); buildings within 800–1,100 m are read from Overpass with `height` or
+     `building:levels` (a building with neither is drawn at 12 m and marked `d:1`); venues by their
+     `wikidata` tag; runways by `aeroway=runway` around the airport's own coordinate. Simplified
+     (Douglas–Peucker 2 m, ≥150 m²), stored in metres from the centre, lazy-loaded on fly-in, merged into one
+     extruded geometry that rises on arrival and sinks on leaving; a plane loops an approach to each gateway.
+     **Scale is stated:** footprints ×11, heights ×28 ("enlarged like a souvenir model"); OSM credited under
+     "How this page is built". 14 hub models built; two small hubs the servers refused (East Lansing,
+     Duluth, both born when airports joined their clusters) are skipped until a re-run.
+   - ⚠️ Overpass and Wikidata both rate-limit a burst: the tool caches every response under
+     `internal/research/landmarks-cache/`, backs off on 429, tries a second Overpass mirror, and skips a hub
+     rather than die (`LANDMARK_FAST=1` for a quick re-run). The index imports the tool's output, so the
+     tool writes a stub first on a fresh checkout.
+   - **Verified on the real GPU through headless Chrome** (`--use-angle=d3d11`), because the Playwright MCP
+     browser disconnected mid-session and the software renderer cannot draw a merged city in time: home view,
+     the Chicago fly-in (city on its plinth, ORD and MDW runways, chips), the O'Hare card with six fare rows.
+2. **The fares run** `internal/research/midwest-fares/2026-11-22T11-05/` — four `lads-flights` parts (ORD,
+   DTW, MSP, GRR; 58 · 61 · 53 · 38 findings) → `tools/build-local-fares.mjs` → `src/data/localFares.js`:
+   per gateway and destination the whole-year and low/shoulder/peak **ranges** (the span of two aggregators'
+   published medians, named at each end), routing, flight time, booking window, arrival note, cautions;
+   sentences about the research process and any sentence with a money amount are stripped; a point price in a
+   fare-range claim throws. **24 rows on the cards, every one re-read by the verifier (Dec 1): 215
+   findings, 190 confirmed · 24 weakened · 0 refuted · 1 unverifiable.** The weakened shape worth
+   knowing: RatePunk's "Regular price" line is live and moves daily while its tables stay stamped, so it
+   never bounds a published band; a weakened range now takes the verifier's bounds in the build tool.
+   What the run says a founder should know: no Google Flights, BTS
+   or airline fare data was reachable, so every band is KAYAK + RatePunk history and says so; Delta's DTW–DUB
+   summer 2027 is not filed yet; MSP–DUB is Delta-only and now runs through winter; GRR is one-stop everywhere.
+   The flights agents stalled on the watchdog whenever they batched 10+ fetches: **three fetches per step,
+   write the file first** is now in their memory and in every dispatch prompt.
+3. **Side task, the quality pass:** a Playwright audit of 23 routes at 1440 and 390 (scratchpad `audit.mjs`)
+   found no overflow, no broken images, one h1 per page (the homepage reads 0 only when the lazy hero has
+   not mounted yet), and the two 404s on every page are the `_vercel` analytics scripts in local preview.
+   Real items: **about 140 uses of "free" across nine framework files** (the Sept 29 backlog) — a
+   general-purpose agent is doing the line-by-line pass under the rules in that backlog note (names, free
+   time, founder voice and third-party offers untouched); **`/deals` was overdue** (2026 sales last read Nov
+   10, and the page hides a sale not re-checked within a week once the watch window opens Nov 20) — run
+   `internal/research/holiday-deals-2026/2026-11-23T13-10/` (two `lads-deals-savings` parts, 21 + 27
+   findings; verifier Dec 1: 48 verdicts, 28 confirmed · 19 weakened · 1 refuted (Ikon's code ended)).
+   **`/deals` now carries 21 2026 sales, every one re-read on the brand's own page on Travel Tuesday**
+   (`LIVE_CHECKED_ON` Dec 1, watch window to Dec 15): Southwest, Delta, Allegiant, Alaska+Hawaiian,
+   American, JetBlue Vacations, Lufthansa Group (U.S. eligibility unconfirmed, says so), Hostelworld,
+   Hilton, IHG, Hyatt, Royal Caribbean, Celebrity, Virgin Voyages, Norwegian, Carnival, G Adventures,
+   Intrepid, Contiki, EF Ultimate Break, Interrail. Cruise headline figures moved on every one of four
+   reads, so each cruise line carries its read date in the fine print. ⚠️ Next re-read Dec 3–4 (several
+   book-by dates land Dec 1–4) and again before Dec 15. The agents stalled whenever they batched
+   fetches; "three fetches per step, write the file first" is in their memory. The bucket list no longer
+   prints "coming soon" even when quoting a box office.
+4. **The 2027 calendar as a paid product:** three directions were put to Brady in the companion (a Year
+   Planner, a Trip Windows subscription, per-trip guides); **no pick yet**. What IS built (Dec 1, Brady:
+   *"the full 2027 travel schedule that includes all of the best events"*): **`/2027`**
+   (`src/Schedule2027Page.jsx` + `.css`, route, rewrite, sitemap 0.9), the public foundation any of the three
+   sits on: every verified 2027 trip from `bucketList.js` as a year at a glance (twelve month columns of
+   chips coloured by kind, each a jump to its card), **"Planned end to end"** (not a ranking: every trip
+   that lands inside a framework we have, 45 today), then month by month with the shared `TripCard`
+   (`src/trips.jsx`, also used by `/bucket-list`) and, on a trip in a city the fares run covers, a
+   **Midwest fare window** line derived from `localFares.js` (the span of the gateways' whole-year ranges,
+   the widest published booking window, the cheapest months the histories agree on; never a quote).
+   The "free" pass also stripped "the page carries/prints…" process sentences from the bucket data.
+   Verified headless at 1440 and 390: 172 trips in 2027, 8 fare lines, no overflow.
+
+**Shipped Dec 1 on Brady's "do a master review, make any polishing finishes then ship".** The master
+review was a fresh audit of all 24 routes at 1440 and 390 on the final build (see the Dec 1 line in
+SESSION START STATE). Also in the ship, from Brady's last two notes: **`/global` lists Peru now and not
+Poland** (its hand-typed list had carried Poland with a "we've been" line and never Peru; Peru's card
+uses the Machu Picchu hero through `CloudImage`), and the one real "free" the audit found on `/peru`
+was rewritten. **Open for Brady:** (a) **the Poland ruling** — he said "we haven't been", yet
+`canonical.js` still carries Krakow as a validated gold pin and `poland.js` contributes 15 of the 227
+counted places; demoting it to researched moves the site totals (227 → 212, 14 → 13 cities) and is a
+founder ruling, not a page edit, so nothing in the counts changed today; (b) **San Juan and Costa
+Rica frameworks next** ("at some point", Dec 1; both are on the November slate with their data banked);
+(c) pick the 2027 product direction; (d) re-read `/deals` Dec 3–4 and before Dec 15; (e) the Playwright
+MCP browser needs `/mcp` to reconnect for real-Chrome checks.
+
+## 🟢 NOVEMBER 17, 2026 — `/local` REJECTED AND REWORKED, THE BLACK MAP, THE `/bucket-list` CALENDAR, THE BUSINESS OVERVIEW (merged to `main` Dec 1)
+
+Brady reviewed the Nov 16 preview and rejected it: *"the 3d map doesnt really work its rendering black
+also the focus should be mostly just the concrete top recommendations and the verbage used should be
+fixed and cleaner"*, then *"lets abandon we have been too vs reasrched it should just land as an amazing
+informational page not places weve been."* A `/ship` was stopped before anything merged: **`main` never
+changed.** Read `git log` for the branch tip.
+
+1. **THE BLACK MAP, root-caused in his own Chrome** (Intel Iris Xe, ANGLE/Direct3D 11, Chrome 157): with
+   the Bloom pass in the chain, a multisampled EffectComposer target renders an all-black frame, and black
+   blocks around every beam without the mipmap blur. Removing either Bloom or `multisampling` fixed it;
+   `/outdoors` never showed it because it has no Bloom. Fix: `multisampling={0}` + `<SMAA />`, with the
+   reason beside the composer in `LocalMap.jsx`. ⛔ **Headless swiftshader rendered the broken build
+   perfectly. A 3D page is verified in the real Chrome on this machine (the Playwright MCP browser, hardware
+   GPU), not only headless.** Isolation was one temporary `?fx=` flag per pass, one variable at a time.
+2. **`/local` is an information page now.** No walked/researched split anywhere: one mark on the map, no
+   status chips, no "we have been" counts, no gold dots in the Golfweek list; `tier` and `status` are gone
+   from `localIndex.js` (provenance stays on `source`). **Headline places per city are ordered by a
+   published measure, never by us:** `tools/build-local-data.mjs` reads each QID's Wikipedia sitelink count
+   (`editions`) and P1174 visitors-per-year (`visitors`, with its year) from Wikidata; `headline(hub, 5)`
+   ranks museums, landmarks, parks and venues by editions (bars, food and golf carry no such record and are
+   not ranked); the page says so under "How this page is built". New shape: "The Midwest, city by city.",
+   the stage, **Where to start, city by city** (a block per hub: its five best-known places, the count of
+   events in the chosen dates), What's on, Every place, Michigan + Golfweek, How this page is built. The
+   city card leads with "Best known". `local.test.mjs` fails if a tier field returns or a headline list is
+   out of coverage order. Poster re-rendered. Verified in real Chrome at 1440 and 390: city block → fly-in
+   → place card, no overflow. **Brady's second look (Nov 17 evening): "the map in the corner is a little
+   small and moving it around is awkward and the pin size and look is weird, other than that this is
+   better."** Fixed in the same evening: on a wide screen the model takes about two thirds of the width
+   and sits right of the title; **a drag slides the map (OrbitControls pan on every button, rotation off,
+   target clamped to the table) and + / − buttons zoom** along the line of sight, the page keeps its
+   scroll wheel; pins are 10 px filled marks with a thin dark rim. Verified by a scripted drag in real
+   Chrome: the Chicago label followed the pointer and no card opened.
+3. **`/bucket-list` is a 2027 calendar** (same branch). Run `internal/research/bucket-list-2027/2026-11-17T16-25/`:
+   three `lads-timing-events` parts (americas · europe · rest-of-world, 14 WebSearch calls each, organiser
+   pages only, nothing repeated from Nov 10) on top of the Nov 10 `calendar-2027` run.
+   **`node tools/build-bucket-list.mjs <runDir> [<runDir>…]`** → `src/data/bucketList.js`: refuted dropped,
+   weakened take `proposedClaim`, traps attach to the event they name (a trap naming its own undated event,
+   Bonnaroo's year off or Essence's lost venue, becomes a "waiting on dates" entry), **sentences about the
+   research process are stripped from every claim** (a claim is written for the verifier; its working notes
+   are not reader copy), ticket status kept only when it is information, money refused. The Nov 10 run's
+   findings carry no `value.name`, so the tool holds a LABELS map (names and kinds only, never a fact).
+   The page: featured cards picked out of the same data by id (Ryder Cup, the markets guide with dates from
+   `christmasMarkets.js`, the Spain eclipse, Oktoberfest, Vivid), kind and month filters, a month-by-month
+   grid of compact cards (pill: Dates confirmed · Expected dates · Happening now; organiser link; framework
+   link derived from the country or city; Plan this trip), a Waiting-for-dates list, How this list is
+   built. Entries self-expire by `end`. `tools/tests/bucket.test.mjs` (6 tests); `npm test` → 180.
+   Validator lesson: marathon "charity entry" routes trip the charity rule (four findings fixed on resend).
+   **Final (Nov 18, verifier done): 197 trips (139 with organiser-confirmed dates · 42 expected · 16
+   waiting on dates), 170 rows checked by a verifier, 25 carrying the verifier's wording.** The Nov 17
+   verifier pass: 146 verdicts, 131 confirmed · 15 weakened · 0 refuted · 0 unverifiable, 16 WebSearch
+   calls, about 158 WebFetch; it stalled on the 5-hour usage limit after writing its file and finished
+   four reads after the reset. Three "expected" rows it read on organiser pages (Eurovision Burgas,
+   Primavera Sound, Roskilde) are upgraded to confirmed by an explicit list in the build tool. Founder
+   flags from the run: **Dakar 2027 is in Portugal and Morocco (9–23 Jan), the AFC Asian Cup is
+   postponed to Dec 2027–Jan 2028, F1 Australia is 2–4 April, the Boxing Day Test is v New Zealand,
+   Bonnaroo takes 2027 off, Bluesfest Byron Bay is in liquidation.** ℹ️ `validate.mjs` says the verifier
+   file's verdicts lack `agent`; the build tool keys verdicts on `part|findingId`, which every row has.
+4. **The `/outdoors` phone fix is on its own branch** `fix/outdoors-phone-title` (one commit cut from
+   `main`, pushed, built clean) so it can ship without the local work.
+5. **Business overview doc** (Brady, for a separate project): https://claude.ai/artifact/FPXJZypLpaFCFuxUAnPj95 .
+   Two corrections he made are now rules for anything that describes the company: ⛔ **never describe
+   the company as walking or validating everywhere** (the founders have visited some places; the method
+   is the research and the checking); ⛔ **never describe it as a research pipeline**: it is a travel
+   company whose plans beat other travel companies' because they are checked, commission-free, personal
+   and kept live. The doc leads with "Why we are better than another travel company."
+6. **Lessons:** a page can pass every headless check and be black on the founder's GPU; a claim written
+   for the verifier is not reader copy, strip process sentences at build; a `/ship` on a feature branch
+   stops at the diff and waits, and the CLAUDE.md merge edits are made only after Brady confirms.
+
+**Open for Brady:** review the reworked `/local` and the `/bucket-list` calendar on the preview, then
+`/ship` the branch or ask for changes; `/ship` `fix/outdoors-phone-title` on its own; the hub named
+"Notre Dame"; re-run the events parts every two to three weeks.
+
+## 🟢 NOVEMBER 11–16, 2026 — `/local` REBUILT AS A 3D MODEL OF THE MIDWEST (merged to `main` Dec 1, after the Nov 17 rework)
+
+Brady, Nov 11: *"taking the local page to a new level with all of the new 3d animation and design
+capabilities… deeper research inclusion of more event venues and tourist attractions… find all of the
+best current local event tools and bring them all into our research work then just build."* He left the
+build to run and asked for a fully built preview on his return. **It is on the branch and on a Vercel
+preview; `/ship` is his call.** Read `git log` for the branch tip.
+
+1. **`/local` is now a relief model of the six states with the Great Lakes as water** (`src/LocalMap.jsx`,
+   `src/LocalPage.jsx`, `src/LocalPage.css`). Built the way the Parks Map was built, with its own palette
+   (ink, gold, copper, lake teal; the dusk palette stays on `/outdoors`):
+   - **Ground generated, never drawn:** `node tools/build-local-relief.mjs` samples the Terrarium elevation
+     tiles into `public/local/relief-midwest.png` (640×640; red height, green kind: lake / one of the six
+     states / Canada), with state membership from Natural Earth 1:50m and the lake shores from Natural
+     Earth **1:10m** (which is what gives the lakes their real outline). State lines in
+     `public/local/state-lines.json`. Canada is drawn quieter; the water moves (a shader, not a texture).
+     Heights are exaggerated a great deal and the page says so: the Midwest is flat.
+   - **Cities are found in the data, never declared** (`HUBS` in `src/data/localIndex.js`): the place with
+     the most neighbours within 34 km takes them, repeat; a cluster of six or more whose members name a
+     city becomes a fly-in. Two clusters with one name merge (Bruce Peninsula taught that). Labels are
+     collision-resolved on screen every frame, biggest city first.
+   - **A column of light stands on every venue with a dated event in the chosen dates** (This weekend ·
+     Next 7 days · Next 30 days · Everything ahead); its height is the number of events. Layer chips
+     (Brews · Eats · Views · Sights · Venues · Golf) filter the pins. One picker chooses the pin nearest
+     the pointer in screen space; a drag never selects.
+   - Cards: a city card (what is on there in the dates, then its places by layer) and a place card (kind,
+     tier chip, the sourced one-line description, a caution where the research found a rename or seasonal
+     closure, Google's rating labelled as Google's, the events there, official site, Michigan guide link).
+   - Under the stage: **What's on** (the same date windows, type groups, a city select, 40 rows then
+     "show all"), **Every place** (grouped by city, searchable, 44px targets), the Michigan card, Golfweek's
+     slate as a disclosure, and **How this page is built**.
+   - If a browser cannot start 3D, the page shows `public/local/poster-midwest.jpg` (rendered from
+     `/local?poster`, which hides the page text; re-render when the look changes) with everything else working.
+   - ⛔ **Retired:** `GoodNews.jsx/.css`, `midwestGeo.js`, `ontarioGeo.js` and the four tracer tools. The
+     SVG map, the airports layer and the route paths went with them (dead code holding typed facts is a
+     loaded gun). `/good-news` still redirects to `/local`.
+
+2. **ONE index, every count derived** (`src/data/localIndex.js`). Michigan (walked), Bruce (walked), the
+   saved Maps lists (saved), the landmarks (researched) and the research run (researched) are normalised
+   into one array; the page prints only lengths of that array. A researched record of a place a founder's
+   own list already holds is dropped (Navy Pier was on twice). `tools/tests/local.test.mjs` (9 tests) fails
+   if a count is typed, a tier is blended, a researched place carries Lads voice, an event has a price, or
+   an event could outlive its last day. `npm test` → 174.
+
+3. **THE RESEARCH RUN** `internal/research/midwest-local/2026-11-11T11-49/` (gitignored). Ten parts: five
+   `lads-destination-scout.places-*` (west MI · east MI · Chicago+NW Indiana · WI+MN · IN+OH) and five
+   `lads-timing-events.events-*`, briefed in `RUN.json` (places carry a **Wikidata QID**, no coordinates;
+   events are read from the organiser's own page, no prices). **258 place findings, 493 event findings.**
+   - 🚩 **All ten agents died mid-run when the Fable 5.2 credits ran out (Nov 11), after writing their files.**
+     Check the run directory before re-dispatching anything: the work was all there. The session resumed
+     Nov 16 on Fable 5.1 (Brady switched the model).
+   - **`node tools/build-local-data.mjs <runDir>`** → `src/data/localResearch.js`: resolves each place's
+     coordinate **from Wikidata by QID (P625)**, never from its name; flags a QID whose label does not share
+     the place's name (12 flagged, all renames: Schottenstein = Value City Arena, Trinity Health = Mercy
+     Health Arena, Milwaukee Public Museum = Nature & Culture Museum of Wisconsin…); attaches the traps to
+     the place they name (43 cautions); adds a venue for every event venue the scouts' 40-place cap left
+     out (48, identity-checked on a shared word); drops refuted findings and uses the verifier's
+     `proposedClaim` for weakened ones; refuses any money amount. **Today: 248 researched places (235 with a
+     coordinate, one of them via its building: Fisher Theatre has no coordinate on Wikidata, the Fisher
+     Building does, so a QID without P625 follows its P276/P361 location; 12 without a QID so listed only),
+     408 events after verification, 54 of them at venues with no record so no column of light.**
+   - ⚠️ **Wikidata P576 is not a closure filter.** Michigan Central Station carries its 1988 closure and
+     reopened in 2024. The tool flags, the verifier rules.
+   - **Verification is DONE:** `lads-verifier` stalled on the harness watchdog after 210 verdicts, was
+     resumed with an instruction to write incrementally, and finished with **751 verdicts (517 confirmed ·
+     39 weakened · 63 refuted · 132 unverifiable), 27 WebSearch calls and about 190 WebFetch calls.**
+     Every one of the 63 refuted is an event whose last day had passed (Nov 13-15): the data was right
+     on Nov 11 and expired, which is why the page filters by date at render and never trusts a file.
+     Every event dated Nov 16 to Dec 16 was re-read on the organiser page; later ones are mostly
+     unverifiable (out of budget) and say nothing on the page. **273 rows are confirmed, 13 carry the
+     verifier's corrected sentence on the row** (kickoff times, the Bucks opponents, closed nights in the
+     light-show date ranges) and a weakened event whose reason says cancelled is dropped. Verdict ids
+     repeat across parts, so a verdict is keyed by `part|findingId`.
+
+4. **THE EVENT-SOURCE SURVEY (Nov 11, 29 sources read, terms pages opened, not legal advice)** — this is
+   the rule for what may be shown on the public page:
+   - **Usable on the page:** Ticketmaster Discovery API (self-serve key, 5,000 calls/day; no long caching,
+     no team or league artwork; affiliate via Impact); OpenStreetMap/Overpass at build time (ODbL credit);
+     **Wikidata (CC0, what the build uses)**; Wikimedia Commons per file; NPS API and Recreation.gov RIDB
+     (credit requested); CollegeFootballData (commercial use permitted); **facts read by hand from a
+     venue's own calendar, in our own words, linked back** (what the events agents do).
+   - **Private research only:** tourism-bureau RSS feeds (Experience GR, Visit Milwaukee, Ann Arbor,
+     Columbus, Cincy, Visit Indiana, Choose Chicago all expose `/event/rss/`; no licence to republish),
+     Pure Michigan (terms bar automated reads and redistribution), SerpApi Google Events, league sites
+     (MLB/NHL/NBA/NFL terms are non-commercial), JamBase free tier, PredictHQ.
+   - **Not usable:** Eventbrite search (shut 2019), Bandsintown (artists only), Songkick (paid
+     partnership), Yelp (24-hour storage cap, no commercial use), Google Places for a build pipeline
+     (no storing beyond place IDs), ESPN's undocumented endpoints, Meetup.
+   - Nothing on the page comes from an aggregator. If Ticketmaster is added later it is a live, attributed,
+     short-cached layer with its own affiliate disclosure, never copied into a data file.
+
+5. ⚠️ **Verifier findings a founder should know:** Milwaukee Public Museum's last day in its building
+   is Jan 3 2027 (the Nature & Culture Museum of Wisconsin follows); Toledo Museum of Art reopens in
+   2027; Indianapolis City Market is closed until 2028 or later; USS Silversides was towed away and is
+   back as of Oct 31; the Ren Cen demolition plan is funded but contested. These ride on the place cards
+   as cautions, in the verifier's words.
+
+6. **Also shipped on this branch:** `/outdoors` on phones no longer has the title lying across the north of
+   the map (the model is fitted into the band between the title and the controls; `homeView(…, clear)` in
+   `ParksMap.jsx`). Checked on all three regions at 390×664.
+
+7. **Lessons:**
+   - A python heredoc turned `\b` in a regex into a literal backspace character and the poster mode
+     silently never matched. **Same rule as the Bash heredocs: write regex and backslash payloads with the
+     Write tool or a node one-liner reading a file.**
+   - Headless software rendering of this page runs at about a frame a second: drei `Html` labels report
+     "not stable" to Playwright (click with `force`), and a 13-second wait can catch the model before its
+     reveal. Probe the DOM (the `?debug` probe exposes screen positions) rather than trusting one frame.
+   - A 20-day-old `generatedOn` fails `validate.mjs` by the date rule alone; that is the known artefact,
+     not bad data. `runs.mjs` judges a run by its own day.
+
+**Open for Brady:** (a) `/ship` the branch, or ask for changes first; (b) the hub named **"Notre Dame"**
+(the data's own city word for the campus venues; South Bend is its neighbour); (c) whether to add
+Ticketmaster as a live layer; (d) re-run the events parts every two to three weeks so the columns of light
+stay honest (an event removes itself the day after its last day, but nothing adds the next month).
 
 ## 🟢 NOVEMBER 10, 2026 — THE PARKS MAP IS /outdoors, PAGE REFRESHES, AGENTS ON FABLE
 
@@ -1485,9 +1765,9 @@ not from memory, and not from this file's own previous record.**
 
 | | |
 |---|---|
-| `main` | **Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record** (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
+| `main` | **Dec 1: the `feature/local-3d` merge (27 commits: the 3D `/local` with landmarks and fares, `/bucket-list`, `/2027`, the deals refresh, the "free" pass, the `/outdoors` phone fix) rides with this record; read `git log` for the hash and check Vercel READY by SHA at the next `/morning` if the line below does not record it.** Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
 | Working tree | clean at merge |
-| Pending `/ship` | **Nothing.** |
+| Pending `/ship` | nothing. `fix/outdoors-phone-title` was deleted on Dec 1: its one commit is inside the merge. |
 | Vercel | Confirm the production deployment for the merge SHA reached **READY** at the start of the next session if this session did not record it below. |
 
 **✅ SHIPPED SEPT 29 (see `SEPTEMBER 29, 2026 — THE RESEARCH AGENTS`):** the 14
@@ -1695,8 +1975,8 @@ the research pipeline stands on its own without a Lads visit.
 |---|---|---|
 | **Lads Global** | `/global` | International frameworks (Dublin, Spain, Rome, Iceland, Prague, Vienna, Australia, Munich, Poland, Peru) |
 | **Lads Outdoors** | `/outdoors` | **The Parks Map** (since Nov 10, 2026): every U.S. national park on a 3D relief model, from Park Service records. The Ladder page is retired; Salkantay links to `/peru`. |
-| **Lads Bucket List** | `/bucket-list` | Events/festivals/sports/holidays (Vivid Sydney, Oktoberfest, Ryder Cup '27, Christmas Markets). Calendar view planned. |
-| **Lads Local** | `/local` | The Midwest map (Good Brews · Good Views · Good News) + the `/michigan` framework. Engineered the same as international. |
+| **Lads Bucket List** | `/bucket-list` and `/2027` | A 2027 calendar of dated trips generated from research runs (festivals, finals, carnivals, natural seasons, holidays), month by month and self-expiring; `/2027` is the full-year schedule on the same data (shipped Dec 1, 2026). |
+| **Lads Local** | `/local` | The Midwest as a 3D relief model, an information page: each city's best-known places ordered by Wikipedia coverage, dated events from venues' own calendars, airports with researched fares, model cities on fly-in (shipped Dec 1, 2026) + the `/michigan` framework. |
 
 Footer carries: Follow Along (socials, blog later), The Lads (team),
 brand mark. Everything else in nav is dead.

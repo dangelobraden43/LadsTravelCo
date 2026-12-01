@@ -19,6 +19,7 @@
     { "source": "/global", "destination": "/" },
     { "source": "/outdoors", "destination": "/" },
     { "source": "/bucket-list", "destination": "/" },
+    { "source": "/2027", "destination": "/" },
     { "source": "/local", "destination": "/" },
     { "source": "/privacy", "destination": "/" },
     { "source": "/peru", "destination": "/" },

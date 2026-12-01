@@ -325,4 +325,57 @@ Failure shapes seen in agent output (first seen Vancouver pilot 2026-09-29). Che
 - **proposedClaim cannot carry "under AUD 100" or a set fare** either; write the pair as a range or point to
   "the rate printed on the page".
 
+- **Dated venue-event runs re-verified days later (midwest-local, 2026-11-16).** Events read from venue/team pages held
+  almost without exception (about 300 re-read, none wrong on date or venue); the work is in what moved. Shapes: (1) a run
+  verified five days late has a block of expired rows (Nov 13-15 here, ~60 findings): mark them refuted "expired" without
+  spending calls; (2) "opponent not printed" rows (Bucks) resolve on the league team page, so weaken with the opponent;
+  (3) a snapshot of sold-out nights or cancelled listings widens or shrinks between runs (Holiday Nights added Dec 4; a
+  cancelled Turner Hall show was removed from the calendar), so re-read and restate "as of <date>"; (4) light-show claims
+  written as a date range hide closed nights that the FAQ lists (ZooLights, Arboretum, Cincinnati Zoo, Carmel market): ask
+  the fetch for closed dates every time; (5) a cited "holidays" curation page can print no dates at all (CSO), so ask
+  "does this page print the date?" before confirming. Wikidata identity checks via one SPARQL call per part catch:
+  QIDs for the convention centre not the hall (DeVos Place vs Performance Hall), a company not a venue (Second City,
+  Quincy Mine), an island not the gardens, a submarine not its museum, and entities with no P625 at all (Fisher Theatre,
+  GR Downtown Market, DeVos Place Performance Hall), which a QID-driven pin will silently drop. Two parts of one run can
+  pin the same venue to different QIDs; grep venueWikidata against the places part.
+
+- **Organiser-page 2027 calendars (bucket-list-2027, 2026-11-17).** 131 of 146 held; all 15 weakened were at the edges, none
+  on a date. Shapes: (1) "ticket status not shown" where the page prints ON SALE (NHL Winter Classic, NBA All-Star fan events):
+  always ask the fetch for sale text, not just dates; (2) a comparative line not in the source ("a week later than 2026" for
+  the TT; "two days for the first time" where the page says "first and only time"); (3) an organiser headline vs its own
+  embedded social post (Balloon Fiesta 2-10 vs 2-11 Oct): the FAQ future-dates list settles it; (4) a timetable detail
+  misread (Palio tratta "midday" where the page prints ore 9,00 ca.); (5) superlatives against the same calendar ("only Asian
+  round in the second half" with Azerbaijan and Turkiye on the list); (6) snippet-only secondaries riding on a confirmed date
+  (Daytona Speedweeks start, on-sale date); (7) a venue's own schedule page outranking the governing body's (MCG names the
+  150th Test opponent and says the ballot has closed; Cricket Australia's page names neither); (8) postponement/relocation
+  rows carry "pending FIFA / FIA approval" that press summaries drop: look for the approval line before confirming new dates.
+  Fixed-rule and Easter-cycle dates computed by the agents were right in every case (Rosenmontag, Mardi Gras, Orthodox Easter,
+  Up Helly Aa, Guelaguetza, Palio, Naadam, Gion, Nebuta): check the arithmetic first, it costs nothing.
+
+- **Aggregator fare histories (midwest-fares, 2026-11-23 to 12-01).** Every KAYAK typical range, monthly median, booking
+  window and hub share held on re-read (about 160 figures, none wrong), and every RatePunk monthly-table figure held even after
+  the table's data stamp advanced. What moved: RatePunk's 'Regular price: $a - $b' line is LIVE and changed on 20 of 20 pages
+  within a day while the table stayed stamped; any band whose bound is that line is weakened (fare-grr-010, -040). KAYAK
+  'shortest listed itinerary' durations are rotating deal listings (changed on 3 of 3), so strip them and keep hub averages.
+  A 'about 26% below' saving attributed to a press report that printed a dollar figure; a 'Wizz Air base' where Wikipedia says
+  focus city; '2 weekly' read as '4 weekly' on an aeroroutes post. **How to apply:** for fare runs, ask the fetch for the
+  typical range, the 12-month average and the full month table in one call per page; treat RatePunk's regular range as a
+  dated reading, never a bound; recompute every 'X to Y weeks' summary from the per-route pages.
+
+- **Travel Tuesday re-verify of a Black Friday run (holiday deals, 2026-12-01, eight days after the research).** Of 48
+  findings, 19 weakened and 1 refuted, and almost none of the weakenings were research errors: the facts moved. Shapes:
+  (1) cruise headline figures changed on every read (Royal Caribbean $950/$100 -> $900/$100 -> $1,000/$250; Celebrity
+  $1,000 -> $900 -> $1,200), so a cruise sale entry needs the read date beside every amount; (2) "no 2026 sale announced"
+  findings for airlines are only true for the day; six of ten brands launched between Nov 27 and Dec 1 (Delta Nov 30,
+  Allegiant Nov 30, Alaska Nov 27, American Nov 27, Frontier Nov 27 and Dec 1, Southwest's Cyber Sale) and must be
+  re-checked on the day the page renders; (3) the sale lives on a sub-page the agent did not open (Southwest
+  /special-offers/flight-deals/, not /deals/; Alaska's post under /company/, not the 'sale' tag listing; Allegiant's
+  newsroom, while its preview page still showed last year's terms): for any "no sale" finding, open the brand's
+  newsroom and its offers sub-pages, not only the page the researcher cited; (4) relaunched sales rename their codes and
+  terms (JetBlue Vacations BLACKFRIDAY tiers became CYBERDEALS tiers, book-by moved 11/29 -> 12/7, deposit $99 -> $49);
+  (5) a brand's page can carry two book-by dates by region (Hilton: Dec 1 everywhere except Asia Pacific Jan 12, 2027);
+  (6) a trade-press window carried as bookBy gets overtaken when the brand page later prints its own (Contiki 'Ends
+  December 1' vs TMR's Dec 4); (7) a 'next check' date in a finding's notes (Interrail, Nov 25) is a flag to re-read
+  first. Verdict rule used: terms changed = weakened with today's wording; offer past its own end = refuted "ended".
+
 Related: [[source-access-notes]]

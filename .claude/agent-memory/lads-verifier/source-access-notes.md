@@ -297,4 +297,93 @@ metadata:
   with a state stadium operator by a day on two matches, so prefer the operator. Wikidata SPARQL with P625,
   P31 and P576 for 11 QIDs returned every row in one fetch.
 
+- **Midwest venues and events (midwest-local, 2026-11-16, 27 searches + ~190 fetches for 751 findings).** One Wikidata SPARQL
+  call per part (VALUES of 45-55 QIDs, label + description + P625) settled every place QID; query.wikidata.org returned one
+  502, a retry worked. JS-only calendars that return "no events" on fetch: vanandelarena.com/events and devosperformancehall.com/events
+  (their per-event pages fetch fine), fightingirish.com (domain refused; smumustangs.com and a domain search carry the times),
+  mgoblue/msuspartans (use bigten.org/schedule.aspx?schedule=<id>). NBA team pages nba.com/team/<id>/schedule print a season header
+  and home games with ET times; api-web.nhle.com club-schedule-season feeds give venue and startTimeUTC and can be read up to
+  100k chars. 403: downtownholland.com (all paths; its listings still appear in a domain search), jbzoo.org, artic.edu/visit,
+  nps.gov/indu mount-baldy slug (404; the news release mountbaldyreopens2026.htm works), toledomuseum.org, ums.org and
+  meadowbrookhall.org intermittently ("unable to verify domain": retry once). Redirects to note: events.bellsbeer.com ->
+  bellsbeer.com/visit/events, oldnationalcentre.com -> an empty Live Nation venue shell, broadwayindetroit.com -> us.atgtickets.com
+  (its What's On is paginated; page 2 holds the postponed labels), msichicago.org refused connection, armorymn.com loops 307.
+  Fetch cleanly: 313presents.com venue and event pages, rosemont.com/allstate/event-calendar and /theatre, fiservforum.com,
+  gainbridgefieldhouse.com, rocketarena.com, targetcenter.com, grandcasinoarena.com, nationwidearena.com (all show 'Load More',
+  so ask for the date range you need), pabsttheatergroup.com venue pages, marcuscenter.org/shows, playhousesquare.org events and
+  detail pages, heritagebankcenter.com/events?month=&year=, huntingtoncentertoledo.com, first-avenue.com/shows, hennepinarts.org,
+  jamusa.com venue pages (carry Cancelled labels), metrochicago.com/events (carries RESCHEDULED labels), auditoriumtheatre.org,
+  msg.com/the-chicago-theatre, broadwayinchicago.com/shows, cso.org performance pages (the chicagosymphony.org curation page prints
+  no dates), all NFL team /schedule/ pages (flag neutral-site 'VS' games with the venue column), zoo and garden light-show pages
+  (lpzoo, brookfieldzoo, chicagobotanic FAQ, detroitzoo, milwaukeezoo, columbuszoo, cincinnatizoo, toledozoo/lights, arb.umn.edu),
+  thehenryford.org calendar and visit pages, motownmuseum.org, mackinacparks.com/venue/<slug> (prints next opening day),
+  shipwreckmuseum.com, mchistorical.org, washingtonparkzoo.com, marbleheadlighthouseohio.org, nps.gov/pevi conditions page,
+  childrensmuseum.org/visit/plan-your-visit, mpm.edu, valleyfair.enchantedparks.com.
+
+- **World event organisers (bucket-list-2027, 2026-11-17/18, 16 searches + ~158 fetches for 146 findings, every one a
+  real verdict).** Blocked on fetch: eurovision.tv and eurovision.com (403), roskilde-festival.dk (403), dakar.com (refused),
+  the-afc.com (403), tiff.net (403), usopen.org (ECONNRESET), mlb.com/all-star (406), ausleisure.com.au (403), afrikaburn.org
+  (403; tickets.afrikaburn.org works), adelaidefringe.com.au (403; avr. subdomain works), nyrr.org (queue redirect).
+  Empty render: primaverasound.com (all paths), grandprix.com.au (title and ticket categories only, no dates), ncctt.org
+  10-year calendar (an image). giroditalia.it failed DNS once and read on retry. **A WebSearch restricted with
+  `allowed_domains` to the blocked organiser's own domain returns its date, venue and ticket text** (eurovision.com + ebu.ch,
+  primaverasound.com, roskilde-festival.dk, mlb.com, balloonfiesta.com FAQ): one search per blocked organiser settles it.
+  Fetch cleanly: formula1.com/en/racing/<year> (whole calendar with round numbers; settles every F1 finding in one call),
+  mom.gov.sg public-holidays (Singapore list settles LNY, Eid, Deepavali), employment.govt.nz (NZ table; the next-year
+  table under 'More dates' has no year label), service-public.gouv.fr F2405 (French holidays), cricket.com.au and
+  mcg.org.au schedules (MCG names opponents and ballot status), sumo.pia.jp/en, snowfes.com (Japanese home page has next
+  year; /en/ lags), yasaka-jinja.or.jp, nebuta.jp, irishrugby.ie fixtures, uefa.com news, 24h-lemans.com/en, arena.it/en,
+  ascot.com, thejockeyclub.co.uk, londonmarathonevents.co.uk, rolandgarros.com, iomttraces.com (iomtt.com 403),
+  alexandrapalace.com (pdc.tv empty), vierschanzentournee.com news, edwinterfest.com, hahnenkamm.com, nicecarnaval.com,
+  fasnachts-comite.ch, giaf.ie, galwayraces.com, edintattoo.co.uk, szigetfestival.com, electricpicnic.ie, nhcarnival.org,
+  bmw-berlin-marathon.com, fleadhcheoil.ie, cannstatter-volksfest.de, salzburgerfestspiele.at, montreuxjazzfestival.com,
+  theopen.com, hellfest.fr, wacken.com (ticket tiers, no dates), visitnorway.com, aa.usno.navy.mil rstt API, USA/Americas:
+  nhl.com/winterclassic, nba.com/allstar, tournamentofroses.com, allegiantstadium.com, canada.ca Winterlude, carnaval.qc.ca,
+  carnavaldebarranquilla.org, iditarod.com, lollapalooza cl/ar/br, sxsw.com, ultramusicfestival.com, merriemonarch.com,
+  coachella.com, stagecoachfestival.com (no day numbers), baa.org, lasvegas.edc.com, pgachampionship.com,
+  indianapolismotorspeedway.com, cmafest.com, montrealjazzfest.com, calgarystampede.com, comic-con.org, torontocarnival.ca,
+  sturgismotorcyclerally.com/dates, burningman.org/event, chicagomarathon.com, travelmanitoba.com, mexicocity.cdmx.gob.mx,
+  bonnaroo.com, greatamericanbeerfestival.com, feriadecali.com.co, bahamas.com, neworleans.com, guelaguetza.oaxaca.gob.mx,
+  eclipse.gsfc.nasa.gov; ROW: wonderfruit.co, visitdubai.com, rolexsydneyhobart.com, beyondthevalley.com.au,
+  rhythmandvines.co.nz, dubaimarathon.org, kilimanjaromarathon.com, mardigras.org.au (+/parade), womadelaide.com.au,
+  marathon.tokyo, capetowncycletour.com, fespaco.bf, epic-series.com, hksevens.com, comrades.com, festival-gnaoua.net,
+  sydneynewyearseve.com/vantage-points, hollywoodbetsdurbanjuly.co.za, discovertasmania.com.au, bluesfest.com.au,
+  en.people.cn, theprint.in, officeholidays.com.
+- **Greek government holiday pages do not print a dated 2027 list** (two searches, one restricted to gov.gr/gov.cy):
+  compute Orthodox Easter by the Julian formula and cite the Cyprus MoE school calendar as the consistent official trace.
+- **A 5-hour tool limit (WebFetch and WebSearch together) hit after ~150 fetches + 15 searches in one sitting.** Write the
+  verdict file before the big final batch; verdicts decided without the stopped reads can be topped up after the reset.
+
+- **Fare-history runs (midwest-fares, 2026-11-23 to 12-01, 2 searches + ~150 fetches for 215 findings, 214 real verdicts).**
+  Fetch cleanly and settle 5-8 findings each: kayak.com/flight-routes/<origin>/<dest> (typical range, 12-month average,
+  cheapest/dearest month medians, % gap, booking-window weeks and % saving, nonstop duration and weekly count, one-stop hub
+  averages and shares, 'last updated'); ratepunk.com/flights-from-to/<o>/<d>/... (typical range with median, full monthly
+  'from' table, booking bands, direct/typical journey, 'data last updated'); cheapflights.com route pages; aeroroutes.com
+  schedule posts; info.flightmapper.net/flight/<Airline>_<no> (every schedule period with block time); pro.delta.com
+  basic-economy page; going.com guides; blog.google; money.com; euronews; click2houston; aviationweek; kstp (?p= id);
+  wxyz; thepointsguy; aviationa2z; upgradedpoints; prg.aero releases; cbp.gov/travel/preclearance; dublinexpress.ie;
+  pid.cz/en/airport; airportlink.com.au price page; airnewzealand.com flights-from pages; aerobusbarcelona.es; transitchicago;
+  rome2rio.com/s/ pages; flychicago.com parking; metroairport.com parking; grr.org; mspairport.com node pages; united.mediaroom.com;
+  news.delta.com releases and /tags/ pages. Wikipedia airport pages are 180-225k chars: the airlines table reads in the first
+  100k but ground transport needs `offset: 100000`. Fail: expedia.com newsroom (429 every time), united.com (timeout),
+  trenitalia.com/en/services/leonardo-express.html (404; moved to /en/connections/leonardo-express.html; a domain-restricted
+  WebSearch to trenitalia.com + adr.it returns fare and times). A whole batch of six WebFetch calls can fail on a classifier
+  outage; retry later, the pages were fine.
+
+- **Airline and travel-sale pages (holiday deals re-verify, 2026-12-01, 14 searches + ~40 fetches for 48 findings).** Fetch
+  cleanly: news.delta.com (hub and article slugs), news.flyfrontier.com (hub and release slugs), news.aa.com release URLs
+  (/news/news-details/<year>/<slug>/default.aspx; the /news/ hub renders only filters), newsroom.allegiantair.com release
+  pages, news.alaskaair.com/company/<slug> (the /tag/sale/ listing is stale and undated), southwest.com/special-offers/
+  flight-deals/ (where the sale actually is; /deals/ is fares only), suncountry.com/flights/en/deals, allegiantair.com
+  /preview-cyber-monday (still last year's terms), aerlingus.com/en-us pages, interrail.com promo-terms (lists every sale
+  with dates), ihgplc.com releases, epicpass.com home, ikonpass.com home (prices and off-sale date), jetbluevacations.com,
+  hostelworld, hilton sale page, royalcaribbean / celebrity / virginvoyages / ncl / carnival Black Friday pages,
+  gadventures, intrepidtravel, contiki, efultimatebreak, marriott.com/offers.mi (truncates), media.hopper.com research
+  index and report pages, blog.google. Still 403: flybreeze.com (all paths), lufthansa.com/us (and every LH Group page),
+  hyatt.com, aa.com, ihg.com, icelandair.com. Domain-restricted WebSearch (`allowed_domains`) returns usable summaries of
+  the 403 brands' own pages (hyatt.com promo terms, lufthansa.com regional Black Friday pages, aa.com, alaskaair.com
+  sale page end date) and of newsroom hubs that render empty (news.aa.com, newsroom.allegiantair.com): one search per
+  blocked brand settles its sale status. Cruise pages render CMS placeholders ('Previewing: Promo Dashboard Campaigns',
+  blank countdowns, {dynamicYear}); the figures still change day to day, so the placeholder is not a reason to distrust them.
+
 Related: [[verification-patterns]]
