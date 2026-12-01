@@ -3,7 +3,8 @@
  * Every entry comes from src/data/bucketList.js, GENERATED from the research runs: dates read
  * from the organiser's own page, checked by the verifier, traps riding on the entry they name.
  * An entry leaves the page the day after it ends (utils/events). Nothing on this page is typed
- * from memory: the four featured cards only pick entries out of the same data by id.
+ * from memory: the featured cards only pick entries out of the same data by id. The card and
+ * its helpers are shared with /2027 (src/trips.jsx).
  *
  * ⛔ No ticket prices. No ranking of ours. No "free".
  */
@@ -16,6 +17,17 @@ import { IMAGES, BATCH3_IMAGES, NEW_IMAGES } from './images-paths'
 import { eventStatus, visibleEvents, todayISO } from './utils/events'
 import { BUCKET_EVENTS, BUCKET_META } from './data/bucketList'
 import { MARKETS, CHECKED_ON as MARKETS_CHECKED } from './data/christmasMarkets'
+import {
+  KIND_LABELS,
+  KIND_ORDER,
+  STATUS_LABELS,
+  TripCard,
+  frameworkFor,
+  when,
+  monthKey,
+  monthLabel,
+  longDate,
+} from './trips'
 import './BucketListPage.css'
 
 function useReveal(threshold = 0.15) {
@@ -48,75 +60,6 @@ function Reveal({ children, delay = 0, className = '' }) {
   )
 }
 
-const KIND_LABELS = {
-  festival: 'Festival',
-  music: 'Music',
-  sport: 'Sport',
-  culture: 'Culture',
-  nature: 'Nature',
-  holiday: 'Holiday',
-  food: 'Food & drink',
-  winter: 'Winter',
-}
-const KIND_ORDER = ['festival', 'music', 'sport', 'culture', 'nature', 'holiday', 'food', 'winter']
-const STATUS_LABELS = {
-  confirmed: 'Dates confirmed',
-  expected: 'Expected dates',
-  'not-announced': 'Dates not out yet',
-}
-
-const MONTHS =
-  'January February March April May June July August September October November December'.split(' ')
-const SHORT = 'Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec'.split(' ')
-const DAYS = 'Sun Mon Tue Wed Thu Fri Sat'.split(' ')
-const parse = (iso) => {
-  const [y, m, d] = iso.split('-').map(Number)
-  return new Date(y, m - 1, d)
-}
-const day = (iso, year) => {
-  const d = parse(iso)
-  return `${DAYS[d.getDay()]} ${SHORT[d.getMonth()]} ${d.getDate()}${year ? `, ${d.getFullYear()}` : ''}`
-}
-const when = (e) => {
-  if (!e.start) return null
-  if (!e.end || e.end === e.start) return day(e.start, true)
-  const sameYear = e.start.slice(0, 4) === e.end.slice(0, 4)
-  return `${day(e.start, !sameYear)} to ${day(e.end, true)}`
-}
-const monthKey = (iso) => iso.slice(0, 7)
-const monthLabel = (key) => {
-  const [y, m] = key.split('-').map(Number)
-  return `${MONTHS[m - 1]} ${y}`
-}
-const longDate = (iso) => {
-  const d = parse(iso)
-  return `${MONTHS[d.getMonth()]} ${d.getDate()}, ${d.getFullYear()}`
-}
-
-/* A trip that lands inside one of our frameworks links to it; derived from the place, never typed. */
-const MIDWEST =
-  /^(detroit|chicago|indianapolis|milwaukee|minneapolis|cleveland|columbus|cincinnati|grand rapids|ann arbor|madison|speedway)\b/i
-const COUNTRY_ROUTE = {
-  Ireland: ['/dublin', 'Ireland framework'],
-  Spain: ['/spain', 'Spain framework'],
-  Italy: ['/rome', 'Rome framework'],
-  Iceland: ['/iceland', 'Iceland framework'],
-  Czechia: ['/prague', 'Prague framework'],
-  'Czech Republic': ['/prague', 'Prague framework'],
-  Austria: ['/vienna', 'Vienna framework'],
-  Australia: ['/australia', 'Australia framework'],
-  Poland: ['/poland', 'Poland framework'],
-  Peru: ['/peru', 'Peru framework'],
-}
-function frameworkFor(e) {
-  if (e.kind === 'winter' && /christmas market/i.test(e.name))
-    return ['/christmas-markets', 'Christmas markets guide']
-  if (e.country === 'Germany' && /munich/i.test(e.city || ''))
-    return ['/munich', 'Munich framework']
-  if (e.country === 'United States' && MIDWEST.test(e.city || '')) return ['/local', 'Lads Local']
-  return COUNTRY_ROUTE[e.country] || null
-}
-
 const byId = (id) => BUCKET_EVENTS.find((e) => e.id === id) || null
 /* the featured strip: entries picked out of the data by id, with a photograph each */
 const FEATURED_IDS = [
@@ -141,45 +84,6 @@ const MARKETS_CARD = {
   img: BATCH3_IMAGES.galwayChristmas,
   guide: ['/christmas-markets', 'Christmas markets guide'],
   checkedOn: MARKETS_CHECKED,
-}
-
-function StatusPill({ e }) {
-  const s = eventStatus(e)
-  if (s === 'now') return <span className="bl-pill bl-pill--now">Happening now</span>
-  return <span className={`bl-pill bl-pill--${e.status}`}>{STATUS_LABELS[e.status]}</span>
-}
-
-function TripCard({ e }) {
-  const fw = e.guide || frameworkFor(e)
-  const src = e.sources && e.sources[0]
-  return (
-    <article className="bl-card" id={e.id}>
-      <div className="bl-card-top">
-        <span className="bl-kind">{KIND_LABELS[e.kind]}</span>
-        <StatusPill e={e} />
-      </div>
-      <h3 className="bl-name">{e.name}</h3>
-      {when(e) && <p className="bl-when">{when(e)}</p>}
-      <p className="bl-where">
-        {e.city}
-        {e.country && e.country !== e.city ? `, ${e.country}` : ''}
-      </p>
-      <p className="bl-what">{e.what}</p>
-      {e.ticket && <p className="bl-ticket">Tickets: {e.ticket}</p>}
-      {e.caution && <p className="bl-caution">{e.caution}</p>}
-      <div className="bl-links">
-        {src && (
-          <a href={src.url} target="_blank" rel="noopener noreferrer">
-            Organiser&rsquo;s page
-          </a>
-        )}
-        {fw && <Link to={fw[0]}>{fw[1]} &rarr;</Link>}
-        <Link to="/plan-your-trip" className="bl-plan">
-          Plan this trip
-        </Link>
-      </div>
-    </article>
-  )
 }
 
 export default function BucketListPage() {
@@ -236,7 +140,8 @@ export default function BucketListPage() {
             <p className="bucket-lede">
               Festivals, finals, carnivals and the sky. Every date here was read from the
               organiser&rsquo;s own page and checked again before it went up. Pick a month, or a
-              kind of trip.
+              kind of trip. The whole year on one page is at{' '}
+              <Link to="/2027">the 2027 schedule</Link>.
             </p>
           </Reveal>
         </header>
@@ -273,9 +178,9 @@ export default function BucketListPage() {
                       {ev.country && ev.country !== ev.city ? ` · ${ev.country}` : ''}
                     </div>
                     <p className="event-card-note">{ev.what}</p>
-                    {(ev.guide || frameworkFor(ev)) && (
-                      <Link to={(ev.guide || frameworkFor(ev))[0]} className="event-card-link">
-                        {(ev.guide || frameworkFor(ev))[1]} &rarr;
+                    {frameworkFor(ev) && (
+                      <Link to={frameworkFor(ev)[0]} className="event-card-link">
+                        {frameworkFor(ev)[1]} &rarr;
                       </Link>
                     )}
                   </div>
@@ -348,7 +253,7 @@ export default function BucketListPage() {
               </h3>
               <div className="bl-grid">
                 {list.map((e) => (
-                  <TripCard key={e.id} e={e} />
+                  <TripCard key={e.id} e={e} today={today} />
                 ))}
               </div>
             </div>
