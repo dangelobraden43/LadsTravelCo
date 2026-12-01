@@ -354,4 +354,20 @@ metadata:
 - **A 5-hour tool limit (WebFetch and WebSearch together) hit after ~150 fetches + 15 searches in one sitting.** Write the
   verdict file before the big final batch; verdicts decided without the stopped reads can be topped up after the reset.
 
+- **Fare-history runs (midwest-fares, 2026-11-23 to 12-01, 2 searches + ~150 fetches for 215 findings, 214 real verdicts).**
+  Fetch cleanly and settle 5-8 findings each: kayak.com/flight-routes/<origin>/<dest> (typical range, 12-month average,
+  cheapest/dearest month medians, % gap, booking-window weeks and % saving, nonstop duration and weekly count, one-stop hub
+  averages and shares, 'last updated'); ratepunk.com/flights-from-to/<o>/<d>/... (typical range with median, full monthly
+  'from' table, booking bands, direct/typical journey, 'data last updated'); cheapflights.com route pages; aeroroutes.com
+  schedule posts; info.flightmapper.net/flight/<Airline>_<no> (every schedule period with block time); pro.delta.com
+  basic-economy page; going.com guides; blog.google; money.com; euronews; click2houston; aviationweek; kstp (?p= id);
+  wxyz; thepointsguy; aviationa2z; upgradedpoints; prg.aero releases; cbp.gov/travel/preclearance; dublinexpress.ie;
+  pid.cz/en/airport; airportlink.com.au price page; airnewzealand.com flights-from pages; aerobusbarcelona.es; transitchicago;
+  rome2rio.com/s/ pages; flychicago.com parking; metroairport.com parking; grr.org; mspairport.com node pages; united.mediaroom.com;
+  news.delta.com releases and /tags/ pages. Wikipedia airport pages are 180-225k chars: the airlines table reads in the first
+  100k but ground transport needs `offset: 100000`. Fail: expedia.com newsroom (429 every time), united.com (timeout),
+  trenitalia.com/en/services/leonardo-express.html (404; moved to /en/connections/leonardo-express.html; a domain-restricted
+  WebSearch to trenitalia.com + adr.it returns fare and times). A whole batch of six WebFetch calls can fail on a classifier
+  outage; retry later, the pages were fine.
+
 Related: [[verification-patterns]]

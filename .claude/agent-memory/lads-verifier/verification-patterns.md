@@ -352,4 +352,14 @@ Failure shapes seen in agent output (first seen Vancouver pilot 2026-09-29). Che
   Fixed-rule and Easter-cycle dates computed by the agents were right in every case (Rosenmontag, Mardi Gras, Orthodox Easter,
   Up Helly Aa, Guelaguetza, Palio, Naadam, Gion, Nebuta): check the arithmetic first, it costs nothing.
 
+- **Aggregator fare histories (midwest-fares, 2026-11-23 to 12-01).** Every KAYAK typical range, monthly median, booking
+  window and hub share held on re-read (about 160 figures, none wrong), and every RatePunk monthly-table figure held even after
+  the table's data stamp advanced. What moved: RatePunk's 'Regular price: $a - $b' line is LIVE and changed on 20 of 20 pages
+  within a day while the table stayed stamped; any band whose bound is that line is weakened (fare-grr-010, -040). KAYAK
+  'shortest listed itinerary' durations are rotating deal listings (changed on 3 of 3), so strip them and keep hub averages.
+  A 'about 26% below' saving attributed to a press report that printed a dollar figure; a 'Wizz Air base' where Wikipedia says
+  focus city; '2 weekly' read as '4 weekly' on an aeroroutes post. **How to apply:** for fare runs, ask the fetch for the
+  typical range, the 12-month average and the full month table in one call per page; treat RatePunk's regular range as a
+  dated reading, never a bound; recompute every 'X to Y weeks' summary from the per-route pages.
+
 Related: [[source-access-notes]]
