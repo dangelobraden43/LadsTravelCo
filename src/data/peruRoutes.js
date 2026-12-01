@@ -139,7 +139,7 @@ export const PERU_ROUTES = [
       'The budget route almost nobody puts in a brochure. A bus from Cusco to the Hidroeléctrica station runs six to seven hours over the Abra Málaga pass at 4,316 m, and from there it is about 11 km on foot along the railway line into Aguas Calientes, roughly two to three hours and close to flat beside the Urubamba. It costs a fraction of the train and buys back none of the day.',
     tiers: [
       { tier: 'Bus, one way', band: 'around 15', what: 'Six to seven hours from Cusco.' },
-      { tier: 'The walk', band: 'free', what: '11 km beside the tracks, 2 to 3 hours.' },
+      { tier: 'The walk', band: 'no charge', what: '11 km beside the tracks, 2 to 3 hours.' },
     ],
     sources: [
       {

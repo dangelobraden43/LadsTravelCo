@@ -5,6 +5,7 @@ import Footer from './Footer'
 import { Helmet } from 'react-helmet-async'
 import { IMAGES, NEW_IMAGES, BATCH3_IMAGES, HERO_IMAGES, HEIC_HERO_IMAGES } from './images-paths'
 import { gsap } from './utils/animations'
+import CloudImage from './CloudImage'
 import Splitting from 'splitting'
 import 'splitting/dist/splitting.css'
 import {
@@ -68,11 +69,14 @@ const DESTINATIONS = [
     line: 'Oktoberfest done right.',
     photo: BATCH3_IMAGES.munichMarienplatz,
   },
+  /* Poland left this list Dec 1 2026 (Brady: "we haven't been"); /poland stays reachable as a
+   * researched framework. Peru joined the same day: it had been live since Sept 8 and never listed. */
   {
-    name: 'Poland',
-    slug: 'poland',
-    line: "Krakow is the most underrated city we've been to.",
-    photo: NEW_IMAGES.pragueSkyline,
+    name: 'Peru',
+    slug: 'peru',
+    line: 'Lima to the Salkantay to Machu Picchu. Four ways in, compared.',
+    cloud: 'peru/machu-picchu-huayna-mist',
+    cloudAlt: 'Machu Picchu on its ridge with Huayna Picchu rising behind it',
   },
 ]
 
@@ -253,7 +257,18 @@ function DestinationTheater() {
       {/* Right: photo panel */}
       <div className="explore-photo-panel">
         <div className="explore-photo-inner" style={{ opacity: photoOpacity }}>
-          <img src={DESTINATIONS[active].photo} alt={DESTINATIONS[active].name} loading="eager" />
+          {DESTINATIONS[active].cloud ? (
+            <CloudImage
+              id={DESTINATIONS[active].cloud}
+              alt={DESTINATIONS[active].cloudAlt}
+              width={1920}
+              height={2560}
+              sizes="50vw"
+              objectPosition="center 42%"
+            />
+          ) : (
+            <img src={DESTINATIONS[active].photo} alt={DESTINATIONS[active].name} loading="eager" />
+          )}
         </div>
         <div className="explore-photo-overlay" />
         <div className="explore-photo-label">

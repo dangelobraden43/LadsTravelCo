@@ -1,5 +1,5 @@
 # THE LADS TRAVEL CO. — CLAUDE.md
-## Last Updated: November 24, 2026 (/local landmark layer: airports with researched fares, model cities, runways and a plane; the deals refresh and the "free" pass under way; all on feature/local-3d, preview only; the Nov 10 ship before it)
+## Last Updated: December 1, 2026 (SHIPPED: the 3D /local with its landmark layer and researched fares, the /bucket-list calendar, /2027, the deals refresh, the "free" pass; feature/local-3d merged to main; the Nov 10 ship before it)
 > Sept 29: trimmed 3,005 → ~1,700 lines. Old session logs and shipped queues moved
 > verbatim to **`docs/history.md`** (a record, never a work order); their durable
 > rules are distilled in **`HARD-WON LESSONS`** below.
@@ -43,19 +43,19 @@ Canonical total: **227 places · 14 validated cities · 11 countries · 4 contin
   serves. Then **`THE SEPTEMBER 8 QUEUE`**, which is the live work order, and
   `THE NEW FRAMEWORK AGENDA` behind it. **`THE OCTOBER VISION` sets next month.**
 Peru completed. Ford started May 18.
-🟡 **`/local` AND `/bucket-list` ARE REBUILT ON `feature/local-3d` — Vercel preview, NOT MERGED
-  (Nov 17, 2026).** Brady rejected the Nov 16 `/local` (black map on his GPU, too much "where we
-  have been", loose copy). Nov 17: the render fault is fixed (Bloom under a multisampled composer),
-  the page is an **information page with no walked/researched split**, each city leads with its
-  best-known places ordered by Wikipedia coverage read from Wikidata, and the copy is plainer.
-  `/bucket-list` on the same branch is a 2027 calendar of dated trips generated from two research
-  runs. Every count derived from `src/data/localIndex.js` and `src/data/bucketList.js`. See the
-  **NOVEMBER 17** and **NOVEMBER 11–16** records. The old SVG map (`GoodNews.jsx`) is deleted on
-  that branch. The `/outdoors` phone fix sits alone on `fix/outdoors-phone-title`.
+🟢 **`/local`, `/bucket-list` AND `/2027` SHIPPED December 1, 2026** (`feature/local-3d` merged to `main`
+  in the same push as this record; read `git log` for the merge hash). `/local` is the Midwest as a 3D
+  relief model, an **information page with no walked/researched split**: each city leads with its
+  best-known places ordered by Wikipedia coverage read from Wikidata; dated events from venues' own
+  calendars; 18 airports proven on Wikidata by IATA code with researched fare ranges from the four
+  gateways; 16 model cities, runways and a plane on approach from OpenStreetMap. `/bucket-list` is a
+  2027 calendar of verified trips and `/2027` the full-year schedule on the same data. Every count is
+  derived from `src/data/localIndex.js`, `src/data/bucketList.js`, `src/data/localFares.js` and
+  `src/data/localLandmarks.js`. See the **NOVEMBER 22 – DECEMBER 1**, **NOVEMBER 17** and
+  **NOVEMBER 11–16** records. The Sept 2 SVG map (`GoodNews.jsx`) and the `/outdoors` phone fix both
+  rode in this merge; `fix/outdoors-phone-title` was deleted as a duplicate.
   ⛔ **`/good-news` is RETIRED** — it permanently redirects to `/local`. Do not
   re-add its route or its rewrite.
-  On `main` today `/local` is still the Sept 2 SVG map: **113 places** (16 Good Views) plus the
-  Live Pulse (58 events from Sept 2, all expired) and Golfweek's top-20 golf slate.
 🟣 **PERU IS MERGED, LIVE AND INDEXED.** ✅ Shipped Sept 8 (`2446f94`), `noindex`
   lifted, in the sitemap at 0.9, and registered in `canonical.js` on Sept 16.
   ⛔ **The old "built but not merged" record in `THE PERU STANDARD-SETTER` below
@@ -278,7 +278,7 @@ shared checkout someone else is serving localhost from.
 
 ---
 
-## 🟡 NOVEMBER 22 – DECEMBER 1, 2026 — THE `/local` LANDMARK LAYER, THE FARES RUN, `/2027`, THE DEALS REFRESH, THE "FREE" PASS (branch `feature/local-3d`, PREVIEW, NOT MERGED)
+## 🟢 NOVEMBER 22 – DECEMBER 1, 2026 — THE `/local` LANDMARK LAYER, THE FARES RUN, `/2027`, THE DEALS REFRESH, THE "FREE" PASS (merged to `main` Dec 1 with this record)
 
 Brady, Nov 22, after reviewing the reworked page: keep going on `/local` "research forward"; add landmarks and
 animations around airports, stadiums and concert venues "where we can show the most information"; act as a
@@ -356,10 +356,20 @@ Spec: `docs/superpowers/specs/2026-11-22-local-landmarks-design.md`. Read `git l
    The "free" pass also stripped "the page carries/prints…" process sentences from the bucket data.
    Verified headless at 1440 and 390: 172 trips in 2027, 8 fare lines, no overflow.
 
-**Open for Brady:** review the landmark layer on the preview (fly into Chicago or Detroit; open O'Hare);
-pick the 2027 product direction; `/ship` when the deals refresh and the "free" pass have landed.
+**Shipped Dec 1 on Brady's "do a master review, make any polishing finishes then ship".** The master
+review was a fresh audit of all 24 routes at 1440 and 390 on the final build (see the Dec 1 line in
+SESSION START STATE). Also in the ship, from Brady's last two notes: **`/global` lists Peru now and not
+Poland** (its hand-typed list had carried Poland with a "we've been" line and never Peru; Peru's card
+uses the Machu Picchu hero through `CloudImage`), and the one real "free" the audit found on `/peru`
+was rewritten. **Open for Brady:** (a) **the Poland ruling** — he said "we haven't been", yet
+`canonical.js` still carries Krakow as a validated gold pin and `poland.js` contributes 15 of the 227
+counted places; demoting it to researched moves the site totals (227 → 212, 14 → 13 cities) and is a
+founder ruling, not a page edit, so nothing in the counts changed today; (b) **San Juan and Costa
+Rica frameworks next** ("at some point", Dec 1; both are on the November slate with their data banked);
+(c) pick the 2027 product direction; (d) re-read `/deals` Dec 3–4 and before Dec 15; (e) the Playwright
+MCP browser needs `/mcp` to reconnect for real-Chrome checks.
 
-## 🟡 NOVEMBER 17, 2026 — `/local` REJECTED AND REWORKED, THE BLACK MAP, THE `/bucket-list` CALENDAR, THE BUSINESS OVERVIEW (branch `feature/local-3d`, PREVIEW, NOT MERGED)
+## 🟢 NOVEMBER 17, 2026 — `/local` REJECTED AND REWORKED, THE BLACK MAP, THE `/bucket-list` CALENDAR, THE BUSINESS OVERVIEW (merged to `main` Dec 1)
 
 Brady reviewed the Nov 16 preview and rejected it: *"the 3d map doesnt really work its rendering black
 also the focus should be mostly just the concrete top recommendations and the verbage used should be
@@ -433,7 +443,7 @@ changed.** Read `git log` for the branch tip.
 `/ship` the branch or ask for changes; `/ship` `fix/outdoors-phone-title` on its own; the hub named
 "Notre Dame"; re-run the events parts every two to three weeks.
 
-## 🟡 NOVEMBER 11–16, 2026 — `/local` REBUILT AS A 3D MODEL OF THE MIDWEST (branch `feature/local-3d`, PREVIEW, NOT MERGED)
+## 🟢 NOVEMBER 11–16, 2026 — `/local` REBUILT AS A 3D MODEL OF THE MIDWEST (merged to `main` Dec 1, after the Nov 17 rework)
 
 Brady, Nov 11: *"taking the local page to a new level with all of the new 3d animation and design
 capabilities… deeper research inclusion of more event venues and tourist attractions… find all of the
@@ -1755,9 +1765,9 @@ not from memory, and not from this file's own previous record.**
 
 | | |
 |---|---|
-| `main` | **Nov 17: unchanged since the Nov 10 merge. `feature/local-3d` (the reworked `/local` + the `/bucket-list` calendar) and `fix/outdoors-phone-title` are pushed with Vercel previews; neither is merged; both wait for Brady's `/ship`.** Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
+| `main` | **Dec 1: the `feature/local-3d` merge (27 commits: the 3D `/local` with landmarks and fares, `/bucket-list`, `/2027`, the deals refresh, the "free" pass, the `/outdoors` phone fix) rides with this record; read `git log` for the hash and check Vercel READY by SHA at the next `/morning` if the line below does not record it.** Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
 | Working tree | clean at merge |
-| Pending `/ship` | **`feature/local-3d`** (the reworked 3D `/local` + the `/bucket-list` calendar) on Brady's approval of the preview; **`fix/outdoors-phone-title`** (the phone fix alone) whenever he says. |
+| Pending `/ship` | nothing. `fix/outdoors-phone-title` was deleted on Dec 1: its one commit is inside the merge. |
 | Vercel | Confirm the production deployment for the merge SHA reached **READY** at the start of the next session if this session did not record it below. |
 
 **✅ SHIPPED SEPT 29 (see `SEPTEMBER 29, 2026 — THE RESEARCH AGENTS`):** the 14
@@ -1965,8 +1975,8 @@ the research pipeline stands on its own without a Lads visit.
 |---|---|---|
 | **Lads Global** | `/global` | International frameworks (Dublin, Spain, Rome, Iceland, Prague, Vienna, Australia, Munich, Poland, Peru) |
 | **Lads Outdoors** | `/outdoors` | **The Parks Map** (since Nov 10, 2026): every U.S. national park on a 3D relief model, from Park Service records. The Ladder page is retired; Salkantay links to `/peru`. |
-| **Lads Bucket List** | `/bucket-list` | A 2027 calendar of dated trips generated from research runs (festivals, finals, carnivals, natural seasons, holidays), month by month, self-expiring (on `feature/local-3d` since Nov 17; four typed cards on `main` until it ships). |
-| **Lads Local** | `/local` | The Midwest as a 3D relief model, an information page: each city's best-known places ordered by Wikipedia coverage, dated events from venues' own calendars, cities as fly-ins (on `feature/local-3d` since Nov 17; the SVG map on `main` until it ships) + the `/michigan` framework. |
+| **Lads Bucket List** | `/bucket-list` and `/2027` | A 2027 calendar of dated trips generated from research runs (festivals, finals, carnivals, natural seasons, holidays), month by month and self-expiring; `/2027` is the full-year schedule on the same data (shipped Dec 1, 2026). |
+| **Lads Local** | `/local` | The Midwest as a 3D relief model, an information page: each city's best-known places ordered by Wikipedia coverage, dated events from venues' own calendars, airports with researched fares, model cities on fly-in (shipped Dec 1, 2026) + the `/michigan` framework. |
 
 Footer carries: Follow Along (socials, blog later), The Lads (team),
 brand mark. Everything else in nav is dead.
