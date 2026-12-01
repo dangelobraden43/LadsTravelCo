@@ -102,7 +102,7 @@ const KINDS = new Set(['festival', 'music', 'sport', 'culture', 'nature', 'holid
  * organiser's page" tail is cut; at most three sentences remain. The source link on the card
  * is where the provenance lives. */
 const PROCESS =
-  /\b(CONFIRMS|CORRECTS|REFUTES|Oct 12 file|the file said|the file|on fetch|not read|was read|were read|page read|pages read|snippet|could not be read|renders only|is recorded|not recorded|computed|by hand|this run|search result|search snippet|the brief|the verifier|WebFetch|aggregator|third-party)\b/i
+  /\b(CONFIRMS|CORRECTS|REFUTES|Oct 12 file|the file said|the file|on fetch|not read|was read|were read|page read|pages read|snippet|could not be read|renders only|is recorded|not recorded|computed|by hand|this run|search result|search snippet|the brief|the verifier|WebFetch|aggregator|third-party|the page (carries|prints|shows|lists|gives|says|does not)|the organiser's page (carries|prints|shows|lists|gives|says))\b/i
 const TAIL = /,?\s+(?:per|according to|as printed on|as listed on)\s+(?:the\s+)?[^.;]*?(?:reporting|announcement|release|page|site|notice|calendar|gazette|list|listing|bulletin)[^.;]*?\.?$/i
 function clean(claim) {
   const sentences = claim.split(/(?<=[.!?])\s+(?=[A-Z("'‘“])/)

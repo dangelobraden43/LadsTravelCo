@@ -278,7 +278,7 @@ shared checkout someone else is serving localhost from.
 
 ---
 
-## 🟡 NOVEMBER 22–24, 2026 — THE `/local` LANDMARK LAYER, THE FARES RUN, THE DEALS REFRESH, THE "FREE" PASS (branch `feature/local-3d`, PREVIEW, NOT MERGED)
+## 🟡 NOVEMBER 22 – DECEMBER 1, 2026 — THE `/local` LANDMARK LAYER, THE FARES RUN, `/2027`, THE DEALS REFRESH, THE "FREE" PASS (branch `feature/local-3d`, PREVIEW, NOT MERGED)
 
 Brady, Nov 22, after reviewing the reworked page: keep going on `/local` "research forward"; add landmarks and
 animations around airports, stadiums and concert venues "where we can show the most information"; act as a
@@ -332,7 +332,17 @@ Spec: `docs/superpowers/specs/2026-11-22-local-landmarks-design.md`. Read `git l
    `internal/research/holiday-deals-2026/2026-11-23T13-10/` (two `lads-deals-savings` parts + verifier) is
    in flight. The bucket list no longer prints "coming soon" even when quoting a box office.
 4. **The 2027 calendar as a paid product:** three directions were put to Brady in the companion (a Year
-   Planner, a Trip Windows subscription, per-trip guides); **no pick yet**. Nothing built.
+   Planner, a Trip Windows subscription, per-trip guides); **no pick yet**. What IS built (Dec 1, Brady:
+   *"the full 2027 travel schedule that includes all of the best events"*): **`/2027`**
+   (`src/Schedule2027Page.jsx` + `.css`, route, rewrite, sitemap 0.9), the public foundation any of the three
+   sits on: every verified 2027 trip from `bucketList.js` as a year at a glance (twelve month columns of
+   chips coloured by kind, each a jump to its card), **"Planned end to end"** (not a ranking: every trip
+   that lands inside a framework we have, 45 today), then month by month with the shared `TripCard`
+   (`src/trips.jsx`, also used by `/bucket-list`) and, on a trip in a city the fares run covers, a
+   **Midwest fare window** line derived from `localFares.js` (the span of the gateways' whole-year ranges,
+   the widest published booking window, the cheapest months the histories agree on; never a quote).
+   The "free" pass also stripped "the page carries/prints…" process sentences from the bucket data.
+   Verified headless at 1440 and 390: 172 trips in 2027, 8 fare lines, no overflow.
 
 **Open for Brady:** review the landmark layer on the preview (fly into Chicago or Detroit; open O'Hare);
 pick the 2027 product direction; `/ship` when the deals refresh and the "free" pass have landed.
