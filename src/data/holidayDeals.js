@@ -313,7 +313,7 @@ export const SALES = [
     group: 'airline-us',
     region: 'us',
     year: 2026,
-    summary: 'Up to $800 off flight-plus-hotel packages with a checkout code, through December 7',
+    summary: 'Up to $800 off vacation packages with a code, through December 7',
     bookStart: null,
     bookBy: '2026-12-07',
     fineprint: [

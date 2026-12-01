@@ -316,8 +316,11 @@ Spec: `docs/superpowers/specs/2026-11-22-local-landmarks-design.md`. Read `git l
    per gateway and destination the whole-year and low/shoulder/peak **ranges** (the span of two aggregators'
    published medians, named at each end), routing, flight time, booking window, arrival note, cautions;
    sentences about the research process and any sentence with a money amount are stripped; a point price in a
-   fare-range claim throws. **24 rows on the cards.** Verifier running at the time of writing (budget 36):
-   re-read the numbers below when it lands. What the run says a founder should know: no Google Flights, BTS
+   fare-range claim throws. **24 rows on the cards, every one re-read by the verifier (Dec 1): 215
+   findings, 190 confirmed · 24 weakened · 0 refuted · 1 unverifiable.** The weakened shape worth
+   knowing: RatePunk's "Regular price" line is live and moves daily while its tables stay stamped, so it
+   never bounds a published band; a weakened range now takes the verifier's bounds in the build tool.
+   What the run says a founder should know: no Google Flights, BTS
    or airline fare data was reachable, so every band is KAYAK + RatePunk history and says so; Delta's DTW–DUB
    summer 2027 is not filed yet; MSP–DUB is Delta-only and now runs through winter; GRR is one-stop everywhere.
    The flights agents stalled on the watchdog whenever they batched 10+ fetches: **three fetches per step,
@@ -329,8 +332,17 @@ Spec: `docs/superpowers/specs/2026-11-22-local-landmarks-design.md`. Read `git l
    general-purpose agent is doing the line-by-line pass under the rules in that backlog note (names, free
    time, founder voice and third-party offers untouched); **`/deals` was overdue** (2026 sales last read Nov
    10, and the page hides a sale not re-checked within a week once the watch window opens Nov 20) — run
-   `internal/research/holiday-deals-2026/2026-11-23T13-10/` (two `lads-deals-savings` parts + verifier) is
-   in flight. The bucket list no longer prints "coming soon" even when quoting a box office.
+   `internal/research/holiday-deals-2026/2026-11-23T13-10/` (two `lads-deals-savings` parts, 21 + 27
+   findings; verifier Dec 1: 48 verdicts, 28 confirmed · 19 weakened · 1 refuted (Ikon's code ended)).
+   **`/deals` now carries 21 2026 sales, every one re-read on the brand's own page on Travel Tuesday**
+   (`LIVE_CHECKED_ON` Dec 1, watch window to Dec 15): Southwest, Delta, Allegiant, Alaska+Hawaiian,
+   American, JetBlue Vacations, Lufthansa Group (U.S. eligibility unconfirmed, says so), Hostelworld,
+   Hilton, IHG, Hyatt, Royal Caribbean, Celebrity, Virgin Voyages, Norwegian, Carnival, G Adventures,
+   Intrepid, Contiki, EF Ultimate Break, Interrail. Cruise headline figures moved on every one of four
+   reads, so each cruise line carries its read date in the fine print. ⚠️ Next re-read Dec 3–4 (several
+   book-by dates land Dec 1–4) and again before Dec 15. The agents stalled whenever they batched
+   fetches; "three fetches per step, write the file first" is in their memory. The bucket list no longer
+   prints "coming soon" even when quoting a box office.
 4. **The 2027 calendar as a paid product:** three directions were put to Brady in the companion (a Year
    Planner, a Trip Windows subscription, per-trip guides); **no pick yet**. What IS built (Dec 1, Brady:
    *"the full 2027 travel schedule that includes all of the best events"*): **`/2027`**
