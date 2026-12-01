@@ -378,7 +378,7 @@ export const SALES = [
     group: 'stay',
     region: 'world',
     year: 2026,
-    summary: 'Cyber Sale: up to 30% off for members, 20% for everyone else, book by December 3',
+    summary: 'Cyber Sale: up to 30% off for members, 20% for others, by December 3',
     bookStart: '2026-11-17',
     bookBy: '2026-12-03',
     travelEnd: '2027-04-30',
@@ -429,7 +429,7 @@ export const SALES = [
     group: 'cruise',
     region: 'world',
     year: 2026,
-    summary: '75% off the second guest, up to $1,200 per room, billed as a Travel Tuesday offer',
+    summary: '75% off the second guest, up to $1,200 per room; ends Travel Tuesday',
     bookStart: null,
     bookBy: '2026-12-01',
     fineprint: [
