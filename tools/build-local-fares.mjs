@@ -117,13 +117,22 @@ for (const f of files.filter((x) => /^lads-flights\..*\.json$/.test(x) && !/\.(M
       continue
     }
     switch (val.topic) {
-      case 'fare-range':
+      case 'fare-range': {
+        // a weakened range takes the verifier's bounds: the first "$a to $b" pair in its sentence
+        if (v && v.verdict === 'weakened' && v.proposedClaim) {
+          const m = /\$\s?(\d[\d,]*)\s*(?:to|–|-)\s*\$?\s?(\d[\d,]*)/.exec(v.proposedClaim)
+          if (m) {
+            val.low = Number(m[1].replace(/,/g, ''))
+            val.high = Number(m[2].replace(/,/g, ''))
+          }
+        }
         if (!(Number.isFinite(val.low) && Number.isFinite(val.high) && val.low < val.high)) break
         if (val.season) row.ranges.push({ season: val.season, months: val.months || null, low: val.low, high: val.high, basis: val.basis || null, ...(v && v.verdict === 'confirmed' ? { checked: true } : {}) })
         else row.year = { low: val.low, high: val.high, basis: val.basis || null, ...(v && v.verdict === 'confirmed' ? { checked: true } : {}) }
         if (v && v.verdict === 'confirmed') row.checked = true
         addSource(row, x)
         break
+      }
       case 'routing':
         // the agents file two kinds of "routing": how you fly there, and how you reach town on arrival
         {
