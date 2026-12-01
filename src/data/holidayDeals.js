@@ -361,8 +361,7 @@ export const SALES = [
     group: 'stay',
     region: 'world',
     year: 2026,
-    summary:
-      '20% off in the U.S. and Canada for Honors members, up to 30% elsewhere, book by December 1',
+    summary: 'Honors members 20% off in the U.S. and Canada, more elsewhere, by December 1',
     bookStart: null,
     bookBy: '2026-12-01',
     fineprint: [
@@ -394,8 +393,7 @@ export const SALES = [
     group: 'stay',
     region: 'world',
     year: 2026,
-    summary:
-      'Cyber Sale: up to 25% off for members, up to 20% for everyone else, book by December 8',
+    summary: 'Cyber Sale: up to 25% off for members, 20% for others, by December 8',
     bookStart: '2026-11-03',
     bookBy: '2026-12-08',
     travelEnd: '2027-04-30',
@@ -412,8 +410,7 @@ export const SALES = [
     group: 'cruise',
     region: 'world',
     year: 2026,
-    summary:
-      'Black Friday cruise sale still live: “up to $1,000 off” on December 1, with the figure changing daily',
+    summary: '“Up to $1,000 off” on December 1; the headline figure changes daily',
     bookStart: null,
     bookBy: null,
     fineprint: [
