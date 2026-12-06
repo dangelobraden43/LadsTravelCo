@@ -69,6 +69,13 @@
   margin-bottom: 20px;
   backdrop-filter: blur(8px);
 }
+/* Researched tier: the same copper family as the per-card RESEARCH badge, so
+   the page-level and card-level claims read as one system. */
+.fw-hero-badge--research {
+  background: rgba(90, 154, 173, 0.35);
+  border: 1px solid rgba(138, 154, 176, 0.6);
+  color: #e6edf3;
+}
 .fw-hero-name {
   font-family: 'Space Grotesk', sans-serif;
   font-size: clamp(3rem, 7vw, 5rem);

@@ -325,6 +325,13 @@ export default function FrameworkPage({ data, heroImg }) {
     if (el) el.scrollIntoView({ behavior: 'smooth' })
   }
 
+  /* `tier: 'researched'` marks a framework nobody has walked yet. Every
+     surface that would otherwise claim a founder stood somewhere reads
+     differently: the hero badge, the places heading, the day-trip heading.
+     Per-spot `validated` flags still govern each card, so the day Brady rules
+     a spot visited it turns gold on its own while the page stays honest. */
+  const isResearched = data.tier === 'researched'
+
   // Support v2 spots array OR legacy categories
   const hasV2Spots = data.spots && data.spots.length > 0
   const totalSpots = hasV2Spots
@@ -384,7 +391,14 @@ export default function FrameworkPage({ data, heroImg }) {
           &larr; Back to The Lads Travel Co.
         </Link>
         <div className="fw-hero-content">
-          <div className="fw-hero-badge">PERSONALLY VALIDATED</div>
+          {/* A framework built from research before any founder has walked it
+              says so here, in copper, and never apologises for it (Brady,
+              Sept 29 2026). The badge used to be a hard-coded PERSONALLY
+              VALIDATED, which the first researched framework would have made a
+              false claim in the largest type on the page. */}
+          <div className={`fw-hero-badge${isResearched ? ' fw-hero-badge--research' : ''}`}>
+            {isResearched ? 'RESEARCHED FRAMEWORK' : 'PERSONALLY VALIDATED'}
+          </div>
           <h1 className="fw-hero-name">{data.name}</h1>
           <p className="fw-hero-tagline">{data.tagline}</p>
           {/* Resolved, not read. A heroStat carrying a `derive` token or
@@ -458,9 +472,17 @@ export default function FrameworkPage({ data, heroImg }) {
         <section id="spots" className="fw-section">
           <div className="fw-section-label">ALL PLACES</div>
           <h2 className="fw-section-title">
-            {totalSpots} Places —{' '}
-            {data.spots.filter((s) => s.validated && s.validator !== 'Research').length} Personally
-            Validated
+            {isResearched ? (
+              /* "0 Personally Validated" would be completeness accounting,
+                 which is banned; the tier says what these are instead. */
+              <>{totalSpots} Places, Researched</>
+            ) : (
+              <>
+                {totalSpots} Places —{' '}
+                {data.spots.filter((s) => s.validated && s.validator !== 'Research').length}{' '}
+                Personally Validated
+              </>
+            )}
           </h2>
 
           {/* Category filter pills */}
@@ -603,57 +625,66 @@ export default function FrameworkPage({ data, heroImg }) {
             )
         )}
 
-      {/* ===== DAY TRIPS ===== */}
-      <section id="day-trips" className="fw-section">
-        <div className="fw-section-label">DAY TRIPS</div>
-        <h2 className="fw-section-title">{data.dayTrips.length} Day Trips We Recommend</h2>
-        <div className="fw-trips-grid">
-          {data.dayTrips.map((trip, i) => (
-            /* The endorsement gradient and the link-tagging gate that used to
+      {/* ===== DAY TRIPS ===== Rendered only when there are any; a researched
+          framework does not "recommend" what nobody has done. */}
+      {data.dayTrips && data.dayTrips.length > 0 && (
+        <section id="day-trips" className="fw-section">
+          <div className="fw-section-label">DAY TRIPS</div>
+          <h2 className="fw-section-title">
+            {data.dayTrips.length} Day {data.dayTrips.length === 1 ? 'Trip' : 'Trips'}
+            {isResearched ? ' Worth Building Around' : ' We Recommend'}
+          </h2>
+          <div className="fw-trips-grid">
+            {data.dayTrips.map((trip, i) => (
+              /* The endorsement gradient and the link-tagging gate that used to
                be written out inline here now live in `BookingCTA` +
                `src/utils/affiliate.js`, because places need exactly the same
                two rules and a second copy would have drifted from this one.
                Behaviour for day trips is unchanged: `ladsRating` is still the
                only evidence, `bookingEndorsed: false` still forces neutral. */
-            <div key={i} className="fw-trip">
-              <div className="fw-trip-header">
-                <div>
-                  <div className="fw-trip-name">{trip.name}</div>
-                  <div className="fw-trip-from">FROM {trip.from.toUpperCase()}</div>
+              <div key={i} className="fw-trip">
+                <div className="fw-trip-header">
+                  <div>
+                    <div className="fw-trip-name">{trip.name}</div>
+                    <div className="fw-trip-from">FROM {trip.from.toUpperCase()}</div>
+                  </div>
+                  {trip.ladsRating && <div className="fw-trip-rating">Lads: {trip.ladsRating}</div>}
                 </div>
-                {trip.ladsRating && <div className="fw-trip-rating">Lads: {trip.ladsRating}</div>}
+                <p className="fw-trip-desc">{trip.description}</p>
+                <BookingCTA place={trip} className="fw-trip-book" />
               </div>
-              <p className="fw-trip-desc">{trip.description}</p>
-              <BookingCTA place={trip} className="fw-trip-book" />
-            </div>
-          ))}
-        </div>
-      </section>
+            ))}
+          </div>
+        </section>
+      )}
 
-      {/* ===== MAPS ===== */}
-      <section id="maps" className="fw-section">
-        <div className="fw-section-label">GOOGLE MAPS</div>
-        <h2 className="fw-section-title">Drop These Into Your Phone</h2>
-        <p className="fw-section-desc">
-          Open in Google Maps, hit save, and navigate like you live there. Every pub, restaurant,
-          and attraction pinned.
-        </p>
-        <div className="fw-maps-grid">
-          {data.mapsLinks.map((m, i) => (
-            <a
-              key={i}
-              href={m.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="fw-map-card"
-            >
-              <div className="fw-map-icon">&#128205;</div>
-              <div className="fw-map-name">{m.name}</div>
-              <div className="fw-map-cta">Open in Google Maps &rarr;</div>
-            </a>
-          ))}
-        </div>
-      </section>
+      {/* ===== MAPS ===== Only when a shared list exists; an empty grid under
+          "every pub pinned" would be a claim with nothing behind it. */}
+      {data.mapsLinks && data.mapsLinks.length > 0 && (
+        <section id="maps" className="fw-section">
+          <div className="fw-section-label">GOOGLE MAPS</div>
+          <h2 className="fw-section-title">Drop These Into Your Phone</h2>
+          <p className="fw-section-desc">
+            Open in Google Maps, hit save, and navigate like you live there. Every pub, restaurant,
+            and attraction pinned.
+          </p>
+          <div className="fw-maps-grid">
+            {data.mapsLinks.map((m, i) => (
+              <a
+                key={i}
+                href={m.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="fw-map-card"
+              >
+                <div className="fw-map-icon">&#128205;</div>
+                <div className="fw-map-name">{m.name}</div>
+                <div className="fw-map-cta">Open in Google Maps &rarr;</div>
+              </a>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* ===== LOGISTICS =====
           Renders only when there is something to show. Until Sept 29 2026 a
@@ -728,11 +759,14 @@ export default function FrameworkPage({ data, heroImg }) {
         </section>
       )}
 
-      {/* ===== LADS TAKE ===== */}
-      <div className="fw-lads-take">
-        <p className="fw-lads-take-quote">&ldquo;{data.ladsTake}&rdquo;</p>
-        <div className="fw-lads-take-attr">THE LADS&rsquo; TAKE</div>
-      </div>
+      {/* ===== LADS TAKE ===== A founder's words or nothing. An empty pair of
+          quotation marks is the silence announced, which is banned. */}
+      {data.ladsTake && (
+        <div className="fw-lads-take">
+          <p className="fw-lads-take-quote">&ldquo;{data.ladsTake}&rdquo;</p>
+          <div className="fw-lads-take-attr">THE LADS&rsquo; TAKE</div>
+        </div>
+      )}
 
       {/* ===== FOOTER NAV ===== */}
       <div className="fw-footer-nav">
