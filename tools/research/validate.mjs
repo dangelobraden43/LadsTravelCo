@@ -46,7 +46,9 @@ const MONEY_G = new RegExp(
   '|(?:\\b' + NUM + '\\s?(?:' + CUR + '|' + CUR_WORDS + ')\\b)', 'gi')
 const SEP = '(?:-|\u2013|\u2014|to|and)'
 const RANGE_BEFORE = new RegExp('\\d[\\d,.]*\\s*' + SEP + '\\s*$', 'i')
-const RANGE_AFTER = new RegExp('^\\s*' + SEP + '\\s*(?:[$\u20ac\u00a3]|S\\/)?\\s*\\d', 'i')
+/* "USD 40 to USD 60" is one span written twice, not two single amounts: the repeated
+ * currency after the separator is allowed (Dec 2026, after it bounced five files). */
+const RANGE_AFTER = new RegExp('^\\s*' + SEP + '\\s*(?:[$\u20ac\u00a3]|S\\/|(?:' + CUR + ')\\s?)?\\s*\\d', 'i')
 
 export const localToday = () => new Date().toLocaleDateString('en-CA')
 

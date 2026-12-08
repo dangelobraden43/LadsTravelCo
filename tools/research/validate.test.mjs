@@ -122,6 +122,10 @@ test('banned term in a claim is reported', () => {
 test('hasPointPrice: a range elsewhere in the claim does not excuse a point price (review #1)', () => {
   assert.equal(hasPointPrice('Entry is $25; guided tours run $40-60.'), true)
   assert.equal(hasPointPrice('Ages 12-17 pay $15.'), true)
+  /* a span that repeats its currency is still one span (Dec 2026) */
+  assert.equal(hasPointPrice('Experiences run USD 40 to USD 195 per person plus tax.'), false)
+  assert.equal(hasPointPrice('Rates run from USD 238 to USD 656 a night.'), false)
+  assert.equal(hasPointPrice('Entry is USD 10; tours run USD 40 to USD 60.'), true)
   assert.equal(hasPointPrice('Trains leave 2-3 times hourly; fare $12.'), true)
   assert.equal(hasPointPrice('Open 9 to 5; entry $20.'), true)
 })

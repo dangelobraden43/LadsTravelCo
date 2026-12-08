@@ -85,7 +85,10 @@ if the file breaks a rule. Format:
 3. **Money is a range.** `kind: "range"` carries `value.low < value.high` and an ISO
    currency. A single amount anywhere in a claim is rejected, **except** an official fixed
    fee (park entry, a set ticket price): set `"fixedPrice": true` and cite an `official` or
-   `government` source.
+   `government` source. **Write a range as one span, `USD 40 to 60` or `USD 40-60`, never
+   `USD 40 to USD 60`**: the validator reads the second form as two single amounts, and
+   that one habit bounced five of the Dec 2026 San Juan and Costa Rica files. A claim is
+   at most 600 characters; put the rest in `notes`.
    **Numbers you add up yourself are allowed** (Brady, Sept 29 2026), such as a daily
    budget built from meal, transit and ticket ranges, as long as they are rooted in
    quality sources: set `"derivedFrom": ["costs-003", "costs-007"]` naming the sourced
