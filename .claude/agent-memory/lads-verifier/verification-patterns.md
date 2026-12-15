@@ -378,4 +378,25 @@ Failure shapes seen in agent output (first seen Vancouver pilot 2026-09-29). Che
   December 1' vs TMR's Dec 4); (7) a 'next check' date in a finding's notes (Interrail, Nov 25) is a flag to re-read
   first. Verdict rule used: terms changed = weakened with today's wording; offer past its own end = refuted "ended".
 
+- **Two-month-old researched run re-verified (eclipse-2027-spain, 2026-12-14/15): 126 confirmed, 36 weakened, 0 refuted,
+  4 unverifiable.** Nothing on the eclipse geometry or official dates moved; the weakenings were currency and overstatement.
+  Shapes: (1) **Numbeo crowdsourced ranges drift within two months** (meal, beer, transit components all narrowed), so every
+  daily budget summed from them (shoestring/mid/comfort) has to be re-summed from the live components and the new bounds put
+  in proposedClaim; (2) **INE provisional months get revised** when the next release lands (ADR by tourist point), so a hotel
+  price finding read in October is wrong by a few euros in December: re-read with `?nult=6` and restate; (3) a press
+  "definitive approval" headline for a city STR rule was the council's "initial approval" on its own page: read the municipal
+  notice, not the headline; (4) **a government launch target carried as a date** (ETIAS "late 2026") after the Commission
+  dropped it: for any EU/UK border system, run a dated news search before confirming the start; (5) a transport closure
+  that lengthened between research and verify (Algeciras rail line, now to autumn 2027): re-read the infrastructure
+  operator's latest corridor notice; (6) a route list extended past the airport's own schedule (Gibraltar "flights from
+  Morocco and Birmingham" when the airport lists UK routes only); (7) a precedent figure attributed to the wrong article and
+  "seven regions" where the DGT note says three: re-read the press note for every number in a trap; (8) a cited page that
+  does not list the place the finding is about (a city guide cited for a quarter it names only in passing); (9) tourist
+  advice stated as official when only travel blogs carry it (the rosemary-sprig ruse) and an office/phone line absent from the
+  service's current official page (SATE Seville): say "guides report" and "not confirmed on a current official page";
+  (10) tipping norms overstated against a dated guide ("5-10%" where the guide says a few euros and over 10% is absurd);
+  (11) an eclipse "unprecedented" paraphrase and a percentage spread written as one figure (time-022): a range of
+  percentages is still a range and satisfies the point-price rule. A cited reference source can be retired outright (CIA
+  World Factbook, Feb 2026): check that the source still exists before judging the claim.
+
 Related: [[source-access-notes]]

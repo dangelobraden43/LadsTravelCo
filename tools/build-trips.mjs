@@ -120,9 +120,19 @@ function newestRun(destination) {
 }
 
 function loadRun(runDir) {
-  const load = (f) => JSON.parse(fs.readFileSync(path.join(runDir, f), 'utf8'))
+  /* An agent still writing its file leaves it unparseable for a moment: skip that file with a
+   * warning rather than kill the build; the next run picks it up. RUN.json must parse. */
+  const load = (f, required = false) => {
+    try {
+      return JSON.parse(fs.readFileSync(path.join(runDir, f), 'utf8'))
+    } catch (e) {
+      if (required) throw e
+      console.warn(`  skip ${path.basename(runDir)}/${f}: ${e.message.slice(0, 60)}`)
+      return {}
+    }
+  }
   const files = fs.readdirSync(runDir)
-  const run = load('RUN.json')
+  const run = load('RUN.json', true)
   const verdicts = new Map()
   let verifiedOn = null
   for (const vf of files.filter((f) => /^lads-verifier(\.[a-z0-9-]+)?\.json$/.test(f)).sort()) {

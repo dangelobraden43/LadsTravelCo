@@ -386,4 +386,25 @@ metadata:
   blocked brand settles its sale status. Cruise pages render CMS placeholders ('Previewing: Promo Dashboard Campaigns',
   blank countdowns, {dynamicYear}); the figures still change day to day, so the placeholder is not a reason to distrust them.
 
+- **Spain / eclipse 2027 re-verify (2026-12-14/15, ~34 searches + ~66 fetches for 141 findings, 137 real verdicts).**
+  403: space.com, es.usembassy.gov, xixerone.com, letsbookhotel.com; 429: railway.supply (its search excerpt
+  carried the Adif closure dates); theculturetrip.com timed out. **CIA World Factbook was retired in Feb 2026**: its
+  URLs return a retirement notice, so any agent citation of cia.gov factbook is a dead source (use GOV.UK, the
+  territory's own government site, or Wikipedia). policia.es PDFs come back as unreadable binary and the local PDF
+  Read needs poppler; the HTML `consejos` pages (`_es/colabora_participacion_planturismoseguro_consejos_es.php`)
+  and a domain-restricted WebSearch of policia.es carry the same advice. The Guardia Civil SATE page
+  (web.guardiacivil.es/en/colaboracion/planturismoseguro/ServicioAtencionTuristaExtranjero/) fetches and lists
+  its offices. INE table 46298 with `?nult=6` returns the latest six months of ADR by tourist point and silently
+  revises provisional months (re-read before confirming any hotel-price finding). Wikidata SPARQL with 23 QIDs
+  (P625, P772, P131, P576) returned every row in one call. eclipsophile.com gave a socket hang-up once, then read.
+  andaluciainforma.es `?p=<id>` links resolve to the article. home-affairs.ec.europa.eu's ETIAS page has been
+  stale since Oct 2025: use a dated news search (Which?, The Local, Euronews) for the launch status.
+  Fetch cleanly: astronomia.ign.es, eclipse.gsfc.nasa.gov, spainsolareclipse.com city pages, treseclipses.es,
+  timeanddate.com eclipse city pages, renfe.com and adif.es news, dgt.es press notes (`/comunicacion/notas-de-prensa/`),
+  juntadeandalucia.es press, aena.es statistics PDFs via the saved-path fallback, aeroroutes.com, euronews.com and
+  es.euronews.com (dated), euroweeklynews.com, thelocal.es (shows "updated" date), que.es, eldebate.com, sur.es,
+  diariodecadiz.es, malagahoy.es, anywhereweroam.com (shows "Last Updated"), nomadotravel.app guides, numbeo.com,
+  gibraltar.gov.gi press releases, visitgibraltar.gi, gov.uk travel advice and the UK-EU Gibraltar treaty page,
+  travel-europe.europa.eu ETIAS pages, frontex.europa.eu news.
+
 Related: [[verification-patterns]]

@@ -1,2 +1,2 @@
-- [Verification patterns](verification-patterns.md) — recurring agent errors: derived ranges, stale dates, invented trail ratings, non-permitted operators, overstated rules
-- [Source access notes](source-access-notes.md) — sites that 403/cert-fail; NPS + Wikidata + recreation.gov API tricks; official pages that fetch cleanly
+- [Verification patterns](verification-patterns.md) — recurring agent errors: derived ranges, stale dates, invented trail ratings, non-permitted operators, overstated rules; re-verify drift (Numbeo, INE, border-system dates)
+- [Source access notes](source-access-notes.md) — sites that 403/cert-fail; retired sources (CIA Factbook); NPS + Wikidata + recreation.gov + INE API tricks; official pages that fetch cleanly
