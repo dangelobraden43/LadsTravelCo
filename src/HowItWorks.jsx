@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { track } from './utils/track.js'
 import { useNavigate } from 'react-router-dom'
 import { AGENT_ROSTER } from './utils/siteStats.js'
 import './HowItWorks.css'
@@ -444,7 +445,10 @@ export default function HowItWorks() {
       )
     }
   }
-  const plan = () => navigate('/plan-your-trip')
+  const plan = () => {
+    track('plan_click', { source: 'how_it_works' })
+    navigate('/plan-your-trip')
+  }
 
   const panel = (
     <div

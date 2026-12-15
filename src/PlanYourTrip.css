@@ -797,3 +797,24 @@ button.pyt-stamp.is-done {
     transition: none !important;
   }
 }
+
+/* The upcoming trip a request is built around (?trip=), shown above the six things. */
+.pyt-trip {
+  display: grid;
+  gap: 4px;
+  margin: 0 0 20px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  border: 1px solid var(--gold);
+  background: var(--surface);
+}
+.pyt-trip b {
+  font-family: var(--editorial);
+  font-size: 20px;
+  font-weight: 400;
+  color: var(--cream);
+}
+.pyt-trip span:last-child {
+  font-size: 14px;
+  opacity: 0.75;
+}

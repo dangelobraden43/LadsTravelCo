@@ -1,5 +1,5 @@
 # THE LADS TRAVEL CO. — CLAUDE.md
-## Last Updated: December 14, 2026 (BUILT, NOT MERGED: `feature/sales-funnel` Phase 2 — the homepage as a sales page, the nav as a journey, /club, Poland retired, dead pages deleted, a 404; the Dec 1 ship before it)
+## Last Updated: December 14, 2026 (BUILT, NOT MERGED: `feature/sales-funnel` Phases 2 + 3 — the homepage as a sales page, the nav as a journey, /club, Poland retired, the six-field request, confirmation email, trip prefill, funnel events; the Dec 1 ship before it)
 > Sept 29: trimmed 3,005 → ~1,700 lines. Old session logs and shipped queues moved
 > verbatim to **`docs/history.md`** (a record, never a work order); their durable
 > rules are distilled in **`HARD-WON LESSONS`** below.
@@ -345,17 +345,55 @@ without his explicit approval**; the brief's process is inspect → propose → 
    And the Bash heredoc rule bit again through a `node -e` string: regex backslashes were eaten.
    **Write scripts with the Write tool.**
 
-**Open, in order (Phase 3 next, after Brady reviews the preview):** (a) **Phase 3 — the funnel:**
-Stage 1 six fields writing Airtable Status New on submit, Stage 2 = the existing steps on the same
-resume token, `?trip=` prefill + an Airtable `Trip` column, confirmation email (recommendation:
-MailerSend from a Vercel function once the domain is verified; Airtable automation as the zero-setup
-interim), `src/utils/track.js` → Umami events, Airtable Status lifecycle New → Qualified → Proposal
-sent → Paid → Delivered; Stripe Payment Links are sent by hand in the proposal (no checkout on the
-site yet). (b) **Phase 4 — `/trips`:** `src/data/trips.js` with `eventId` into `bucketList.js`,
-`TripPage.jsx`, 5–8 trips each through `/research`. (c) **Phase 5:** destinations polish, SEO, the
-legal drafts (terms, refund, disclaimer), and the **stale `/privacy`** (still names Cal.com, Shopify,
-GetYourGuide and says "no marketing email" while the quiz has an opt-in). (d) Delete `src/worlds/`.
-(e) The preview server from this session may still be listening on port 4174.
+**Brady approved Phase 2 on the Vercel preview (Dec 14 evening)** after two changes: the problem
+section was dropped and the hero line shortened (`e620f53`); later the same evening he asked for a
+time-saving line "around the front", so the hero's supporting line now opens **"Less time planning,
+more time travelling."**
+
+**Phase 3 shipped to the branch the same evening (read `git log` for the commit; `docs/funnel.md`
+is the operating manual):**
+1. **The first screen of `/plan-your-trip` is the whole request** (`StepStart` in
+   `OrganiserSteps.jsx`): first name, email, where (or "what should it feel like"), when (dates or
+   months), people, budget. "Send my request" posts `stage: 'quick'`; `api/intake.js` writes the row
+   **Status New, Stage Quick, Submitted at** at once and the quiz shows a Received screen
+   (`StepQuickSent`) offering "Add the details". The six original steps follow on the same resume
+   token and post `stage: 'full'` (Stage Full; Submitted at keeps the first time). Phone, occasion and
+   "how did you find us" moved into the detail steps. ⛔ **Rules in the handler, each under test:** a
+   draft autosave on a submitted row never touches Status; a quick save never moves Full back to
+   Quick; `CLIENT_STATUSES` is `['Draft','New']` so the full quiz can land on the lead, and any other
+   Status a founder set survives. `validateIntake(i, { quick })` is the six-field rule; the speed
+   floor for a quick request is 12 s (`MIN_MS.quick`).
+2. **`?trip=<bucketList id>`** prefills destination and dates (the event's own dates when ≤ 10 days,
+   its months otherwise) and shows a "Built around" card; `trip` / `tripName` ride in the answers and
+   in the new Airtable **`Trip`** column. **Airtable fields created Dec 14 (base `appMZByKEjR93axZb`,
+   table Intakes): `Trip` (text), `Stage` (Quick / Full).** The Status choices Qualified, Proposal
+   sent and Paid still need adding by hand (the API cannot add select options; steps in the doc).
+3. **Email** (`api/_lib/mail.js`): first submit only, a plain-text confirmation to the traveller
+   (what we have, the resume link, "a founder replies") and a note to brady@ladstravel.com with
+   reply-to the traveller. **MailerSend; a logged no-op until `MAILERSEND_API_KEY` is set in Vercel**
+   and ladstravel.com is verified there (DNS at Cloudflare). ⛔ Never a reason to fail an intake. No
+   price, no turnaround promise in either email. Interim: an Airtable "record created" notification,
+   two minutes in the UI.
+4. **Funnel events** (`src/utils/track.js` → Umami, already loaded site-wide): `plan_click` by
+   source (nav, hero, closing, how_it_works), `trip_customize`, `quiz_view`, `quiz_quick_sent`,
+   `quiz_details`, `quiz_full_sent`, `club_interest`. Vercel custom events need a paid plan.
+5. **Tests:** `tools/tests/intake-funnel.test.mjs` (11). `npm test` → 197. Verified in a real browser
+   at 390 and 1440 against `tools/intake/dev-server.mjs`: the Oktoberfest prefill, the quick request
+   stored New/Quick with the Trip column, the Received screen, Detail 1 prefilled, the autosave keeping
+   New. The dev server's "Unexpected token '<'" console errors are its SPA fallback answering the
+   Vercel analytics script paths with HTML, the local twin of the 404s.
+6. **Not done, by design:** no checkout on the site. A founder writes the proposal, creates a Stripe
+   Payment Link in the dashboard, pastes it in the email, moves the row to Proposal sent. ⛔ Never
+   change Stripe settings from code.
+
+**Open, in order:** (a) **Brady:** review Phase 3 on the preview; set `MAILERSEND_API_KEY` (or say
+so and I walk him through it); add the three Status choices; turn on the Airtable notification. (b)
+**Phase 4 — `/trips`:** `src/data/trips.js` with `eventId` into `bucketList.js`, `TripPage.jsx`, 5–8
+trips each through `/research`, "Customize this trip" carrying `?trip=`. (c) **Phase 5:**
+destinations polish, SEO, the legal drafts (terms, refund, disclaimer), and the **stale `/privacy`**
+(still names Cal.com, Shopify, GetYourGuide and says "no marketing email" while the quiz has an
+opt-in; the opt-in box is pre-checked, which the legal pass should look at). (d) Delete
+`src/worlds/`. (e) Preview servers from this session may still be listening on ports 4174 and 4180.
 
 ## 🟢 NOVEMBER 22 – DECEMBER 1, 2026 — THE `/local` LANDMARK LAYER, THE FARES RUN, `/2027`, THE DEALS REFRESH, THE "FREE" PASS (merged to `main` Dec 1 with this record)
 

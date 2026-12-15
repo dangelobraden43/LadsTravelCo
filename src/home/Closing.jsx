@@ -1,4 +1,5 @@
 import React from 'react'
+import { track } from '../utils/track.js'
 
 export default function Closing({ onPlan }) {
   return (
@@ -12,7 +13,14 @@ export default function Closing({ onPlan }) {
           take to plan it.
         </p>
         <div className="hm-actions">
-          <button type="button" className="hm-btn hm-btn--gold" onClick={onPlan}>
+          <button
+            type="button"
+            className="hm-btn hm-btn--gold"
+            onClick={() => {
+              track('plan_click', { source: 'closing' })
+              onPlan()
+            }}
+          >
             Start planning your trip
           </button>
         </div>

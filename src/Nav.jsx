@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import { track } from './utils/track.js'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import './Nav.css'
 
@@ -82,6 +83,7 @@ export default function Nav({ scrolled = true }) {
   }
   const plan = () => {
     setOpen(false)
+    track('plan_click', { source: 'nav' })
     navigate(PLAN_PATH)
   }
 

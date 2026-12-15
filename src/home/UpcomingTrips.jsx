@@ -1,5 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
+import { track } from '../utils/track.js'
 import { BUCKET_EVENTS } from '../data/bucketList'
 import { eventStatus, todayISO } from '../utils/events'
 import { KIND_LABELS, when } from '../trips'
@@ -63,7 +64,11 @@ export default function UpcomingTrips() {
                 </p>
                 <div className="hm-trip-links">
                   <Link to={`/2027#${e.id}`}>Details</Link>
-                  <Link className="hm-trip-go" to={`/plan-your-trip?trip=${e.id}`}>
+                  <Link
+                    className="hm-trip-go"
+                    to={`/plan-your-trip?trip=${e.id}`}
+                    onClick={() => track('trip_customize', { trip: e.id })}
+                  >
                     Customize this trip
                   </Link>
                 </div>

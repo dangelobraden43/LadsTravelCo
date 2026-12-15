@@ -44,8 +44,8 @@ export function reduceIntake(s, a) {
   }
 }
 
-export function serializeDraft({ data, step, resume, startedAt }) {
-  return JSON.stringify({ v: VERSION, data, step, resume, startedAt })
+export function serializeDraft(draft) {
+  return JSON.stringify({ v: VERSION, ...draft })
 }
 
 export function parseDraft(str) {

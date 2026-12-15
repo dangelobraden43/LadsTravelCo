@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { track } from '../utils/track.js'
 import { LAUNCH_LABEL } from '../utils/launch.js'
 
 /* The hero. One headline, one plain description, two actions.
@@ -47,11 +48,18 @@ export default function Hero({ onPlan }) {
           Your group. Your budget. <em>A trip worth taking.</em>
         </h1>
         <p className="hm-hero-sub">
-          We research the flights, stays, food, things to do and logistics. You get one plan built
-          around your group.
+          Less time planning, more time travelling. We research the flights, stays, food, things to
+          do and logistics, and hand you one plan built around your group.
         </p>
         <div className="hm-actions">
-          <button type="button" className="hm-btn hm-btn--gold" onClick={onPlan}>
+          <button
+            type="button"
+            className="hm-btn hm-btn--gold"
+            onClick={() => {
+              track('plan_click', { source: 'hero' })
+              onPlan()
+            }}
+          >
             Plan my trip
           </button>
           <Link className="hm-btn hm-btn--line" to="/2027">

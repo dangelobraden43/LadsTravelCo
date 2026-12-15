@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { track } from './utils/track.js'
 import { Link } from 'react-router-dom'
 import { FRAMEWORKS } from './data/canonical.js'
 import { LAUNCH_LABEL } from './utils/launch.js'
@@ -80,6 +81,7 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
         _subject: 'New Travel Club interest',
       })
       setStage('details')
+      track('club_interest', { stage: 'email', source })
     } catch {
       setError('That did not send. Check the address and try again, or email brady@ladstravel.com.')
     }
@@ -102,6 +104,7 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
         _subject: 'Travel Club preferences',
       })
       setStage('done')
+      track('club_interest', { stage: 'preferences', source })
     } catch {
       setError('That did not send. Try again, or email brady@ladstravel.com.')
     }

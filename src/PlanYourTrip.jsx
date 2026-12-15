@@ -1,6 +1,9 @@
 /* /plan-your-trip — the intake quiz. Spec: docs/superpowers/specs/2026-10-06-intake-to-guide-design.md
- * Hidden (noindex, unlinked) until INTAKE_LIVE: the route ships before the
- * Airtable credentials exist so it can be click-tested on a real phone. */
+ * Two stages since Dec 14 2026 (the sales-funnel plan): the first screen is a
+ * complete request in six things, stored as a New lead the moment it is sent, with
+ * a confirmation emailed; the six detail steps after it are optional and land on
+ * the same Airtable row. `?trip=<bucketList id>` opens the quiz built around an
+ * upcoming trip; `?resume=<token>` reopens a saved one. */
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
@@ -8,9 +11,13 @@ import './PlanYourTrip.css'
 import { emptyIntake, validateIntake } from './intake/schema.js'
 import { reduceIntake, serializeDraft, parseDraft } from './intake/draft.js'
 import { INTAKE_LIVE, DRAFT_KEY, CAL_URL } from './intake/config.js'
+import { MONTHS } from './intake/options.js'
+import { eventStatus } from './utils/events.js'
+import { track } from './utils/track.js'
 import {
   BoardingPass,
   StepStart,
+  StepQuickSent,
   StepTrip,
   StepCrew,
   StepBudget,
@@ -23,7 +30,7 @@ import {
 import CompanionFlow from './intake/CompanionFlow.jsx'
 
 const STEPS = [
-  { label: 'Start', stamp: 'Hello', View: StepStart },
+  { label: 'Your request', stamp: 'Hello', View: StepStart },
   { label: 'The trip', stamp: 'Trip', View: StepTrip },
   { label: 'Your crew', stamp: 'Crew', View: StepCrew },
   { label: 'Budget', stamp: 'Budget', View: StepBudget },
@@ -33,28 +40,31 @@ const STEPS = [
 ]
 const REVIEW = 7
 const SENT = 8
+const QUICK_SENT = 9
 const ROT = ['-7deg', '5deg', '-3deg', '8deg', '-6deg', '4deg', '-5deg']
 
-/* Field errors from the shared validator, in plain words, with the step that owns them. */
+/* Field errors from the shared validator, in plain words, with the step that owns
+ * them. On the first screen every error belongs to the first screen. */
 const FRIENDLY = [
   [/^name/, 0, 'Add your first name.'],
   [/^email/, 0, 'Check your email address.'],
-  [/^dest/, 1, 'Tell us where you want to go, or pick "Help me choose".'],
+  [/^dest/, 1, 'Tell us where you want to go, or tell us what it should feel like.'],
   [/^feels/, 1, 'Pick at least one feel so we can suggest places.'],
   [/^dates: both/, 1, 'Add both travel dates.'],
   [/^dates: return/, 1, 'Your return date is before your departure date.'],
+  [/^months/, 1, 'Pick at least one month that could work.'],
   [/^length/, 1, 'Pick roughly how long the trip is.'],
   [/^airport/, 1, 'Pick your home airport.'],
-  [/^adults/, 2, 'At least one adult is travelling.'],
+  [/^adults/, 2, 'At least one person is travelling.'],
   [/^budget/, 3, 'Pick a budget range.'],
   [/^top3/, 4, 'Pick your top interests (one to three).'],
   [/^phone/, 6, 'Add a phone number so we can text or call you, or choose email.'],
   [/^answers/, 6, 'Some answers are too long. Shorten the longest notes and try again.'],
 ]
-const explain = (errs) =>
+const explain = (errs, quick = false) =>
   errs.map((e) => {
     const hit = FRIENDLY.find(([re]) => re.test(e))
-    return hit ? { step: hit[1], text: hit[2] } : { step: 6, text: e }
+    return hit ? { step: quick ? 0 : hit[1], text: hit[2] } : { step: quick ? 0 : 6, text: e }
   })
 
 function loadDraft() {
@@ -65,14 +75,49 @@ function loadDraft() {
   }
 }
 
+/* An upcoming trip becomes the request's starting point: the destination is its
+ * place, and the dates are the event's own when it is short enough to travel
+ * around, or its months when it is a season. The traveller adjusts either. */
+const fmtDay = (iso) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
+function tripWhen(e) {
+  if (e.start && e.end)
+    return e.start === e.end
+      ? `${fmtDay(e.start)}, ${e.end.slice(0, 4)}`
+      : `${fmtDay(e.start)} to ${fmtDay(e.end)}, ${e.end.slice(0, 4)}`
+  if (e.start) return `${fmtDay(e.start)}, ${e.start.slice(0, 4)}`
+  return 'Dates to be confirmed'
+}
+function tripPrefill(e) {
+  const place = [e.city, e.country].filter(Boolean).join(', ')
+  const days =
+    e.start && e.end ? Math.round((Date.parse(e.end) - Date.parse(e.start)) / 86400000) : null
+  const state = { trip: e.id, tripName: e.name, destMode: 'know', dest: place || e.name }
+  if (days !== null && days <= 10)
+    Object.assign(state, { dateMode: 'fixed', start: e.start, end: e.end })
+  else {
+    const months = new Set()
+    for (const iso of [e.start, e.end]) if (iso) months.add(MONTHS[Number(iso.slice(5, 7)) - 1])
+    Object.assign(state, { dateMode: 'flex', months: [...months] })
+  }
+  return { state, info: { name: e.name, when: tripWhen(e), place } }
+}
+
 function Organiser() {
   const [params] = useSearchParams()
+  const tripId = params.get('trip') || ''
   const [draft] = useState(loadDraft)
   const [s, d] = useReducer(reduceIntake, null, () => ({
     ...emptyIntake(),
     ...(draft?.data || {}),
   }))
-  const [step, setStep] = useState(() => Math.min(draft?.step ?? 0, REVIEW))
+  /* A saved draft from before its request was sent reopens on the first screen;
+   * one whose request is in reopens where the detail steps were left. */
+  const [quick, setQuick] = useState(Boolean(draft?.quick))
+  const [step, setStep] = useState(() =>
+    draft?.quick ? (draft.step >= 1 && draft.step <= REVIEW ? draft.step : QUICK_SENT) : 0
+  )
+  const [tripInfo, setTripInfo] = useState(draft?.tripInfo || null)
   const [resume, setResume] = useState(draft?.resume || '')
   const [startedAt] = useState(() => draft?.startedAt || Date.now())
   const [invites, setInvites] = useState(() =>
@@ -80,7 +125,9 @@ function Organiser() {
       (draft?.data?.companions || []).filter((c) => c.invite).map((c) => [c.name, c.invite])
     )
   )
-  const [maxStep, setMaxStep] = useState(() => Math.min(draft?.step ?? 0, REVIEW))
+  const [maxStep, setMaxStep] = useState(() =>
+    draft?.quick ? Math.min(Math.max(draft.step ?? 1, 1), REVIEW) : 0
+  )
   const resumeRef = useRef(draft?.resume || '')
   const invitesRef = useRef({})
   const saveChain = useRef(Promise.resolve())
@@ -91,6 +138,32 @@ function Organiser() {
   const [stored, setStored] = useState(true)
   const [honeypot, setHoneypot] = useState('')
   const [copied, setCopied] = useState('')
+
+  useEffect(() => {
+    track('quiz_view', tripId ? { trip: tripId } : {})
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
+
+  /* ?trip=<id>: build the request around an upcoming trip, read from the same data
+   * as /2027 (loaded only when asked for). A trip that has ended prefills nothing. */
+  useEffect(() => {
+    if (!tripId || s.trip === tripId) return
+    let on = true
+    import('./data/bucketList.js')
+      .then(({ BUCKET_EVENTS }) => {
+        if (!on) return
+        const e = BUCKET_EVENTS.find((x) => x.id === tripId)
+        if (!e || eventStatus(e) === 'past') return
+        const { state, info } = tripPrefill(e)
+        d({ type: 'load', state })
+        setTripInfo(info)
+      })
+      .catch(() => {})
+    return () => {
+      on = false
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [tripId])
 
   /* ?resume=<token>: load the server copy, which wins over this device's. */
   useEffect(() => {
@@ -108,6 +181,12 @@ function Organiser() {
             (j.data.companions || []).filter((c) => c.invite).map((c) => [c.name, c.invite])
           )
         )
+        if (j.stage) {
+          /* The request is already in: the link lands on the detail steps. */
+          setQuick(true)
+          setMaxStep((m) => Math.max(m, 1))
+          setStep((cur) => (cur === 0 || cur === QUICK_SENT ? 1 : cur))
+        }
       })
       .catch(() => {})
   }, [params])
@@ -122,12 +201,14 @@ function Organiser() {
           step,
           resume,
           startedAt,
+          quick,
+          tripInfo,
         })
       )
     } catch {
       /* storage blocked: the server draft still saves on each step */
     }
-  }, [s, step, resume, startedAt, invites])
+  }, [s, step, resume, startedAt, invites, quick, tripInfo])
 
   useEffect(() => {
     invitesRef.current = invites
@@ -138,7 +219,7 @@ function Organiser() {
     window.history.replaceState({ ...(window.history.state || {}), pytStep: step }, '')
     const onPop = (e) => {
       const n = e.state?.pytStep
-      if (typeof n === 'number' && n < SENT) {
+      if (typeof n === 'number' && n !== SENT) {
         setStep(n)
         setProblems([])
       }
@@ -148,11 +229,11 @@ function Organiser() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [])
 
-  async function post(final, data) {
+  async function post(stage, data) {
     const body = {
       resume: resumeRef.current || undefined,
       data: { ...data, companions: withInvites(data.companions, invitesRef.current) },
-      final,
+      stage,
       meta: { honeypot, startedAt },
     }
     const res = await fetch('/api/intake', {
@@ -162,6 +243,21 @@ function Organiser() {
     })
     const j = await res.json().catch(() => ({}))
     return { res, j }
+  }
+
+  function remember(j) {
+    if (j.resume) {
+      resumeRef.current = j.resume
+      setResume(j.resume)
+    }
+    if (j.invites) {
+      const next = {
+        ...invitesRef.current,
+        ...Object.fromEntries(j.invites.map((x) => [x.name, x.invite])),
+      }
+      invitesRef.current = next
+      setInvites(next)
+    }
   }
 
   /* Saves run one after another, each with the latest resume token, so a double
@@ -174,23 +270,12 @@ function Organiser() {
     }
     saveChain.current = saveChain.current.then(async () => {
       try {
-        const { res, j } = await post(false, snapshot)
+        const { res, j } = await post('draft', snapshot)
         if (!res.ok) {
           setSaved('Saved on this device')
           return
         }
-        if (j.resume) {
-          resumeRef.current = j.resume
-          setResume(j.resume)
-        }
-        if (j.invites) {
-          const next = {
-            ...invitesRef.current,
-            ...Object.fromEntries(j.invites.map((x) => [x.name, x.invite])),
-          }
-          invitesRef.current = next
-          setInvites(next)
-        }
+        remember(j)
         setSaved(j.stored ? 'Saved ✓' : 'Saved on this device')
       } catch {
         setSaved('Saved on this device')
@@ -202,23 +287,73 @@ function Organiser() {
   function go(n) {
     if (n > step && step >= 1 && step <= 6) setFresh(step)
     if (n !== step) window.history.pushState({ ...(window.history.state || {}), pytStep: n }, '')
-    setMaxStep((m) => Math.max(m, n))
+    if (n <= REVIEW) setMaxStep((m) => Math.max(m, n))
     setStep(n)
     setProblems([])
     window.scrollTo({ top: 0 })
   }
 
   function next() {
-    if (step === 0) {
-      const v = validateIntake(s, { final: false })
-      if (!v.ok) {
-        setProblems(explain(v.errors))
-        return
-      }
-    }
+    if (step === 0) return submitQuick()
     if (step === REVIEW) return submit()
     saveDraft()
     go(step + 1)
+  }
+
+  const failure = (step, res, j) =>
+    res.status === 400
+      ? explain(j.errors || [], step === 0)
+      : res.status === 422
+        ? [
+            {
+              step,
+              text:
+                j.reason === 'too-fast'
+                  ? 'That was quicker than we expected. Please check your answers and send again.'
+                  : "We couldn't send this. Your answers are saved on this device; email brady@ladstravel.com and we'll sort it out.",
+            },
+          ]
+        : res.status === 502
+          ? [
+              {
+                step,
+                text: "We couldn't save that just now. Your answers are kept on this device; try again in a minute.",
+              },
+            ]
+          : null
+
+  /* The six things. On success the request exists as a lead, whatever happens next. */
+  async function submitQuick() {
+    const v = validateIntake(s, { quick: true })
+    if (!v.ok) {
+      setProblems(explain(v.errors, true))
+      return
+    }
+    setSending(true)
+    try {
+      await saveChain.current
+      const { res, j } = await post('quick', s)
+      const why = failure(0, res, j)
+      if (why) setProblems(why)
+      else if (!res.ok) throw new Error(String(res.status))
+      else {
+        remember(j)
+        setStored(Boolean(j.stored))
+        setQuick(true)
+        setMaxStep((m) => Math.max(m, 1))
+        track('quiz_quick_sent', s.trip ? { trip: s.trip } : {})
+        go(QUICK_SENT)
+      }
+    } catch {
+      setProblems([
+        {
+          step: 0,
+          text: "Couldn't reach us. Your answers are saved on this device; try again in a moment.",
+        },
+      ])
+    } finally {
+      setSending(false)
+    }
   }
 
   async function submit() {
@@ -230,28 +365,14 @@ function Organiser() {
     setSending(true)
     try {
       await saveChain.current
-      const { res, j } = await post(true, s)
-      if (res.status === 400) setProblems(explain(j.errors || []))
-      else if (res.status === 422)
-        setProblems([
-          {
-            step: REVIEW,
-            text:
-              j.reason === 'too-fast'
-                ? 'That was quicker than we expected. Please check your answers and send again.'
-                : "We couldn't send this. Your answers are saved on this device; email brady@ladstravel.com and we'll sort it out.",
-          },
-        ])
-      else if (res.status === 502)
-        setProblems([
-          {
-            step: REVIEW,
-            text: "We couldn't save that just now. Your answers are kept on this device; try again in a minute.",
-          },
-        ])
+      const { res, j } = await post('full', s)
+      const why = failure(REVIEW, res, j)
+      if (why) setProblems(why)
       else if (!res.ok) throw new Error(String(res.status))
       else {
+        remember(j)
         setStored(Boolean(j.stored))
+        track('quiz_full_sent', {})
         /* Only forget the local copy once the server has it (review #2). */
         if (j.stored) {
           try {
@@ -286,11 +407,16 @@ function Organiser() {
   const ink = step >= 1 && step <= 6 ? `var(--pyt-ink-${step})` : 'var(--gold)'
   const View = STEPS[step]?.View
   const label =
-    step < REVIEW
-      ? `Step ${step + 1} of 7 · ${STEPS[step].label}`
-      : step === REVIEW
-        ? 'Check your pass'
-        : 'Sent'
+    step === 0
+      ? 'Your request'
+      : step < REVIEW
+        ? `Detail ${step} of 6 · ${STEPS[step].label}`
+        : step === REVIEW
+          ? 'Check your pass'
+          : step === QUICK_SENT
+            ? 'Received'
+            : 'Sent'
+  const resumeUrl = resume ? `${window.location.origin}/plan-your-trip?resume=${resume}` : ''
 
   return (
     <div className="pyt-shell" style={{ '--pyt-ink': ink }}>
@@ -299,7 +425,7 @@ function Organiser() {
           <Link to="/">The Lads Travel Co</Link>
           <span>{label}</span>
         </div>
-        {step < SENT && (
+        {step >= 1 && step < SENT && (
           <div className="pyt-stamps">
             {STEPS.slice(1).map((st, j) => {
               const i = j + 1
@@ -324,9 +450,22 @@ function Organiser() {
       </header>
 
       <main className="pyt-main" key={step}>
-        {step < REVIEW && <View s={s} d={d} invites={invites} onCopy={copy} />}
+        {step === 0 && <StepStart s={s} d={d} trip={tripInfo} />}
+        {step >= 1 && step < REVIEW && <View s={s} d={d} invites={invites} onCopy={copy} />}
         {step === REVIEW && <StepReview s={s} onGoto={go} errors={problems.map((p) => p.text)} />}
         {step === SENT && <StepSent s={s} stored={stored} calUrl={CAL_URL} />}
+        {step === QUICK_SENT && (
+          <StepQuickSent
+            s={s}
+            stored={stored}
+            resumeUrl={resumeUrl}
+            onCopy={copy}
+            onContinue={() => {
+              track('quiz_details', {})
+              go(1)
+            }}
+          />
+        )}
         {step !== REVIEW && problems.length > 0 && (
           <div className="pyt-alert" role="alert">
             {problems.map((p) => (
@@ -345,7 +484,7 @@ function Organiser() {
         )}
         {copied && copied !== 'select' && (
           <p className="pyt-hint" role="status">
-            Link copied. Send it to them however you like.
+            Link copied.
           </p>
         )}
         {copied === 'select' && (
@@ -365,20 +504,26 @@ function Organiser() {
         />
       </main>
 
-      {step !== SENT && (
+      {step !== SENT && step !== QUICK_SENT && (
         <nav className="pyt-foot" aria-label="Quiz navigation">
           <div className="pyt-foot-in">
             {step > 0 && (
-              <button type="button" className="pyt-back" onClick={() => go(step - 1)}>
+              <button
+                type="button"
+                className="pyt-back"
+                onClick={() => go(step === 1 && quick ? QUICK_SENT : step - 1)}
+              >
                 Back
               </button>
             )}
             <span className="pyt-saved" aria-live="polite">
-              {saved}
+              {step > 0 ? saved : ''}
             </span>
             <button type="button" className="pyt-next" disabled={sending} onClick={next}>
               {step === 0
-                ? "Let's go"
+                ? sending
+                  ? 'Sending…'
+                  : 'Send my request'
                 : step === 6
                   ? 'Check my pass'
                   : step === REVIEW
