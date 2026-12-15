@@ -1,1 +1,1 @@
-- [Flight source lessons](reference_flight_sources.md) — clean/blocked sources (KAYAK route pages = best historical fares; RatePunk URL format), off-season "no nonstop" trap, sales-window arithmetic, event-week traps, how to build a validator-safe fare band
+- [Flight source lessons](reference_flight_sources.md) — clean/blocked sources (KAYAK route pages = best historical fares; Priceline = second host for domestic; RatePunk URL format and gaps), off-season "no nonstop" trap, Saturday-only leisure routes, sales-window arithmetic, how to build a validator-safe fare band

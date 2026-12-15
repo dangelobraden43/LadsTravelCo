@@ -32,6 +32,8 @@ const DealsPage = lazy(() => import('./DealsPage'))
 const ParksMapPage = lazy(() => import('./ParksMapPage'))
 const BucketListPage = lazy(() => import('./BucketListPage'))
 const Schedule2027Page = lazy(() => import('./Schedule2027Page'))
+const TripsPage = lazy(() => import('./TripsPage'))
+const TripPage = lazy(() => import('./TripPage'))
 const LocalPage = lazy(() => import('./LocalPage'))
 const PrivacyPage = lazy(() => import('./PrivacyPage'))
 // ShopPage stays in src/ but is not routed while the Shopify store is suspended (Sept 29 2026).
@@ -115,6 +117,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="/outdoors/parks" element={<Navigate to="/outdoors" replace />} />
             <Route path="/bucket-list" element={<BucketListPage />} />
             <Route path="/2027" element={<Schedule2027Page />} />
+            <Route path="/trips" element={<TripsPage />} />
+            <Route path="/trips/:slug" element={<TripPage />} />
             <Route path="/local" element={<LocalPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/shop" element={<Navigate to="/" replace />} />

@@ -2,6 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '../utils/track.js'
 import { BUCKET_EVENTS } from '../data/bucketList'
+import { TRIPS } from '../data/trips'
 import { eventStatus, todayISO } from '../utils/events'
 import { KIND_LABELS, when } from '../trips'
 import { IMAGES, NEW_IMAGES, BATCH3_IMAGES } from '../images-paths'
@@ -25,7 +26,10 @@ export default function UpcomingTrips() {
   const today = todayISO()
   const trips = PICKS.map(([id, img]) => {
     const e = BUCKET_EVENTS.find((x) => x.id === id)
-    return e && eventStatus(e, today) !== 'past' ? { ...e, img: img || FALLBACK } : null
+    const built = TRIPS.find((t) => t.eventId === id)
+    return e && eventStatus(e, today) !== 'past'
+      ? { ...e, img: img || FALLBACK, href: built ? `/trips/${built.slug}` : `/2027#${e.id}` }
+      : null
   }).filter(Boolean)
   if (!trips.length) return null
 
@@ -43,8 +47,8 @@ export default function UpcomingTrips() {
               is going.
             </p>
           </div>
-          <Link className="hm-more" to="/2027">
-            See every 2027 trip
+          <Link className="hm-more" to="/trips">
+            See the upcoming trips
           </Link>
         </div>
 
@@ -63,7 +67,7 @@ export default function UpcomingTrips() {
                   {e.country && e.country !== e.city ? `, ${e.country}` : ''}
                 </p>
                 <div className="hm-trip-links">
-                  <Link to={`/2027#${e.id}`}>Details</Link>
+                  <Link to={e.href}>Details</Link>
                   <Link
                     className="hm-trip-go"
                     to={`/plan-your-trip?trip=${e.id}`}

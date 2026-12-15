@@ -1,1 +1,1 @@
-- [Sources and fetch tricks](reference_sources_and_fetch_tricks.md) — NPS Data API (DEMO_KEY) coords, NPS closures page, Wikipedia batch/redirect traps, SPARQL patterns, blocked sites
+- [Sources and fetch tricks](reference_sources_and_fetch_tricks.md) — NPS Data API (DEMO_KEY) coords + alerts, USFS alerts, Wikipedia batch/redirect/QID-collision traps, SPARQL patterns, blocked sites (Fodor's, Discover PR, Atlas Obscura)

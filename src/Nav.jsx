@@ -17,12 +17,13 @@ import './Nav.css'
 
 export const NAV_ITEMS = [
   { label: 'How it works', to: '/#how-it-works' },
-  { label: 'Upcoming trips', to: '/2027' },
+  { label: 'Upcoming trips', to: '/trips' },
   { label: 'Destinations', to: '/global' },
   { label: 'Club', to: '/club' },
 ]
 
 export const GUIDE_ITEMS = [
+  { label: 'Full 2027 schedule', to: '/2027' },
   { label: 'Bucket list', to: '/bucket-list' },
   { label: 'National parks', to: '/outdoors' },
   { label: 'Lads Local', to: '/local' },

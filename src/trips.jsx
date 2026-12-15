@@ -3,6 +3,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import { eventStatus } from './utils/events'
+import { FARES, FARES_META } from './data/localFares'
 
 export const KIND_LABELS = {
   festival: 'Festival',
@@ -125,10 +126,48 @@ export function TripCard({ e, today, extra }) {
           </a>
         )}
         {fw && <Link to={fw[0]}>{fw[1]} &rarr;</Link>}
-        <Link to="/plan-your-trip" className="bl-plan">
+        <Link to={`/plan-your-trip?trip=${e.id}`} className="bl-plan">
           Plan this trip
         </Link>
       </div>
     </article>
+  )
+}
+
+/* The Midwest fare window on a trip card (/2027) and a trip page (/trips/<slug>). */
+const money = (n) => `$${Math.round(n).toLocaleString()}`
+const monthsText = (ms) => (ms && ms.length ? ms.map((m) => SHORT[m - 1]).join(', ') : null)
+
+/* One fare window per destination city, drawn from every gateway's rows: the cheapest months the
+ * histories agree on and the widest booking window published. Never a single number. */
+function fareWindow(city) {
+  const rows = FARES.filter((f) => f.destination === city)
+  if (!rows.length) return null
+  const months = [...new Set(rows.flatMap((r) => r.cheapestMonths || []))].sort((a, b) => a - b)
+  const leads = rows.flatMap((r) => r.leadDays || [])
+  const lows = rows.filter((r) => r.year).map((r) => r.year)
+  return {
+    city,
+    gateways: rows.map((r) => r.origin),
+    cheapestMonths: months,
+    leadDays: leads.length ? [Math.min(...leads), Math.max(...leads)] : null,
+    yearLow: lows.length ? Math.min(...lows.map((r) => r.low)) : null,
+    yearHigh: lows.length ? Math.max(...lows.map((r) => r.high)) : null,
+  }
+}
+
+export function FareNote({ e, className = 'sc-fare' }) {
+  const city = FARE_CITY[e.city] || FARE_CITY[(e.city || '').split(',')[0].trim()]
+  const w = city ? fareWindow(city) : null
+  if (!w) return null
+  return (
+    <p className={className}>
+      From the Midwest ({w.gateways.join(', ')}): typical round trips {money(w.yearLow)}&ndash;
+      {money(w.yearHigh)} across the year
+      {w.leadDays ? `, lowest when booked ${w.leadDays[0]} to ${w.leadDays[1]} days out` : ''}
+      {w.cheapestMonths.length ? `; cheapest months to fly ${monthsText(w.cheapestMonths)}` : ''}.
+      Fare history, not a quote
+      {FARES_META.checkedOn ? `, read ${longDate(FARES_META.checkedOn)}` : ''}.
+    </p>
   )
 }

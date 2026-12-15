@@ -1,2 +1,2 @@
-- [Entry source lessons](source-lessons.md) — state.gov/usembassy 403; ETIAS portal JS-only; Ireland/UK live URLs + ETA traps; budget order
+- [Entry source lessons](source-lessons.md) — state.gov/usembassy 403; ETIAS portal JS-only; Ireland/UK live URLs + ETA traps; US-territory (PR) sources: DMO 403, TSA/APHIS/Factbook-archive; Costa Rica: gov sites don't surface, use nacion.com/ICT/CDC, scope SIM searches to carriers; budget order
 - [Gibraltar border regime](gibraltar-border-regime.md) — pre-15 July 2026 Gibraltar/La Linea guidance is obsolete; check source dates

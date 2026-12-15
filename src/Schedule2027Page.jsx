@@ -15,7 +15,6 @@ import { Nav } from './App'
 import Footer from './Footer'
 import { visibleEvents, todayISO } from './utils/events'
 import { BUCKET_EVENTS, BUCKET_META } from './data/bucketList'
-import { FARES, FARES_META } from './data/localFares'
 import {
   KIND_LABELS,
   KIND_ORDER,
@@ -23,7 +22,7 @@ import {
   SHORT,
   TripCard,
   frameworkFor,
-  FARE_CITY,
+  FareNote,
   longDate,
   monthLabel,
 } from './trips'
@@ -31,43 +30,6 @@ import './BucketListPage.css'
 import './Schedule2027Page.css'
 
 const YEAR = 2027
-const money = (n) => `$${Math.round(n).toLocaleString()}`
-const monthsText = (ms) => (ms && ms.length ? ms.map((m) => SHORT[m - 1]).join(', ') : null)
-
-/* One fare window per destination city, drawn from every gateway's rows: the cheapest months the
- * histories agree on and the widest booking window published. Never a single number. */
-function fareWindow(city) {
-  const rows = FARES.filter((f) => f.destination === city)
-  if (!rows.length) return null
-  const months = [...new Set(rows.flatMap((r) => r.cheapestMonths || []))].sort((a, b) => a - b)
-  const leads = rows.flatMap((r) => r.leadDays || [])
-  const lows = rows.filter((r) => r.year).map((r) => r.year)
-  return {
-    city,
-    gateways: rows.map((r) => r.origin),
-    cheapestMonths: months,
-    leadDays: leads.length ? [Math.min(...leads), Math.max(...leads)] : null,
-    yearLow: lows.length ? Math.min(...lows.map((r) => r.low)) : null,
-    yearHigh: lows.length ? Math.max(...lows.map((r) => r.high)) : null,
-  }
-}
-
-function FareNote({ e }) {
-  const city = FARE_CITY[e.city] || FARE_CITY[(e.city || '').split(',')[0].trim()]
-  const w = city ? fareWindow(city) : null
-  if (!w) return null
-  return (
-    <p className="sc-fare">
-      From the Midwest ({w.gateways.join(', ')}): typical round trips {money(w.yearLow)}&ndash;
-      {money(w.yearHigh)} across the year
-      {w.leadDays ? `, lowest when booked ${w.leadDays[0]} to ${w.leadDays[1]} days out` : ''}
-      {w.cheapestMonths.length ? `; cheapest months to fly ${monthsText(w.cheapestMonths)}` : ''}.
-      Fare history, not a quote
-      {FARES_META.checkedOn ? `, read ${longDate(FARES_META.checkedOn)}` : ''}.
-    </p>
-  )
-}
-
 export default function Schedule2027Page() {
   const [kind, setKind] = useState('all')
   const today = todayISO()
