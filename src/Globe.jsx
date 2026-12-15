@@ -14,7 +14,6 @@ import icelandData from './data/iceland'
 import pragueData from './data/prague'
 import viennaData from './data/vienna'
 import munichData from './data/munich'
-import polandData from './data/poland'
 import michiganData from './data/michigan'
 import peruData from './data/peru'
 import { derivePinCount } from './utils/derive'
@@ -33,7 +32,6 @@ const FRAMEWORK_DATA = {
   prague: pragueData,
   vienna: viennaData,
   munich: munichData,
-  poland: polandData,
   michigan: michiganData,
   peru: peruData,
 }

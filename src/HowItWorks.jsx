@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { track } from './utils/track.js'
 import { useNavigate } from 'react-router-dom'
 import { AGENT_ROSTER } from './utils/siteStats.js'
 import './HowItWorks.css'
@@ -112,30 +113,34 @@ function Icon({ id }) {
   )
 }
 
+/* Four steps, rewritten Dec 14 2026 to the visitor's journey: tell us, we
+ * research and build, you receive the plan, you book it yourself. The research
+ * pipeline is still described, one click down, where a curious visitor can
+ * read it; it is no longer the headline. */
 const STEPS = [
   {
     icon: 'brief',
-    title: 'Share your trip',
-    more: 'Learn more',
-    text: "Tell us where you want to go, when, who's traveling and what you want to spend.",
+    title: 'Tell us about your trip',
+    more: 'What we ask',
+    text: 'Where you want to go, roughly when, who is going and what you want to spend. About ninety seconds.',
   },
   {
     icon: 'research',
-    title: 'We research everything',
-    more: 'Meet the specialists',
-    text: `${cap(word(N))} specialized AI agents cover flights, lodging, getting around, costs, timing, points and deals at the same time.`,
-  },
-  {
-    icon: 'verify',
-    title: 'Every detail is verified',
-    more: 'How we verify',
-    text: "An independent fact-checker confirms each finding against its original source. Anything we can't confirm is left out.",
+    title: 'We research and build your framework',
+    more: 'How the research works',
+    text: `${cap(word(N))} research specialists cover flights, places to stay, getting around, costs, timing and deals. An independent fact-check confirms each finding against its source.`,
   },
   {
     icon: 'plan',
-    title: 'Your plan, tailored',
+    title: 'You receive your plan',
     more: 'What you receive',
-    text: 'Our founders shape it around your group and budget, with the savings and booking deadlines already worked out.',
+    text: 'A day-by-day framework with budget ranges, booking deadlines and the savings we found, reviewed by our founders before it reaches you.',
+  },
+  {
+    icon: 'verify',
+    title: 'You book it yourself',
+    more: 'Why we work this way',
+    text: 'We do not sell flights, hotels or tickets. You book directly with the airlines, hotels and operators, with every link and deadline in hand.',
   },
 ]
 
@@ -144,11 +149,11 @@ function Detail({ i, onPlan }) {
   if (i === 0) {
     return (
       <div className="hw-detail">
-        <span className="hw-k">Step 01 &middot; Share your trip</span>
-        <h4>Everything we need to plan it properly.</h4>
+        <span className="hw-k">Step 01 &middot; Tell us about your trip</span>
+        <h4>Six things to start. Everything else is optional.</h4>
         <p className="hw-lead">
-          A few details up front let us research the trip you actually want to take, not a generic
-          version of it.
+          The first screen asks for the essentials and sends them to us straight away. If you want
+          to add more, you can, and your group can add their own answers from their phones.
         </p>
         <div className="hw-cols">
           {[
@@ -194,11 +199,12 @@ function Detail({ i, onPlan }) {
   if (i === 1) {
     return (
       <div className="hw-detail">
-        <span className="hw-k">Step 02 &middot; We research everything</span>
-        <h4>{cap(word(N))} specialists, working in parallel.</h4>
+        <span className="hw-k">Step 02 &middot; We research and build your framework</span>
+        <h4>{cap(word(N))} specialists, then a fact-check, then our founders.</h4>
         <p className="hw-lead">
-          Each agent owns one part of the trip and researches it in depth. Select one to see what it
-          covers.
+          Each research specialist owns one part of the trip and works from primary sources:
+          operators, transit authorities, park services and government sites. Select one to see what
+          it covers.
         </p>
         <div className="hw-lanes">
           {LANES.map((lane) => {
@@ -233,22 +239,9 @@ function Detail({ i, onPlan }) {
           )}
         </div>
         <p className="hw-srcline">
-          They work from primary sources first: operators, transit authorities, park services and
-          government sites.
-        </p>
-      </div>
-    )
-  }
-  if (i === 2) {
-    return (
-      <div className="hw-detail">
-        <span className="hw-k">Step 03 &middot; Every detail is verified</span>
-        <h4>A second set of eyes on every fact.</h4>
-        <p className="hw-lead">
           {checkers.length === 1
-            ? `A ${checkerOrdinal} agent, dedicated to fact-checking, reviews the research independently.`
-            : 'Dedicated fact-checking agents review the research independently.'}{' '}
-          It opens the original source behind each finding and decides one of three things.
+            ? `Then a ${checkerOrdinal} agent, dedicated to fact-checking, opens the original source behind each finding and decides one of three things.`
+            : 'Then dedicated fact-checking agents open the original source behind each finding and decide one of three things.'}
         </p>
         <div className="hw-flow">
           <div className="hw-tile">
@@ -272,25 +265,54 @@ function Detail({ i, onPlan }) {
             <span>If it can&apos;t be confirmed, it doesn&apos;t reach your plan.</span>
           </div>
         </div>
-        <div className="hw-example">
-          <span className="hw-k">From a recent research run</span>
-          <p>
-            A widely shared figure put the Museum of Anthropology in Vancouver at{' '}
-            <s>about 530,000 objects</s>. The museum&apos;s own page says it holds{' '}
-            <em>nearly 50,000 works</em>, and that a separate archaeology lab in the same building
-            holds another 535,000. The plan gives both numbers and says which is which.
-          </p>
-          <small>
-            Checked against moa.ubc.ca on October 6, 2026. Prices are shown as ranges with the date
-            they were checked, and re-checked before you travel.
-          </small>
+      </div>
+    )
+  }
+  if (i === 3) {
+    return (
+      <div className="hw-detail">
+        <span className="hw-k">Step 04 &middot; You book it yourself</span>
+        <h4>We plan. You hold the bookings.</h4>
+        <p className="hw-lead">
+          The Lads Travel Co. is not a travel agency. We do not sell or reserve flights, hotels,
+          tickets or tours, and no money for your trip passes through us.
+        </p>
+        <div className="hw-cols">
+          {[
+            [
+              'You keep control',
+              'Every booking is in your name, on your card, with the provider directly. Change it, cancel it or upgrade it without asking us.',
+            ],
+            [
+              'Nothing is marked up',
+              'A plan is priced as a plan. The flights and rooms cost what the provider charges, and we show the range we found and the date we found it.',
+            ],
+            [
+              'Deadlines, not pressure',
+              'The framework says what sells out and when it is worth booking, so you can take your time with everything else.',
+            ],
+            [
+              'Where we earn a commission',
+              'Some activity links go through Viator, which pays us a commission at no extra cost to you. Each one is marked where it appears.',
+            ],
+          ].map(([b, s]) => (
+            <div className="hw-tile" key={b}>
+              <b>{b}</b>
+              <span>{s}</span>
+            </div>
+          ))}
+        </div>
+        <div className="hw-panel-cta">
+          <button className="hw-btn" onClick={onPlan}>
+            Plan my trip &rarr;
+          </button>
         </div>
       </div>
     )
   }
   return (
     <div className="hw-detail">
-      <span className="hw-k">Step 04 &middot; Your plan, tailored</span>
+      <span className="hw-k">Step 03 &middot; You receive your plan</span>
       <h4>A plan you can book with confidence.</h4>
       <p className="hw-lead">
         We turn the verified research into a plan built around your group, your pace and your
@@ -326,7 +348,7 @@ function Detail({ i, onPlan }) {
       </div>
       <div className="hw-panel-cta">
         <button className="hw-btn" onClick={onPlan}>
-          Plan your trip &rarr;
+          Plan my trip &rarr;
         </button>
       </div>
     </div>
@@ -423,7 +445,10 @@ export default function HowItWorks() {
       )
     }
   }
-  const plan = () => navigate('/plan-your-trip')
+  const plan = () => {
+    track('plan_click', { source: 'how_it_works' })
+    navigate('/plan-your-trip')
+  }
 
   const panel = (
     <div
@@ -452,12 +477,17 @@ export default function HowItWorks() {
   )
 
   return (
-    <section className={`hw${seen ? ' hw-seen' : ''}`} ref={rootRef} aria-labelledby="hw-title">
+    <section
+      className={`hw${seen ? ' hw-seen' : ''}`}
+      ref={rootRef}
+      aria-labelledby="hw-title"
+      id="how-it-works"
+    >
       <div className="hw-eyebrow">How it works</div>
       <h2 id="hw-title">Every trip, planned in four steps.</h2>
       <p className="hw-sub">
-        We pair a team of specialized AI research agents with independent fact-checking and hands-on
-        planning from our founders, so your trip is thorough, accurate and built around you.
+        You tell us about the trip. We research it, check it and build the framework around your
+        group. You book it, directly with the providers, with everything already worked out.
       </p>
 
       <div className="hw-steps">
@@ -495,7 +525,7 @@ export default function HowItWorks() {
 
       <div className="hw-cta">
         <button className="hw-btn" onClick={plan}>
-          Plan your trip &rarr;
+          Plan my trip &rarr;
         </button>
       </div>
     </section>

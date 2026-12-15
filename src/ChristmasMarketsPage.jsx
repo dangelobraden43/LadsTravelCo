@@ -553,8 +553,8 @@ export default function ChristmasMarketsPage() {
                 <Link className="xm-btn xm-btn-main" to="/plan-your-trip">
                   Plan my Christmas trip
                 </Link>
-                <Link className="xm-btn xm-btn-ghost" to="/join">
-                  Join the founding list
+                <Link className="xm-btn xm-btn-ghost" to="/club">
+                  About the Travel Club
                 </Link>
               </div>
             </div>

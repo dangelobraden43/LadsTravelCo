@@ -8,6 +8,10 @@ export function emptyIntake() {
     occasion: '',
     heard: '',
     optIn: true,
+    /* An upcoming trip the request is built around (a bucketList.js id and its
+     * name), set when the quiz opens from a "Customize this trip" link. */
+    trip: '',
+    tripName: '',
     destMode: 'know',
     dest: '',
     nearby: 'Yes, show us',
@@ -214,7 +218,11 @@ function textFields(o) {
   return Object.entries(o).filter(([, v]) => typeof v === 'string')
 }
 
-export function validateIntake(i, { final }) {
+/* Three levels. A draft needs a name and an email. A QUICK request (the six things
+ * on the first screen, Dec 14 2026) needs the trip basics a founder can reply to:
+ * who, where (or what it should feel like), when, how many, what it should cost.
+ * A FULL request adds the rest of the quiz. */
+export function validateIntake(i, { final = false, quick = false } = {}) {
   const errors = []
   if (!i.name || !i.name.trim()) errors.push('name: required')
   if (!EMAIL.test(i.email || '')) errors.push('email: not a valid address')
@@ -226,16 +234,19 @@ export function validateIntake(i, { final }) {
   for (const list of ['mustDo', 'avoid', 'booked', 'shareWith']) {
     if ((i[list] || []).length > 20) errors.push(`${list}: more than 20 entries`)
   }
-  if (final) {
+  if (final || quick) {
     if (i.destMode === 'know' && !i.dest.trim()) errors.push('dest: required')
     if (i.destMode === 'help' && !i.feels.length) errors.push('feels: pick at least one')
     if (i.dateMode === 'fixed') {
       if (!ISO.test(i.start) || !ISO.test(i.end)) errors.push('dates: both required')
       else if (i.end < i.start) errors.push('dates: return is before departure')
-    } else if (!i.length) errors.push('length: required')
-    if (!i.airport) errors.push('airport: required')
+    } else if (final && !i.length) errors.push('length: required')
+    else if (quick && !i.length && !i.months.length) errors.push('months: pick at least one')
     if (!(i.adults >= 1)) errors.push('adults: at least one')
     if (!i.budget) errors.push('budget: required')
+  }
+  if (final) {
+    if (!i.airport) errors.push('airport: required')
     const known = Object.keys(O.INTERESTS)
     if (!i.top3.length || i.top3.length > 3) errors.push('top3: pick one to three')
     if (i.top3.some((t) => !known.includes(t))) errors.push('top3: unknown interest')

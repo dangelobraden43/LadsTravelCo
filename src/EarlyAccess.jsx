@@ -1,45 +1,37 @@
-import { Link } from 'react-router-dom'
 import React, { useState } from 'react'
+import { track } from './utils/track.js'
+import { Link } from 'react-router-dom'
 import { FRAMEWORKS } from './data/canonical.js'
 import { LAUNCH_LABEL } from './utils/launch.js'
 import './EarlyAccess.css'
 
-/* EARLY ACCESS — the site's first real call to action.
+/* THE TRAVEL CLUB INTEREST LIST.
  *
- * WHY IT EXISTS. Until Sept 17 2026 the only way to reach us from the site was
- * a Formspree form inside /lads, a page that is not in the nav. So a stranger
- * who liked what they saw had nowhere to go. The plan opens a capped founding
- * cohort on January 1 2027, and a capped cohort with no audience in front of it
- * is the single largest business risk on the board.
+ * This component was "Early access" from Sept 17 to Dec 14 2026, with a capped
+ * first cohort and an autumn trip-advising track. Brady ruled Dec 14: the
+ * Club lives at /club, the cap and the "founding" language go, and trips go
+ * through the quiz at /plan-your-trip rather than a second form. The file
+ * keeps its name because /local imports it; what it says is new.
  *
- * ⛔ THE COPY RULES THIS COMPONENT LIVES UNDER, and they are not negotiable:
- *   1. No "free", no "no cost", no "complimentary". That string has been purged
- *      from this codebase three times (May 31, Aug 25 in the JSON-LD, Sept 2 in
- *      seo.js). Brady ruled on Sept 17 2026 that the autumn advising is offered
- *      WITHOUT a cost claim on the site — what it costs is said in the reply,
- *      not on the page. Do not add the word back.
- *   2. No price, ever. Pricing is a founder decision locked in December.
+ * ⛔ THE COPY RULES, unchanged:
+ *   1. No "free", no "no cost". Purged three times before Sept 17; not coming back.
+ *   2. No price, ever. Pricing is a founder decision.
  *   3. Nothing is sold, reserved or guaranteed here. Joining a list is joining
  *      a list, and the page says exactly that.
- *   4. The launch date renders from LAUNCH_LABEL. If it slips, it slips once.
+ *   4. The launch date renders from LAUNCH_LABEL.
  *
- * THE SHAPE. Email first, everything after it optional. One field and a button
- * is the whole commitment; the useful questions only appear once someone is
- * already on the list, so a person who answers nothing is still captured. The
- * two tracks then self-select: people with a trip this year fall into a fuller
- * intake, people without go on the founding list.
- */
+ * THE SHAPE. Email first, everything after it optional. The email posts on its
+ * own submission the moment it is given, so someone who answers nothing else
+ * is still on the list. */
 
 const ENDPOINT = 'https://formspree.io/f/xvzvekkk'
 
-/* Destination chips are DERIVED from the canonical table, so the list of places
- * we ask about can never drift from the list we actually cover. Adding a
- * framework adds its country here with no edit. */
+/* Derived from the canonical table so the places we ask about can never drift
+ * from the places we cover. */
 const DESTINATIONS = [...new Set(FRAMEWORKS.flatMap((f) => f.countries))].sort()
 
 const WHEN = ['Next 3 months', 'Within 6 months', 'Sometime in 2027', 'Just dreaming for now']
-const WHO = ['Solo', 'Couple', 'Group of mates', 'Family', 'Bigger group']
-const GROUP_SIZE = ['2', '3–4', '5–8', '9–15', '16+']
+const WHO = ['Solo', 'Couple', 'Group of friends', 'Family', 'Bigger group']
 
 function Chip({ on, children, ...rest }) {
   return (
@@ -54,21 +46,12 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
   const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-
   const [where, setWhere] = useState([])
   const [when, setWhen] = useState('')
   const [who, setWho] = useState('')
 
-  const [hasTrip, setHasTrip] = useState(false)
-  const [tripWhere, setTripWhere] = useState('')
-  const [tripWhen, setTripWhen] = useState('')
-  const [tripSize, setTripSize] = useState('')
-  const [tripHardest, setTripHardest] = useState('')
-
-  /* Functional update, deliberately. Reading `where` from the render closure
-   * loses a selection when two chips are tapped before React commits the
-   * first — found in testing on Sept 17 2026, when Ireland and Peru were both
-   * tapped and only Peru reached the payload. */
+  /* Functional update, deliberately: reading `where` from the render closure
+   * dropped a selection when two chips were tapped quickly (Sept 17 2026). */
   const toggle = (setList, value) =>
     setList((prev) => (prev.includes(value) ? prev.filter((x) => x !== value) : [...prev, value]))
 
@@ -85,9 +68,6 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
     if (!res.ok) throw new Error('rejected')
   }
 
-  /* The email goes on its own submission the moment it is given. If someone
-   * abandons the optional questions we still have the only field that matters,
-   * which is the entire reason the form is split. */
   async function submitEmail(e) {
     e.preventDefault()
     if (busy) return
@@ -95,12 +75,13 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
     setError('')
     try {
       await post({
-        Form: 'Early access — list',
+        Form: 'Travel Club — interest',
         Email: email,
         Source: source,
-        _subject: 'New early-access signup',
+        _subject: 'New Travel Club interest',
       })
       setStage('details')
+      track('club_interest', { stage: 'email', source })
     } catch {
       setError('That did not send. Check the address and try again, or email brady@ladstravel.com.')
     }
@@ -114,20 +95,16 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
     setError('')
     try {
       await post({
-        Form: hasTrip ? 'Early access — trip enquiry' : 'Early access — preferences',
+        Form: 'Travel Club — preferences',
         Email: email,
         Source: source,
         'Wants to go': where,
         Timing: when,
         'Travelling as': who,
-        'Trip this year': hasTrip ? 'Yes' : 'No',
-        'Trip — where': tripWhere,
-        'Trip — when': tripWhen,
-        'Trip — group size': tripSize,
-        'Trip — hardest part': tripHardest,
-        _subject: hasTrip ? 'Trip enquiry — 2026 advising' : 'Early-access preferences',
+        _subject: 'Travel Club preferences',
       })
       setStage('done')
+      track('club_interest', { stage: 'preferences', source })
     } catch {
       setError('That did not send. Try again, or email brady@ladstravel.com.')
     }
@@ -137,18 +114,35 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
   const compact = variant === 'compact'
 
   return (
-    <section className={'ea' + (compact ? ' ea-compact' : '')} id="early-access">
+    <section className={'ea' + (compact ? ' ea-compact' : '')} id="club-interest">
       <div className="ea-inner">
         {stage === 'email' && (
           <>
-            <div className="ea-eyebrow">Early access</div>
+            <div className="ea-eyebrow">The Lads Travel Club</div>
+            {/* /club already opens with the "more than one trip a year" line as
+                its h1, so the full variant there takes a different title. */}
             <h2 className="ea-title">
-              Be first <em>through the door.</em>
+              {compact ? (
+                <>
+                  For people who take <em>more than one trip a year.</em>
+                </>
+              ) : (
+                <>
+                  Hear what it includes <em>before anyone else.</em>
+                </>
+              )}
             </h2>
             <p className="ea-lede">
-              The Lads Travel Club opens {LAUNCH_LABEL}, and the founding group is capped. We would
-              rather look after a small number of people properly than a lot of people badly. Leave
-              your email and you will hear from us before it opens.
+              The Club opens {LAUNCH_LABEL}. Leave your email and you hear what it includes before
+              anyone else, with no obligation.
+              {compact && (
+                <>
+                  {' '}
+                  <Link to="/club" className="ea-mail">
+                    About the Club
+                  </Link>
+                </>
+              )}
             </p>
 
             <form className="ea-form" onSubmit={submitEmail}>
@@ -167,13 +161,13 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
                 onChange={(e) => setEmail(e.target.value)}
               />
               <button className="ea-btn" type="submit" disabled={busy}>
-                {busy ? 'Sending…' : 'Join the list'}
+                {busy ? 'Sending…' : 'Keep me posted'}
               </button>
             </form>
 
             <p className="ea-fine">
-              One email, nothing else required. We are not selling anything today and nothing here
-              reserves a place.
+              One email, nothing else required. Nothing is sold here and nothing reserves a place.
+              Planning a specific trip? <Link to="/plan-your-trip">Start there instead.</Link>
             </p>
             {error && (
               <p className="ea-error" role="alert">
@@ -190,8 +184,8 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
               Three quick ones, <em>if you have a minute.</em>
             </h2>
             <p className="ea-lede">
-              All optional. It helps us build the right things first, and it means the first thing
-              we send you is something you actually care about.
+              All optional. It tells us what to build first, and it means the first thing we send
+              you is something you care about.
             </p>
 
             <form className="ea-form-block" onSubmit={submitDetails}>
@@ -213,7 +207,7 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
               </fieldset>
 
               <fieldset className="ea-set">
-                <legend className="ea-legend">When are you thinking?</legend>
+                <legend className="ea-legend">When is your next trip?</legend>
                 <div className="ea-chips">
                   {WHEN.map((w) => (
                     <Chip key={w} on={when === w} onClick={() => setWhen(when === w ? '' : w)}>
@@ -224,7 +218,7 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
               </fieldset>
 
               <fieldset className="ea-set">
-                <legend className="ea-legend">Who would you be travelling with?</legend>
+                <legend className="ea-legend">Who do you usually travel with?</legend>
                 <div className="ea-chips">
                   {WHO.map((w) => (
                     <Chip key={w} on={who === w} onClick={() => setWho(who === w ? '' : w)}>
@@ -234,100 +228,9 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
                 </div>
               </fieldset>
 
-              {/* TRACK TWO. The autumn advising offer. Stated without any cost
-                  claim, per the rule at the top of this file. */}
-              <div className="ea-trip">
-                <button
-                  type="button"
-                  className="ea-trip-toggle"
-                  aria-expanded={hasTrip}
-                  onClick={() => setHasTrip(!hasTrip)}
-                >
-                  <span className="ea-tick" aria-hidden="true">
-                    {hasTrip ? '✓' : ''}
-                  </span>
-                  <span>
-                    <strong>I have a trip coming up before the end of the year.</strong>
-                    <span className="ea-trip-sub">
-                      We are advising a handful of trips this autumn while we build. Tell us about
-                      yours and we will come back to you.
-                    </span>
-                  </span>
-                </button>
-
-                {hasTrip && (
-                  <p className="ea-trip-sub ea-trip-quiz">
-                    Planning a real trip? <Link to="/plan-your-trip">Tell us about it in full</Link>{' '}
-                    and your group can add their own answers.
-                  </p>
-                )}
-                {hasTrip && (
-                  <div className="ea-trip-form">
-                    <div className="ea-field">
-                      <label className="ea-label" htmlFor="ea-tw">
-                        Where are you going?
-                      </label>
-                      <input
-                        id="ea-tw"
-                        className="ea-input ea-input-full"
-                        placeholder="Dublin and Galway, a week"
-                        value={tripWhere}
-                        onChange={(e) => setTripWhere(e.target.value)}
-                      />
-                    </div>
-
-                    <div className="ea-field">
-                      <label className="ea-label" htmlFor="ea-td">
-                        Roughly when?
-                      </label>
-                      <input
-                        id="ea-td"
-                        className="ea-input ea-input-full"
-                        placeholder="Late October, dates not fixed"
-                        value={tripWhen}
-                        onChange={(e) => setTripWhen(e.target.value)}
-                      />
-                    </div>
-
-                    <fieldset className="ea-set">
-                      <legend className="ea-legend">How many of you?</legend>
-                      <div className="ea-chips">
-                        {GROUP_SIZE.map((g) => (
-                          <Chip
-                            key={g}
-                            on={tripSize === g}
-                            onClick={() => setTripSize(tripSize === g ? '' : g)}
-                          >
-                            {g}
-                          </Chip>
-                        ))}
-                      </div>
-                    </fieldset>
-
-                    <div className="ea-field">
-                      <label className="ea-label" htmlFor="ea-th">
-                        What is the hardest part so far?
-                      </label>
-                      <textarea
-                        id="ea-th"
-                        className="ea-textarea"
-                        rows={3}
-                        placeholder="Everything says the same ten places and we cannot tell which are actually worth it."
-                        value={tripHardest}
-                        onChange={(e) => setTripHardest(e.target.value)}
-                      />
-                      <p className="ea-fine">
-                        This is the most useful thing you can tell us. It is what the whole company
-                        is built to fix.
-                      </p>
-                    </div>
-                  </div>
-                )}
-              </div>
-
               <div className="ea-actions">
                 <button className="ea-btn" type="submit" disabled={busy}>
-                  {busy ? 'Sending…' : hasTrip ? 'Send this over' : 'Send these'}
+                  {busy ? 'Sending…' : 'Send these'}
                 </button>
                 <button type="button" className="ea-skip" onClick={() => setStage('done')}>
                   Skip for now
@@ -349,9 +252,8 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
               We will be <em>in touch.</em>
             </h2>
             <p className="ea-lede">
-              {hasTrip
-                ? 'We have your trip. One of us will read it properly and come back to you — it will be a person, not an autoresponder.'
-                : `You are on the list. The next time you hear from us it will be worth opening, and the Club opens ${LAUNCH_LABEL}.`}
+              You are on the list. The next time you hear from us it will be worth opening, and the
+              Club opens {LAUNCH_LABEL}.
             </p>
             <p className="ea-fine">
               Anything else, we are at{' '}

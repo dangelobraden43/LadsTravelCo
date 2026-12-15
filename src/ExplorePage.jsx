@@ -1,6 +1,7 @@
-import React, { useState, useEffect, useRef } from 'react'
+import React, { useState, useEffect, useRef, Suspense, lazy } from 'react'
 import { useNavigate, Link } from 'react-router-dom'
-import { Nav, PhotoStrip } from './App'
+import { Nav } from './App'
+import PhotoStrip from './PhotoStrip'
 import Footer from './Footer'
 import { Helmet } from 'react-helmet-async'
 import { IMAGES, NEW_IMAGES, BATCH3_IMAGES, HERO_IMAGES, HEIC_HERO_IMAGES } from './images-paths'
@@ -15,6 +16,10 @@ import {
   COUNTRIES,
   CONTINENTS,
 } from './utils/siteStats.js'
+
+/* The globe lived on the homepage until Dec 14 2026. It belongs with the
+   destinations: pins are the frameworks, and a click goes to one. */
+const Globe = lazy(() => import('./Globe'))
 
 /* No `spots` field here on purpose. Each of these nine carried a hardcoded
  * count and seven of the nine had gone stale - Rome read 25 against 27, Spain
@@ -86,66 +91,6 @@ const strip2 = [
   IMAGES.pragueAerial,
   BATCH3_IMAGES.templeBarDublin,
   NEW_IMAGES.sistineChapel,
-]
-
-const HEADED = [
-  {
-    category: 'TREKS',
-    items: [
-      {
-        name: 'Lima + Huacachina + Salkantay + Machu Picchu',
-        desc: 'Lima to the oasis, ATV through red mountains, five days on the Salkantay, then standing at a wonder of the world.',
-        status: 'now',
-      },
-      {
-        name: 'Tour du Mont Blanc',
-        desc: 'We\u2019ve been to Europe. We haven\u2019t hiked the Alps. Hut to hut through Switzerland, France, and Italy.',
-        status: 'list',
-      },
-      { name: 'Kilimanjaro', desc: 'The true pinnacle.', status: 'list' },
-      { name: 'Everest Base Camp', desc: 'We always think big.', status: 'list' },
-    ],
-  },
-  {
-    category: 'EVENTS',
-    items: [
-      {
-        name: 'Oktoberfest \u2014 Munich',
-        desc: 'Two weeks, the Theresienwiese, and every beer hall in the city.',
-        status: 'live',
-      },
-      {
-        name: 'Running of the Bulls \u2014 Pamplona',
-        desc: 'Do it once in your life.',
-        status: 'list',
-      },
-      {
-        name: 'Camp Nou Reopening \u2014 Barcelona',
-        desc: 'The immersive museum was the most impressive thing I\u2019ve seen from any sporting organization.',
-        status: 'list',
-      },
-    ],
-  },
-  {
-    category: 'ROUTES & WONDERS',
-    items: [
-      {
-        name: 'West Coast \u2014 Vancouver to Phoenix',
-        desc: 'The best way to experience America is by exploring its nature.',
-        status: 'list',
-      },
-      {
-        name: 'Petra \u2014 Jordan',
-        desc: 'Truly the most impressive wonder of the world.',
-        status: 'list',
-      },
-      {
-        name: 'The Pyramids \u2014 Egypt',
-        desc: 'Infinite history. The wonders matter to us.',
-        status: 'list',
-      },
-    ],
-  },
 ]
 
 function useReveal(threshold = 0.15) {
@@ -290,10 +235,10 @@ export default function ExplorePage() {
   return (
     <>
       <Helmet>
-        <title>Global Destinations — The Lads Travel Co.</title>
+        <title>Destinations | The Lads Travel Co.</title>
         <meta
           name="description"
-          content="Every Lads Travel Co. destination framework in one place: researched, fact-checked and built around how you actually travel."
+          content="Every destination we have a framework for, on one globe and one list. Walked frameworks are marked; so are researched ones. Pick a place and tell us about your group."
         />
         <link rel="canonical" href="https://ladstravel.com/global" />
         <meta property="og:url" content="https://ladstravel.com/global" />
@@ -337,7 +282,7 @@ export default function ExplorePage() {
                   marginBottom: 16,
                 }}
               >
-                EXPLORE
+                Destinations
               </div>
               <h1
                 style={{
@@ -366,140 +311,103 @@ export default function ExplorePage() {
         {/* ===== PHOTO STRIP 2 ===== */}
         <PhotoStrip images={strip2} height={200} />
 
-        {/* ===== WHERE WE'RE HEADED ===== */}
-        <section style={{ maxWidth: 1200, margin: '0 auto', padding: '60px 32px 80px' }}>
-          <div
+        {/* ===== THE GLOBE (moved here from the homepage Dec 14 2026) ===== */}
+        <section style={{ padding: '72px 0 24px', textAlign: 'center' }}>
+          <div style={{ maxWidth: 1200, margin: '0 auto', padding: '0 32px' }}>
+            <h2
+              style={{
+                fontFamily: "'Fraunces', serif",
+                fontSize: 'clamp(1.8rem, 3.6vw, 2.6rem)',
+                fontWeight: 400,
+                color: '#e8dcc8',
+                margin: '0 0 10px',
+              }}
+            >
+              Everywhere we cover, on one globe.
+            </h2>
+            <p
+              style={{
+                fontFamily: "'Inter', sans-serif",
+                fontSize: 15,
+                color: '#8a8070',
+                margin: '0 0 24px',
+              }}
+            >
+              Gold pins are frameworks a founder walked. Copper pins are researched. Click one to
+              open it.
+            </p>
+            <Suspense
+              fallback={
+                <div
+                  style={{
+                    height: '50vh',
+                    display: 'flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    fontFamily: "'Inter', sans-serif",
+                    fontSize: 13,
+                    color: '#8a8070',
+                  }}
+                >
+                  Loading the globe
+                </div>
+              }
+            >
+              <Globe />
+            </Suspense>
+          </div>
+        </section>
+
+        {/* ===== CTA ===== */}
+        <section
+          style={{
+            maxWidth: 760,
+            margin: '0 auto',
+            padding: '48px 32px 72px',
+            textAlign: 'center',
+          }}
+        >
+          <h2
             style={{
-              padding: '60px 40px',
-              border: '1px solid rgba(255,255,255,0.04)',
-              borderRadius: 16,
+              fontFamily: "'Fraunces', serif",
+              fontSize: 'clamp(1.8rem, 3.6vw, 2.6rem)',
+              fontWeight: 400,
+              color: '#e8dcc8',
+              margin: '0 0 14px',
             }}
           >
-            <Reveal>
-              <div
-                style={{
-                  fontFamily: "'JetBrains Mono', monospace",
-                  fontSize: 10,
-                  fontWeight: 700,
-                  letterSpacing: 3,
-                  color: '#b8886e',
-                  marginBottom: 12,
-                }}
-              >
-                WHERE WE&rsquo;RE HEADED
-              </div>
-              <div
-                style={{
-                  fontFamily: "'Fraunces', serif",
-                  fontSize: 'clamp(2rem, 4vw, 3rem)',
-                  fontStyle: 'italic',
-                  fontWeight: 400,
-                  color: '#e8dcc8',
-                  lineHeight: 1.15,
-                  marginBottom: 8,
-                }}
-              >
-                The List.
-              </div>
-              <div
-                style={{
-                  fontFamily: "'Inter', sans-serif",
-                  fontSize: 14,
-                  color: '#8a8070',
-                  marginBottom: 48,
-                }}
-              >
-                No dates on most of these. That&rsquo;s intentional.
-              </div>
-            </Reveal>
-            {HEADED.map((cat, ci) => (
-              <div key={cat.category}>
-                <Reveal delay={ci * 80}>
-                  <div
-                    style={{
-                      fontFamily: "'JetBrains Mono', monospace",
-                      fontSize: 10,
-                      fontWeight: 600,
-                      letterSpacing: 3,
-                      color: '#d4a843',
-                      padding: ci === 0 ? '16px 0 20px' : '32px 0 20px',
-                      borderTop: '1px solid rgba(201,168,76,0.15)',
-                      marginTop: ci === 0 ? 0 : 16,
-                    }}
-                  >
-                    {cat.category}
-                  </div>
-                </Reveal>
-                {cat.items.map((item, i) => (
-                  <Reveal key={item.name} delay={ci * 80 + 40 + i * 50}>
-                    <div
-                      style={{
-                        padding: '14px 0',
-                        borderBottom: '1px solid rgba(255,255,255,0.04)',
-                      }}
-                    >
-                      <div
-                        style={{
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: 12,
-                          flexWrap: 'wrap',
-                          marginBottom: 4,
-                        }}
-                      >
-                        <span
-                          style={{
-                            fontFamily: "'Fraunces', serif",
-                            fontSize: 'clamp(1rem, 2vw, 1.3rem)',
-                            fontStyle: 'italic',
-                            fontWeight: 400,
-                            color: '#e8dcc8',
-                          }}
-                        >
-                          {item.name}
-                        </span>
-                        <span
-                          style={{
-                            fontFamily: "'JetBrains Mono', monospace",
-                            fontSize: 9,
-                            fontWeight: 700,
-                            letterSpacing: 1,
-                            padding: '3px 10px',
-                            borderRadius: 20,
-                            ...(item.status === 'now'
-                              ? { background: '#d4a843', color: '#141210' }
-                              : item.status === 'live'
-                                ? { background: '#5a9aad', color: '#141210' }
-                                : {
-                                    background: 'transparent',
-                                    color: '#d4a843',
-                                    border: '1px solid rgba(201,168,76,0.3)',
-                                  }),
-                          }}
-                        >
-                          {item.status === 'now'
-                            ? 'HAPPENING NOW'
-                            : item.status === 'live'
-                              ? 'FRAMEWORK LIVE'
-                              : 'ON THE LIST'}
-                        </span>
-                      </div>
-                      <div
-                        style={{
-                          fontFamily: "'Inter', sans-serif",
-                          fontSize: 13,
-                          color: '#b8ad9a',
-                          lineHeight: 1.5,
-                        }}
-                      >
-                        {item.desc}
-                      </div>
-                    </div>
-                  </Reveal>
-                ))}
-              </div>
-            ))}
-          </div>
+            Somewhere not on the list?
+          </h2>
+          <p
+            style={{
+              fontFamily: "'Inter', sans-serif",
+              fontSize: 16,
+              lineHeight: 1.65,
+              color: '#b8ad9a',
+              margin: '0 0 28px',
+            }}
+          >
+            We plan trips to places we have not published a framework for. Tell us where, who is
+            going and what you want to spend, and we come back with what it would take.
+          </p>
+          <Link
+            to="/plan-your-trip"
+            style={{
+              display: 'inline-flex',
+              alignItems: 'center',
+              minHeight: 48,
+              padding: '0 26px',
+              borderRadius: 999,
+              background: '#d4a843',
+              color: '#141210',
+              fontFamily: "'Inter', sans-serif",
+              fontSize: 15,
+              fontWeight: 600,
+              textDecoration: 'none',
+            }}
+          >
+            Plan my trip
+          </Link>
         </section>
 
         <div

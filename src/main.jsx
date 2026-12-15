@@ -13,8 +13,10 @@ import './index.css'
 
 const FrameworkPage = lazy(() => import('./FrameworkPage'))
 const ExplorePage = lazy(() => import('./ExplorePage'))
-const AdventurePage = lazy(() => import('./AdventurePage'))
-const WhenPage = lazy(() => import('./WhenPage'))
+/* AdventurePage and WhenPage were deleted Dec 14 2026. AdventurePage had been
+   lazy-imported with no <Route> since /adventure started redirecting (the
+   PlanPage pattern below, again); WhenPage was out of the nav and carried
+   seasonal copy nobody maintained. /when now redirects to /2027. */
 /* PlanPage was lazily imported HERE while having no <Route> of its own —
    /plan has redirected to / since the May 31 rebrand. The import kept the
    whole PlanPage -> SystemSection -> TravelWindows tree alive in the bundle,
@@ -22,7 +24,8 @@ const WhenPage = lazy(() => import('./WhenPage'))
    destination. Deleted Sept 24 2026; git history preserves it. */
 const LadsPage = lazy(() => import('./LadsPage'))
 // GiftPage (/gift/michigan, Apr 15 2026) retired Sept 29 2026 by Brady in favor of /local.
-const JoinPage = lazy(() => import('./JoinPage'))
+const ClubPage = lazy(() => import('./ClubPage'))
+const NotFoundPage = lazy(() => import('./NotFoundPage'))
 const PlanYourTrip = lazy(() => import('./PlanYourTrip'))
 const ChristmasMarketsPage = lazy(() => import('./ChristmasMarketsPage'))
 const DealsPage = lazy(() => import('./DealsPage'))
@@ -96,7 +99,6 @@ const DESTINATIONS = [
   'prague',
   'vienna',
   'munich',
-  'poland',
   'michigan',
 ]
 
@@ -117,17 +119,19 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/shop" element={<Navigate to="/" replace />} />
             <Route path="/peru" element={<PeruPage />} />
-            {/* /join — the site's call to action, added Sept 17 2026. Until
-                then the only way to contact us was a form inside /lads, which
-                is not in the nav. */}
-            <Route path="/join" element={<JoinPage />} />
+            {/* /club — the Travel Club interest list. Was /join from Sept 17 to
+                Dec 14 2026; renamed when the Club became its own nav item. */}
+            <Route path="/club" element={<ClubPage />} />
+            <Route path="/join" element={<Navigate to="/club" replace />} />
             <Route path="/plan-your-trip" element={<PlanYourTrip />} />
             <Route path="/christmas-markets" element={<ChristmasMarketsPage />} />
             <Route path="/deals" element={<DealsPage />} />
             <Route path="/plan-your-trip/join/:invite" element={<PlanYourTrip companion />} />
             {/* Kept reachable (out of nav) */}
-            <Route path="/when" element={<WhenPage />} />
             <Route path="/lads" element={<LadsPage />} />
+            <Route path="/when" element={<Navigate to="/2027" replace />} />
+            {/* Poland retired Dec 14 2026 (Brady: the founders have not been). */}
+            <Route path="/poland" element={<Navigate to="/global" replace />} />
             <Route path="/gift/*" element={<Navigate to="/local" replace />} />
             {/* Old-path redirects */}
             <Route path="/explore" element={<Navigate to="/global" replace />} />
@@ -142,6 +146,10 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             {DESTINATIONS.map((slug) => (
               <Route key={slug} path={`/${slug}`} element={<LazyFramework slug={slug} />} />
             ))}
+            {/* Anything else used to render a blank dark page: there was no
+                catch-all. A direct hit still gets Vercel's own 404 (no SPA
+                fallback rewrite), which is correct for search engines. */}
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </RouteBoundary>
       </Suspense>

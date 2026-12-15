@@ -16,8 +16,9 @@ export const SEO_DEFAULTS = {
    * and its previous version carried BOTH a banned "free" claim and a count
    * that never matched canonical. Numbers here come from the build. */
   description:
-    `AI researches. We validate on foot. ${TOTAL_SPOTS} validated places across ${FRAMEWORKS} ` +
-    'destination frameworks, built from firsthand experience.',
+    'Group trips, researched and planned. Tell us your group, dates and budget; we hand back a ' +
+    `trip framework you book yourself. ${TOTAL_SPOTS} places checked in person across ` +
+    `${FRAMEWORKS} destinations.`,
   image: 'https://ladstravel.com/og-image.jpg',
   twitterHandle: '@ladstravelco',
 }

@@ -111,63 +111,152 @@ export function BoardingPass({ s, mini }) {
   )
 }
 
-export function StepStart({ s, d }) {
+/* The first screen is the whole request (Dec 14 2026): six things a founder can
+ * reply to, sent on their own. Everything after it is optional detail. `trip` is
+ * the upcoming trip the quiz was opened from, if any; the destination is then
+ * already known and the card says so. */
+export function StepStart({ s, d, trip }) {
   const a = useActions(d)
+  const fixed = s.dateMode === 'fixed'
   return (
     <>
       <Head
-        kicker="Your trip, researched"
-        lede="About 10 minutes. Everything saves as you go, and the rest of your group can add their own answers from their phones."
+        kicker="Plan my trip"
+        lede="Six things and your request is with us. A founder reads it and replies by email. The rest of the quiz is optional and makes the plan sharper."
       >
         Tell us about the trip. <em>We&rsquo;ll do the research.</em>
       </Head>
-      <Q label="Your first name" htmlFor="pyt-name">
-        <input
-          id="pyt-name"
-          type="text"
-          autoComplete="given-name"
-          maxLength={60}
-          value={s.name}
-          onChange={(e) => a.set('name')(e.target.value)}
+      {trip && (
+        <div className="pyt-trip">
+          <span className="pyt-why">Built around</span>
+          <b>{trip.name}</b>
+          <span>
+            {trip.when}
+            {trip.place ? ` · ${trip.place}` : ''}
+          </span>
+        </div>
+      )}
+      <div className="pyt-row2">
+        <Q label="First name" htmlFor="pyt-name">
+          <input
+            id="pyt-name"
+            type="text"
+            autoComplete="given-name"
+            maxLength={60}
+            value={s.name}
+            onChange={(e) => a.set('name')(e.target.value)}
+          />
+        </Q>
+        <Q label="Email" htmlFor="pyt-email">
+          <input
+            id="pyt-email"
+            type="email"
+            autoComplete="email"
+            inputMode="email"
+            maxLength={120}
+            value={s.email}
+            onChange={(e) => a.set('email')(e.target.value)}
+          />
+        </Q>
+      </div>
+      {!trip &&
+        (s.destMode === 'know' ? (
+          <Q label="Where to?" htmlFor="pyt-dest">
+            <Typeahead
+              id="pyt-dest"
+              value={s.dest}
+              items={O.DESTINATIONS}
+              onChange={a.set('dest')}
+              onPick={(l) => a.set('dest')(l)}
+              placeholder="A city, country or region"
+            />
+            <button type="button" className="pyt-link" onClick={() => a.set('destMode')('help')}>
+              Not sure yet? Tell us what it should feel like
+            </button>
+          </Q>
+        ) : (
+          <Q label="What should it feel like?" hint="Pick any.">
+            <Chips options={O.FEELS} value={s.feels} onToggle={a.tog('feels')} />
+            <button type="button" className="pyt-link" onClick={() => a.set('destMode')('know')}>
+              I know where I want to go
+            </button>
+          </Q>
+        ))}
+      <Q label="When?">
+        <Seg
+          options={[
+            ['fixed', 'I have dates'],
+            ['flex', "I'm flexible"],
+          ]}
+          value={s.dateMode}
+          onSet={a.set('dateMode')}
+          label="Dates"
         />
       </Q>
-      <Q label="Email" hint="So we can reply about your trip." htmlFor="pyt-email">
-        <input
-          id="pyt-email"
-          type="email"
-          autoComplete="email"
-          inputMode="email"
-          maxLength={120}
-          value={s.email}
-          onChange={(e) => a.set('email')(e.target.value)}
+      {fixed ? (
+        <>
+          <div className="pyt-row2">
+            <Q label="Leave" htmlFor="pyt-start">
+              <input
+                id="pyt-start"
+                type="date"
+                value={s.start}
+                onChange={(e) => a.set('start')(e.target.value)}
+              />
+            </Q>
+            <Q label="Return" htmlFor="pyt-end">
+              <input
+                id="pyt-end"
+                type="date"
+                value={s.end}
+                min={s.start || undefined}
+                onChange={(e) => a.set('end')(e.target.value)}
+              />
+            </Q>
+          </div>
+          {nightsBetween(s.start, s.end) !== null && (
+            <p className="pyt-hint" aria-live="polite">
+              Trip length: {nightsLabel(nightsBetween(s.start, s.end)).toLowerCase()}.
+            </p>
+          )}
+        </>
+      ) : (
+        <Q label="Which months could work?" hint="Pick any.">
+          <Chips options={O.MONTHS} value={s.months} onToggle={a.tog('months')} />
+        </Q>
+      )}
+      <div className="pyt-q">
+        <Counter
+          label="People"
+          value={s.adults}
+          min={1}
+          onDelta={(n) => d({ type: 'count', key: 'adults', delta: n, min: 1 })}
         />
-      </Q>
-      <Q label="Phone" opt hint="Only if you'd like a call." htmlFor="pyt-phone">
-        <input
-          id="pyt-phone"
-          type="tel"
-          autoComplete="tel"
-          maxLength={30}
-          value={s.phone}
-          onChange={(e) => a.set('phone')(e.target.value)}
+      </div>
+      <Q label="Budget, per person">
+        <Seg
+          options={[
+            ['day', 'Per day'],
+            ['trip', 'Whole trip'],
+          ]}
+          value={s.budgetMode}
+          onSet={(v) => {
+            a.set('budgetMode')(v)
+            a.set('budget')('')
+          }}
+          label="Budget basis"
         />
-      </Q>
-      <Q label="What's the occasion?">
+        <p className="pyt-hint">
+          {s.budgetMode === 'day'
+            ? 'Everything except flights: where you sleep, food, drinks, getting around, tickets.'
+            : 'Everything, including flights.'}
+        </p>
         <Chips
-          options={O.OCCASIONS}
-          value={s.occasion}
+          options={s.budgetMode === 'day' ? O.BUDGET_DAY : O.BUDGET_TRIP}
+          value={s.budget}
           multi={false}
-          onSet={a.set('occasion')}
-          label="Occasion"
-        />
-      </Q>
-      <Q label="How did you find us?" opt>
-        <Chips
-          options={O.HEARD}
-          value={s.heard}
-          multi={false}
-          onSet={a.set('heard')}
-          label="How you found us"
+          onSet={a.set('budget')}
+          label="Budget"
         />
       </Q>
       <label className="pyt-check">
@@ -176,9 +265,62 @@ export function StepStart({ s, d }) {
           checked={s.optIn}
           onChange={(e) => a.set('optIn')(e.target.checked)}
         />
-        <span>Send me the occasional Lads email: new guides and the founding-member offer.</span>
+        <span>Send me the occasional Lads email: new guides and when the Travel Club opens.</span>
       </label>
     </>
+  )
+}
+
+/* After the six things land: the request is in, and the detail steps are offered,
+ * not required. */
+export function StepQuickSent({ s, stored, resumeUrl, onContinue, onCopy }) {
+  return (
+    <div className="pyt-done">
+      <div className="pyt-bigstamp">
+        <span>
+          Received<b>{destCode(s)}</b>
+          {new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+        </span>
+      </div>
+      <h1 className="pyt-h1">
+        Got it, {s.name}. <em>Your request is in.</em>
+      </h1>
+      {stored ? (
+        <p className="pyt-lede">
+          A founder reads every request and replies by email, usually with a question or two before
+          the research starts.
+        </p>
+      ) : (
+        <p className="pyt-lede">
+          We couldn&rsquo;t save this automatically. Email it to{' '}
+          <span className="pyt-select">brady@ladstravel.com</span> and we&rsquo;ll take it from
+          there.
+        </p>
+      )}
+      <div className="pyt-card">
+        <b>Ten more minutes makes the plan sharper.</b>
+        <p className="pyt-hint">
+          How your group travels: pace, food, where the money should go, what to avoid. Everything
+          we would otherwise ask you by email, and the rest of your group can answer from their own
+          phones.
+        </p>
+        <button type="button" className="pyt-small pyt-cta" onClick={onContinue}>
+          Add the details
+        </button>
+        {stored && resumeUrl && (
+          <p className="pyt-hint">
+            Or later:{' '}
+            <button type="button" className="pyt-lnk" onClick={() => onCopy(resumeUrl)}>
+              copy your link
+            </button>{' '}
+            and pick up where you left off.
+          </p>
+        )}
+      </div>
+      <p className="pyt-hint">
+        <a href="/">Back to the site</a>
+      </p>
+    </div>
   )
 }
 
@@ -186,8 +328,11 @@ export function StepTrip({ s, d }) {
   const a = useActions(d)
   return (
     <>
-      <Head kicker="Stamp 1 · The trip">
-        Where are you <em>headed?</em>
+      <Head
+        kicker="Detail 1 · The trip"
+        lede="Your request is already with us. These answers sharpen it; change anything that is not right."
+      >
+        A bit more about <em>the trip.</em>
       </Head>
       <div className="pyt-q">
         <Seg
@@ -317,9 +462,18 @@ export function StepCrew({ s, d, invites, onCopy }) {
   const a = useActions(d)
   return (
     <>
-      <Head kicker="Stamp 2 · Your crew">
+      <Head kicker="Detail 2 · Your crew">
         Who&rsquo;s <em>coming?</em>
       </Head>
+      <Q label="What's the occasion?">
+        <Chips
+          options={O.OCCASIONS}
+          value={s.occasion}
+          multi={false}
+          onSet={a.set('occasion')}
+          label="Occasion"
+        />
+      </Q>
       <div className="pyt-q">
         <Counter
           label="Adults"
@@ -420,7 +574,7 @@ export function StepBudget({ s, d }) {
   const day = s.budgetMode === 'day'
   return (
     <>
-      <Head kicker="Stamp 3 · Budget">
+      <Head kicker="Detail 3 · Budget">
         What should it <em>cost?</em>
       </Head>
       <div className="pyt-q">
@@ -478,7 +632,7 @@ export function StepStyle({ s, d }) {
   const a = useActions(d)
   return (
     <>
-      <Head kicker="Stamp 4 · Your style" lede="One tap each. Go with your gut.">
+      <Head kicker="Detail 4 · Your style" lede="One tap each. Go with your gut.">
         This <em>or</em> that?
       </Head>
       {O.PAIRS.map((p) => (
@@ -540,7 +694,7 @@ export function StepDetails({ s, d }) {
   return (
     <>
       <Head
-        kicker="Stamp 5 · The details"
+        kicker="Detail 5 · The details"
         lede="Anything marked as a limit becomes a rule we plan around."
       >
         The things that <em>make or break</em> a trip.
@@ -682,7 +836,7 @@ export function StepWishes({ s, d }) {
   const a = useActions(d)
   return (
     <>
-      <Head kicker="Stamp 6 · Your wishes">
+      <Head kicker="Detail 6 · Your wishes">
         Make it a <em>ten out of ten.</em>
       </Head>
       <Q label="What would make this trip a 10 out of 10?" htmlFor="pyt-ten">
@@ -762,6 +916,30 @@ export function StepWishes({ s, d }) {
         </Q>
         <Q label="Best way to reach you with questions">
           <Seg options={O.CONTACT} value={s.contact} onSet={a.set('contact')} />
+        </Q>
+        <Q
+          label="Phone"
+          opt={s.contact === 'Email'}
+          hint={s.contact === 'Email' ? "Only if you'd like a call." : ''}
+          htmlFor="pyt-phone"
+        >
+          <input
+            id="pyt-phone"
+            type="tel"
+            autoComplete="tel"
+            maxLength={30}
+            value={s.phone}
+            onChange={(e) => a.set('phone')(e.target.value)}
+          />
+        </Q>
+        <Q label="How did you find us?" opt>
+          <Chips
+            options={O.HEARD}
+            value={s.heard}
+            multi={false}
+            onSet={a.set('heard')}
+            label="How you found us"
+          />
         </Q>
       </section>
     </>

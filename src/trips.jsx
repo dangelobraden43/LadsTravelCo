@@ -70,7 +70,7 @@ const COUNTRY_ROUTE = {
   'Czech Republic': ['/prague', 'Prague framework'],
   Austria: ['/vienna', 'Vienna framework'],
   Australia: ['/australia', 'Australia framework'],
-  Poland: ['/poland', 'Poland framework'],
+  /* Poland retired Dec 14 2026 (not visited); its trips carry no framework link. */
   Peru: ['/peru', 'Peru framework'],
 }
 export function frameworkFor(e) {

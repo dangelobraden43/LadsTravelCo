@@ -1,15 +1,18 @@
-import React, { useState, useEffect, useRef } from 'react'
-import { IMAGES } from './images-paths'
-import { NEW_IMAGES } from './images-paths'
-import { BATCH3_IMAGES } from './images-paths'
-import { BATCH4_IMAGES } from './images-paths'
-import { HERO_IMAGES } from './images-paths'
-import { HEIC_HERO_IMAGES } from './images-paths'
+import React, { useEffect, useRef } from 'react'
+import { Link } from 'react-router-dom'
+import { IMAGES, NEW_IMAGES, BATCH3_IMAGES, BATCH4_IMAGES, HEIC_HERO_IMAGES } from './images-paths'
 import './LadsSection.css'
 import { TOTAL_SPOTS } from './utils/siteStats.js'
-import { LAUNCH_LABEL } from './utils/launch.js'
 
-/* ===== HOOKS ===== */
+/* THE TEAM PAGE BODY (/lads).
+ *
+ * Dec 14 2026: the Formspree inquiry form and the Cal.com "Book a Call" button
+ * came off. Both were a second, disconnected way to reach us that bypassed the
+ * quiz and its Airtable record; the Cal embed also loaded a third-party script
+ * on every page of the site for that one button. Trips now go through
+ * /plan-your-trip, and the page ends on that. The Poland row left the timeline
+ * on the same day (the trip did not happen). */
+
 function useReveal(threshold = 0.15) {
   const ref = useRef(null)
   useEffect(() => {
@@ -32,15 +35,13 @@ function useReveal(threshold = 0.15) {
 function Reveal({ children, style = {}, delay = 0, type = 'up' }) {
   const ref = useReveal()
   const cls =
-    type === 'up'
-      ? 'reveal'
-      : type === 'fade'
-        ? 'reveal-fade'
-        : type === 'scale'
-          ? 'reveal-scale'
-          : type === 'left'
-            ? 'reveal-left'
-            : 'reveal'
+    type === 'fade'
+      ? 'reveal-fade'
+      : type === 'scale'
+        ? 'reveal-scale'
+        : type === 'left'
+          ? 'reveal-left'
+          : 'reveal'
   const s = delay ? { ...style, transitionDelay: `${delay}ms` } : style
   return (
     <div ref={ref} className={cls} style={s}>
@@ -49,18 +50,9 @@ function Reveal({ children, style = {}, delay = 0, type = 'up' }) {
   )
 }
 
-/* ===== DATA ===== */
 const FOUNDERS = [
-  {
-    name: 'Brady',
-    role: 'Builder / Data Science',
-    img: IMAGES.surf,
-  },
-  {
-    name: 'Dawson',
-    role: 'Analytics / Firsthand Knowledge',
-    img: IMAGES.stoutie,
-  },
+  { name: 'Brady', role: 'Builder / Data Science', img: IMAGES.surf },
+  { name: 'Dawson', role: 'Analytics / Firsthand Knowledge', img: IMAGES.stoutie },
 ]
 
 const TIMELINE = [
@@ -69,8 +61,7 @@ const TIMELINE = [
   { year: '2024', event: 'Iceland Ring Road (Dawson)', milestone: false },
   { year: '2025', event: 'Barcelona study abroad (Brady)', milestone: true },
   { year: '2026', event: 'Site launches. Peru trip (May). Ford starts.', milestone: true },
-  { year: '2026', event: 'Poland trip (August)', milestone: false },
-  { year: '2027', event: 'M.S. graduation. Paid consulting launches.', milestone: true },
+  { year: '2027', event: 'M.S. graduation. Paid planning launches.', milestone: true },
 ]
 
 const GALLERY_IMAGES = [
@@ -90,54 +81,9 @@ const GALLERY_IMAGES = [
   { src: HEIC_HERO_IMAGES.heicHiking_IMG_4327, alt: 'Mountain summit trail' },
 ]
 
-const TRIP_STYLES = ['Nightlife', 'Culture', 'Beach', 'Adventure', 'Food & Drink', 'Mix']
-
-/* ===== COMPONENT ===== */
-export default function LadsSection({ quizData }) {
-  const [formSent, setFormSent] = useState(false)
-  const [formError, setFormError] = useState(false)
-  const [submitting, setSubmitting] = useState(false)
-  const [styles, setStyles] = useState(quizData?.styles || [])
-  const formRef = useRef(null)
-
-  const hasQuizData = quizData && quizData.destination
-
-  const toggleStyle = (s) => {
-    setStyles((prev) => (prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s]))
-  }
-
-  const handleSubmit = async (e) => {
-    e.preventDefault()
-    setSubmitting(true)
-    const fd = new FormData(e.target)
-    fd.set('Trip Style', styles.join(', '))
-    if (quizData) {
-      if (quizData.destination) fd.set('Quiz Destination', quizData.destination)
-      if (quizData.timing) fd.set('Quiz Timing', quizData.timing)
-      if (quizData.group) fd.set('Quiz Group', quizData.group)
-      if (quizData.budget) fd.set('Quiz Budget', quizData.budget)
-    }
-    try {
-      const res = await fetch('https://formspree.io/f/xvzvekkk', {
-        method: 'POST',
-        body: fd,
-        headers: { Accept: 'application/json' },
-      })
-      if (res.ok) {
-        setFormSent(true)
-        setFormError(false)
-      } else {
-        setFormError(true)
-      }
-    } catch {
-      setFormError(true)
-    }
-    setSubmitting(false)
-  }
-
+export default function LadsSection() {
   return (
     <div className="lads-root">
-      {/* Section Intro */}
       <section className="lads-intro">
         <div className="lads-inner">
           <Reveal>
@@ -146,14 +92,13 @@ export default function LadsSection({ quizData }) {
               Who <em>We Are</em>
             </h2>
             <p className="lads-desc">
-              Two guys, {TOTAL_SPOTS} validated places, and zero interest in giving you the same
-              itinerary as everyone else.
+              Two founders, {TOTAL_SPOTS} places checked in person, and zero interest in giving you
+              the same itinerary as everyone else.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* Founders */}
       <section className="lads-founders-section">
         <div className="lads-inner">
           <div className="lads-founders-grid">
@@ -169,8 +114,7 @@ export default function LadsSection({ quizData }) {
                     </div>
                   </div>
                   {/* Founder credential lists removed Sept 8 2026 on Brady's
-                      instruction ("the bios dont need to be on there for now").
-                      The names, roles and photos stay; the claims came off. */}
+                      instruction ("the bios dont need to be on there for now"). */}
                 </div>
               </Reveal>
             ))}
@@ -178,7 +122,6 @@ export default function LadsSection({ quizData }) {
         </div>
       </section>
 
-      {/* Partners */}
       <section className="lads-partners-section">
         <div className="lads-inner">
           <Reveal type="fade">
@@ -196,12 +139,6 @@ export default function LadsSection({ quizData }) {
         </div>
       </section>
 
-      {/* The "20 Days / broke his hand surfing in Costa Rica" build callout was
-          REMOVED Sept 8 2026 on Brady's instruction. Do not restore it without
-          him asking - it is his story to tell or withhold, not ours to keep on
-          the page because it reads well. */}
-
-      {/* Photo Gallery — Horizontal Scroll */}
       <div className="lads-gallery">
         {GALLERY_IMAGES.map((img, i) => (
           <div key={i} className="lads-gallery-item">
@@ -210,7 +147,6 @@ export default function LadsSection({ quizData }) {
         ))}
       </div>
 
-      {/* Timeline */}
       <section className="lads-timeline-section">
         <div className="lads-inner">
           <Reveal>
@@ -229,213 +165,30 @@ export default function LadsSection({ quizData }) {
           </div>
           <Reveal delay={200}>
             <p className="lads-study-abroad">
-              Brady spent two years as a peer advisor at GVSU's Padnos International Center. If
-              you're heading overseas through a university program, we've literally done this job
-              before.
+              Brady spent two years as a peer advisor at GVSU&rsquo;s Padnos International Center.
+              If you&rsquo;re heading overseas through a university program, we&rsquo;ve done this
+              job before.
             </p>
           </Reveal>
         </div>
       </section>
 
-      {/* Book a Call */}
       <section className="lads-call-section">
         <div className="lads-inner" style={{ textAlign: 'center' }}>
           <Reveal type="fade">
-            <h3 className="lads-call-heading">Want to talk first?</h3>
-            <p className="lads-call-sub">15 minutes. We'll tell you if we can actually help.</p>
-            <button
-              className="lads-call-btn"
-              data-cal-link="braden-dangelo/secret"
-              data-cal-namespace="secret"
-              data-cal-config='{"layout":"month_view"}'
-            >
-              Book a Call
-            </button>
+            <h3 className="lads-call-heading">Planning a trip?</h3>
+            <p className="lads-call-sub">
+              Tell us who is going, when and what you want to spend. It takes about ninety seconds
+              and one of us reads every answer.
+            </p>
+            <Link className="lads-call-btn" to="/plan-your-trip">
+              Plan my trip
+            </Link>
+            <p className="lads-form-fallback" style={{ marginTop: 20 }}>
+              Or email us directly &mdash;{' '}
+              <a href="mailto:brady@ladstravel.com">brady@ladstravel.com</a>
+            </p>
           </Reveal>
-        </div>
-      </section>
-
-      {/* Intake Form */}
-      <div className="lads-gradient-to-dark" />
-      <section className="lads-form-section" id="intake-form">
-        <div className="lads-inner">
-          <div className="lads-form-container" ref={formRef}>
-            {formSent ? (
-              <Reveal type="scale">
-                <div className="lads-form-success">
-                  <h4>Got it.</h4>
-                  <p>Brady will follow up within 24 hours.</p>
-                </div>
-              </Reveal>
-            ) : (
-              <>
-                <div className="lads-form-header">
-                  <h3>
-                    {hasQuizData
-                      ? 'Almost there. Just a few details.'
-                      : "Tell Us Where You're Going"}
-                  </h3>
-                  {!hasQuizData && <p>A preview from The Lads. Launching {LAUNCH_LABEL}.</p>}
-                  {hasQuizData && quizData.destination && (
-                    <div className="lads-form-prefill-tag">Planning: {quizData.destination}</div>
-                  )}
-                </div>
-                <form onSubmit={handleSubmit}>
-                  <input
-                    type="text"
-                    name="_gotcha"
-                    style={{ display: 'none' }}
-                    tabIndex={-1}
-                    autoComplete="off"
-                  />
-                  <input type="hidden" name="_subject" value="New Trip Inquiry" />
-                  {hasQuizData && quizData.destination && (
-                    <input type="hidden" name="Destination" value={quizData.destination} />
-                  )}
-                  {hasQuizData && quizData.timing && (
-                    <input type="hidden" name="Travel Dates" value={quizData.timing} />
-                  )}
-                  {hasQuizData && quizData.group && (
-                    <input type="hidden" name="Group Size" value={quizData.group} />
-                  )}
-                  {hasQuizData && quizData.budget && (
-                    <input type="hidden" name="Budget" value={quizData.budget} />
-                  )}
-
-                  <div className="lads-form-grid">
-                    <div className="lads-form-field">
-                      <label>Name *</label>
-                      <input name="Name" required placeholder="Your name" />
-                    </div>
-                    <div className="lads-form-field">
-                      <label>Email *</label>
-                      <input name="Email" type="email" required placeholder="you@email.com" />
-                    </div>
-                  </div>
-
-                  {!hasQuizData && (
-                    <>
-                      <div className="lads-form-grid">
-                        <div className="lads-form-field">
-                          <label>Trip Type</label>
-                          <select name="Trip Type">
-                            <option value="">Select...</option>
-                            <option>International</option>
-                            <option>Domestic</option>
-                            <option>Both</option>
-                            <option>Not Sure</option>
-                          </select>
-                        </div>
-                        <div className="lads-form-field">
-                          <label>Destination</label>
-                          <input name="Destination" placeholder="Where are you thinking?" />
-                        </div>
-                      </div>
-                      <div className="lads-form-grid">
-                        <div className="lads-form-field">
-                          <label>Travel Dates</label>
-                          <input name="Travel Dates" placeholder="e.g., September 2026" />
-                        </div>
-                        <div className="lads-form-field">
-                          <label>Group Size</label>
-                          <select name="Group Size">
-                            <option value="">Select...</option>
-                            <option>Just me</option>
-                            <option>2</option>
-                            <option>3-4</option>
-                            <option>5-6</option>
-                            <option>7-10</option>
-                            <option>10+</option>
-                          </select>
-                        </div>
-                      </div>
-                      <div className="lads-form-grid">
-                        <div className="lads-form-field">
-                          <label>Budget Per Person</label>
-                          <select name="Budget">
-                            <option value="">Select...</option>
-                            <option>Under $1K</option>
-                            <option>$1K - $3K</option>
-                            <option>$3K - $5K</option>
-                            <option>$5K - $7K+</option>
-                            <option>Flexible</option>
-                          </select>
-                        </div>
-                        <div className="lads-form-field">
-                          <label>Savings Priority</label>
-                          <select name="Savings Priority">
-                            <option value="">Select...</option>
-                            <option>Cheapest possible</option>
-                            <option>Best value</option>
-                            <option>Don't care — just make it great</option>
-                          </select>
-                        </div>
-                      </div>
-                    </>
-                  )}
-
-                  <div className="lads-form-grid">
-                    <div className="lads-form-field">
-                      <label>Cities Already Visited</label>
-                      <input name="Cities Visited" placeholder="Rome, Barcelona, London..." />
-                    </div>
-                    <div className="lads-form-field">
-                      <label>How'd You Hear About Us?</label>
-                      <select name="Referral">
-                        <option value="">Select...</option>
-                        <option>Friend</option>
-                        <option>Instagram</option>
-                        <option>LinkedIn</option>
-                        <option>University</option>
-                        <option>Google</option>
-                        <option>Other</option>
-                      </select>
-                    </div>
-                  </div>
-
-                  {!hasQuizData && (
-                    <div className="lads-form-field" style={{ marginBottom: 20 }}>
-                      <label>Trip Style</label>
-                      <div className="lads-form-styles">
-                        {TRIP_STYLES.map((s) => (
-                          <button
-                            key={s}
-                            type="button"
-                            className={`lads-form-style-pill ${styles.includes(s) ? 'active' : ''}`}
-                            onClick={() => toggleStyle(s)}
-                          >
-                            {s}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  )}
-
-                  <div className="lads-form-field">
-                    <label>Anything Else?</label>
-                    <textarea
-                      name="Notes"
-                      rows={3}
-                      placeholder="Allergies, must-dos, deal-breakers..."
-                    />
-                  </div>
-
-                  {formError && (
-                    <p className="lads-form-error">
-                      Something went wrong. Try again or email brady@ladstravel.com
-                    </p>
-                  )}
-
-                  <button type="submit" className="lads-form-submit" disabled={submitting}>
-                    {submitting ? 'Sending...' : "Let's Plan Your Trip"}
-                  </button>
-                </form>
-              </>
-            )}
-          </div>
-          <p className="lads-form-fallback">
-            Or reach out directly — <a href="mailto:brady@ladstravel.com">brady@ladstravel.com</a>
-          </p>
         </div>
       </section>
     </div>

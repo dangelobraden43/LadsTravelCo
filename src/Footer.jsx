@@ -2,13 +2,16 @@ import React from 'react'
 import { Link } from 'react-router-dom'
 import './Footer.css'
 import { LAUNCH_LABEL } from './utils/launch.js'
+import { GUIDE_ITEMS } from './Nav'
 
-const COLLECTIONS = [
-  { label: 'Global', path: '/global' },
-  { label: 'Outdoors', path: '/outdoors' },
-  { label: 'Bucket List', path: '/bucket-list' },
-  { label: 'Local', path: '/local' },
-  // Shop hidden Sept 29 2026 while the Shopify store is suspended.
+/* The footer is where the guides live now that the nav follows the visitor
+   journey (Dec 14 2026). The guide list is shared with the nav's folded menu
+   so the two can never disagree. */
+const PLAN = [
+  { label: 'Plan my trip', to: '/plan-your-trip' },
+  { label: 'Upcoming trips', to: '/2027' },
+  { label: 'Destinations', to: '/global' },
+  { label: 'Travel Club', to: '/club' },
 ]
 
 const SOCIALS = [
@@ -34,46 +37,47 @@ export default function Footer() {
             <span className="lads-footer-name">The Lads Travel Co.</span>
           </div>
           <p className="lads-footer-tag">
-            A travel intelligence company. Frameworks go on sale {LAUNCH_LABEL}.
+            Trip research and planning for groups. You book everything yourself. Frameworks go on
+            sale {LAUNCH_LABEL}.
           </p>
         </div>
 
         <div className="lads-footer-cols">
           <div className="lads-footer-col">
-            <div className="lads-footer-h">Explore</div>
+            <div className="lads-footer-h">Plan</div>
             <ul>
-              {COLLECTIONS.map((c) => (
-                <li key={c.path}>
-                  <Link to={c.path}>{c.label}</Link>
+              {PLAN.map((c) => (
+                <li key={c.to}>
+                  <Link to={c.to}>{c.label}</Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          {/* Hidden until real profile URLs exist: all three links pointed at
-              "#" (Sept 29 2026 sweep). Fill SOCIALS and it reappears. */}
-          {LIVE_SOCIALS.length > 0 && (
-            <div className="lads-footer-col" id="follow-along">
-              <div className="lads-footer-h">Follow Along</div>
-              <ul>
-                {LIVE_SOCIALS.map((s) => (
-                  <li key={s.label}>
-                    <a href={s.href} target="_blank" rel="noreferrer noopener">
-                      {s.label}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-              <p className="lads-footer-note">We launch {LAUNCH_LABEL} — follow the build.</p>
-            </div>
-          )}
+          <div className="lads-footer-col">
+            <div className="lads-footer-h">Guides</div>
+            <ul>
+              {GUIDE_ITEMS.map((c) => (
+                <li key={c.to}>
+                  <Link to={c.to}>{c.label}</Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="lads-footer-col">
             <div className="lads-footer-h">The Lads</div>
             <ul>
               <li>
-                <Link to="/#team">About the team</Link>
+                <Link to="/lads">About the team</Link>
               </li>
+              {LIVE_SOCIALS.map((s) => (
+                <li key={s.label}>
+                  <a href={s.href} target="_blank" rel="noreferrer noopener">
+                    {s.label}
+                  </a>
+                </li>
+              ))}
               <li>
                 <a href="mailto:brady@ladstravel.com">brady@ladstravel.com</a>
               </li>
@@ -88,7 +92,8 @@ export default function Footer() {
       <div className="lads-footer-base">
         <span>&copy; {year} The Lads Travel Co.</span>
         <span className="lads-footer-disclosure">
-          Some links may earn us a commission &mdash; never at extra cost to you.
+          We do not sell or book travel. Some activity links go through Viator and earn us a
+          commission at no extra cost to you.
         </span>
         <span>ladstravel.com</span>
       </div>

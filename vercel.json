@@ -13,7 +13,10 @@
     { "source": "/story", "destination": "/", "permanent": true },
     { "source": "/good-news", "destination": "/local", "permanent": true },
     { "source": "/shop", "destination": "/", "permanent": false },
-    { "source": "/gift/:slug*", "destination": "/local", "permanent": true }
+    { "source": "/gift/:slug*", "destination": "/local", "permanent": true },
+    { "source": "/poland", "destination": "/global", "permanent": true },
+    { "source": "/when", "destination": "/2027", "permanent": true },
+    { "source": "/join", "destination": "/club", "permanent": true }
   ],
   "rewrites": [
     { "source": "/global", "destination": "/" },
@@ -23,12 +26,11 @@
     { "source": "/local", "destination": "/" },
     { "source": "/privacy", "destination": "/" },
     { "source": "/peru", "destination": "/" },
-    { "source": "/join", "destination": "/" },
+    { "source": "/club", "destination": "/" },
     { "source": "/plan-your-trip", "destination": "/" },
     { "source": "/christmas-markets", "destination": "/" },
     { "source": "/deals", "destination": "/" },
     { "source": "/plan-your-trip/join/:invite", "destination": "/" },
-    { "source": "/when", "destination": "/" },
     { "source": "/lads", "destination": "/" },
     { "source": "/rome", "destination": "/" },
     { "source": "/australia", "destination": "/" },
@@ -38,8 +40,7 @@
     { "source": "/michigan", "destination": "/" },
     { "source": "/spain", "destination": "/" },
     { "source": "/iceland", "destination": "/" },
-    { "source": "/munich", "destination": "/" },
-    { "source": "/poland", "destination": "/" }
+    { "source": "/munich", "destination": "/" }
   ],
   "headers": [
     {

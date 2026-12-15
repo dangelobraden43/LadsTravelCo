@@ -1,0 +1,480 @@
+/* THE HOMEPAGE — rebuilt Dec 14 2026 around one visitor journey.
+   Eight sections, one photograph each at most, no scroll-reveal choreography,
+   no counters, no parallax. The brand stays: the dark room, the gold, Fraunces
+   for the words that matter and Inter for the rest. */
+
+.hm {
+  background: var(--bg, #141210);
+  color: var(--cream, #e8dcc8);
+}
+.hm-wrap {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 clamp(20px, 4vw, 32px);
+}
+.hm-sec {
+  padding: clamp(72px, 9vw, 120px) 0;
+}
+.hm-sec + .hm-sec {
+  border-top: 1px solid rgba(232, 220, 200, 0.07);
+}
+.hm-k {
+  font-family: var(--sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--copper, #b8886e);
+  margin: 0 0 14px;
+}
+.hm-h2 {
+  font-family: var(--editorial);
+  font-size: clamp(2rem, 4.2vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--cream);
+  margin: 0 0 18px;
+  max-width: 22ch;
+  text-wrap: balance;
+}
+.hm-h2 em {
+  font-style: italic;
+}
+.hm-lede {
+  font-family: var(--sans);
+  font-size: clamp(16px, 1.3vw, 18px);
+  line-height: 1.65;
+  color: var(--cream2, #b8ad9a);
+  max-width: 58ch;
+  margin: 0;
+}
+.hm-p {
+  font-family: var(--sans);
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--cream2, #b8ad9a);
+  max-width: 60ch;
+  margin: 0 0 16px;
+}
+.hm-p:last-child {
+  margin-bottom: 0;
+}
+
+/* Buttons: one gold, one outline. The same two everywhere on the page. */
+.hm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid transparent;
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.hm-btn--gold {
+  background: var(--gold, #d4a843);
+  color: #141210;
+}
+.hm-btn--gold:hover {
+  background: #c49a35;
+}
+.hm-btn--line {
+  background: transparent;
+  color: var(--cream);
+  border-color: rgba(232, 220, 200, 0.35);
+}
+.hm-btn--line:hover {
+  border-color: var(--cream);
+}
+.hm-btn:focus-visible {
+  outline: 2px solid var(--gold, #d4a843);
+  outline-offset: 3px;
+}
+.hm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ---------- Hero ---------- */
+.hm-hero {
+  position: relative;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+  isolation: isolate;
+}
+.hm-hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity 1.8s ease;
+  z-index: 0;
+}
+.hm-hero-photo.is-on {
+  opacity: 1;
+}
+.hm-hero-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      to top,
+      rgba(20, 18, 16, 0.96) 0%,
+      rgba(20, 18, 16, 0.55) 38%,
+      rgba(20, 18, 16, 0.15) 70%,
+      rgba(20, 18, 16, 0.35) 100%
+    ),
+    linear-gradient(to right, rgba(20, 18, 16, 0.5) 0%, rgba(20, 18, 16, 0) 60%);
+}
+.hm-hero-body {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding-top: 140px;
+  padding-bottom: clamp(48px, 7vw, 88px);
+}
+.hm-h1 {
+  font-family: var(--editorial);
+  font-weight: 400;
+  font-size: clamp(2.5rem, 6.6vw, 5.2rem);
+  line-height: 1.02;
+  letter-spacing: -0.015em;
+  color: #f4ecdb;
+  margin: 0 0 22px;
+  max-width: 13ch;
+}
+.hm-h1 em {
+  font-style: italic;
+  color: var(--gold, #d4a843);
+}
+.hm-hero-sub {
+  font-family: var(--sans);
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.6;
+  color: #d9cfbd;
+  max-width: 54ch;
+  margin: 0 0 28px;
+}
+.hm-hero-fine {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: #a39883;
+  margin: 22px 0 0;
+}
+.hm-hero-dots {
+  position: absolute;
+  right: clamp(20px, 4vw, 32px);
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+}
+.hm-hero-dots button {
+  width: 28px;
+  height: 3px;
+  border: none;
+  border-radius: 2px;
+  background: rgba(232, 220, 200, 0.28);
+  cursor: pointer;
+  padding: 0;
+}
+.hm-hero-dots button[aria-current='true'] {
+  background: var(--gold, #d4a843);
+}
+.hm-hero-dots button:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 3px;
+}
+
+/* ---------- The problem ---------- */
+.hm-split {
+  display: grid;
+  gap: clamp(28px, 5vw, 64px);
+  align-items: start;
+}
+@media (min-width: 820px) {
+  .hm-split {
+    grid-template-columns: 5fr 7fr;
+  }
+}
+
+/* ---------- Upcoming trips ---------- */
+.hm-sec-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 32px;
+  margin-bottom: 40px;
+}
+.hm-sec-head .hm-h2 {
+  margin-bottom: 10px;
+}
+.hm-more {
+  font-family: var(--sans);
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--gold, #d4a843);
+  text-decoration: none;
+  white-space: nowrap;
+  padding: 8px 0;
+}
+.hm-more:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hm-trips {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+}
+.hm-trip {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface, #1c1915);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+}
+.hm-trip-photo {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  object-fit: cover;
+  display: block;
+  filter: brightness(0.85) saturate(1.05);
+}
+.hm-trip-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.hm-trip-when {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--gold, #d4a843);
+}
+.hm-trip-name {
+  font-family: var(--editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: var(--cream);
+  margin: 2px 0 0;
+}
+.hm-trip-where {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: var(--cream2, #b8ad9a);
+  margin: 0 0 8px;
+}
+.hm-trip-links {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  padding-top: 10px;
+}
+.hm-trip-links a {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cream);
+  text-decoration: none;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.hm-trip-links a:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.hm-trip-links .hm-trip-go {
+  color: var(--gold, #d4a843);
+}
+
+/* ---------- What makes it different ---------- */
+.hm-points {
+  display: grid;
+  gap: 0 48px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+@media (min-width: 760px) {
+  .hm-points {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+.hm-points li {
+  padding: 22px 0;
+  border-top: 1px solid rgba(232, 220, 200, 0.1);
+}
+.hm-points b {
+  display: block;
+  font-family: var(--editorial);
+  font-weight: 500;
+  font-size: 1.25rem;
+  color: var(--cream);
+  margin-bottom: 6px;
+}
+.hm-points span {
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--cream2, #b8ad9a);
+}
+.hm-quiet {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: #8a8070;
+  margin: 32px 0 0;
+  max-width: 60ch;
+  line-height: 1.6;
+}
+
+/* ---------- Example frameworks (the collection card) ---------- */
+.hm-cards {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+.hm-card {
+  display: block;
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border-radius: 16px;
+  overflow: hidden;
+  background: var(--surface, #1c1915);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  text-decoration: none;
+  color: inherit;
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+.hm-card:hover,
+.hm-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+  outline: none;
+}
+.hm-card img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(0.62) saturate(1.05);
+}
+.hm-card-shade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(20, 18, 16, 0.2) 0%,
+    rgba(20, 18, 16, 0.15) 45%,
+    rgba(20, 18, 16, 0.92) 100%
+  );
+}
+.hm-card-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 28px 28px 26px;
+}
+.hm-card-tier {
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--gold, #d4a843);
+  margin-bottom: 12px;
+}
+.hm-card h3 {
+  font-family: var(--editorial);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.9rem, 3.4vw, 2.5rem);
+  line-height: 1.05;
+  color: #f4ecdb;
+  margin: 0 0 6px;
+}
+.hm-card-region {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--cream);
+  margin-bottom: 12px;
+}
+.hm-card-lede {
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--cream2, #b8ad9a);
+  margin: 0 0 16px;
+}
+.hm-card-cta {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--gold, #d4a843);
+}
+
+/* ---------- Closing ---------- */
+.hm-close .hm-h2 {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  max-width: 16ch;
+}
+.hm-close-mail {
+  font-family: var(--sans);
+  font-size: 14px;
+  color: #8a8070;
+  margin: 20px 0 0;
+}
+.hm-close-mail a {
+  color: var(--cream2, #b8ad9a);
+  text-decoration: none;
+}
+.hm-close-mail a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 540px) {
+  .hm-hero-body {
+    padding-top: 120px;
+  }
+  .hm-actions .hm-btn {
+    flex: 1 1 100%;
+  }
+  .hm-hero-dots {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hm-hero-photo,
+  .hm-btn,
+  .hm-card {
+    transition: none;
+  }
+}

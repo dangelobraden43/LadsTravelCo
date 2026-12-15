@@ -3,10 +3,11 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Lads Travel Co.</title>
-  <meta name="description" content="AI-powered travel intelligence — %LADS_SPOTS% validated places across %LADS_FRAMEWORKS% destination frameworks, built from firsthand experience by two guys who've actually been there.">
-  <meta property="og:title" content="The Lads Travel Co.">
-  <meta property="og:description" content="%LADS_SPOTS% validated places across %LADS_FRAMEWORKS% destination frameworks. Built from firsthand experience, not scraped reviews.">
+  <title>The Lads Travel Co. | Group trips, researched and planned</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta name="description" content="Tell us your group, dates and budget. We research the flights, places to stay, things to do, food and logistics, and hand back a trip framework you book yourself. %LADS_SPOTS% places checked in person across %LADS_FRAMEWORKS% destinations.">
+  <meta property="og:title" content="The Lads Travel Co. | Group trips, researched and planned">
+  <meta property="og:description" content="Your group. Your budget. A trip worth taking. We research and plan; you book directly. %LADS_SPOTS% places checked in person across %LADS_FRAMEWORKS% destinations.">
   <!-- og-image.jpg: 1200x630 capture of the homepage hero, added Sept 29 2026.
        The tag pointed at an og-image.png that never existed, so every shared
        link previewed with no image. -->
@@ -18,8 +19,8 @@
   <meta property="og:url" content="https://ladstravel.com">
   <meta name="msvalidate.01" content="E83CF4C6DAECE520CE1409E611DCF177">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="The Lads Travel Co.">
-  <meta name="twitter:description" content="%LADS_SPOTS% validated places across %LADS_FRAMEWORKS% destination frameworks. Built from firsthand experience.">
+  <meta name="twitter:title" content="The Lads Travel Co. | Group trips, researched and planned">
+  <meta name="twitter:description" content="Your group. Your budget. A trip worth taking. We research and plan; you book directly.">
   <!-- NO STATIC CANONICAL HERE. A hard-coded canonical in the shell is
        inherited by every SPA route, so /local, /outdoors, /bucket-list,
        /shop, /privacy and all 10 framework pages were each shipping TWO
@@ -37,13 +38,13 @@
   <!-- No third-party affiliate/monetization script runs here. Viator
        attribution is carried in the link URLs themselves (partner params
        on each bookingUrl in src/data/*.js) — nothing site-wide to load. -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","TravelAgency"],"@id":"https://ladstravel.com/#organization","name":"The Lads Travel Co.","url":"https://ladstravel.com","sameAs":["https://www.instagram.com/ladstravelcompany/"],"description":"AI-powered travel intelligence platform — validated destination frameworks built from firsthand experience.","email":"brady@ladstravel.com","founder":[{"@type":"Person","name":"Brady D'Angelo"},{"@type":"Person","name":"Dawson"}],"contactPoint":{"@type":"ContactPoint","email":"brady@ladstravel.com","contactType":"customer service","availableLanguage":"English"},"areaServed":{"@type":"Place","name":"Worldwide"}}</script>
-
-  <script type="text/javascript">
-    (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
-    Cal("init", "secret", {origin:"https://app.cal.com"});
-    Cal.ns.secret("ui", {"hideEventTypeDetails":false,"layout":"month_view"});
-  </script>
+  <!-- "TravelAgency" came off the type list Dec 14 2026: we research and plan,
+       we do not sell or book travel, and the schema should not say otherwise. -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://ladstravel.com/#organization","name":"The Lads Travel Co.","url":"https://ladstravel.com","sameAs":["https://www.instagram.com/ladstravelcompany/"],"description":"Trip research and planning for groups. We research the flights, places to stay, things to do, food and logistics and hand back a trip framework; travellers book directly with the providers.","email":"brady@ladstravel.com","founder":[{"@type":"Person","name":"Brady D'Angelo"},{"@type":"Person","name":"Dawson"}],"contactPoint":{"@type":"ContactPoint","email":"brady@ladstravel.com","contactType":"customer service","availableLanguage":"English"},"areaServed":{"@type":"Place","name":"Worldwide"}}</script>
+  <!-- The Cal.com embed script used to load here on every page. Nothing on the
+       site opened it (CAL_URL is null, the /lads button was removed Dec 14
+       2026), so it was a third-party script for nothing. Re-add it only on
+       the page that uses it, when one does. -->
 </head>
 <body>
   <div id="root"></div>
