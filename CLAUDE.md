@@ -1,5 +1,5 @@
 # THE LADS TRAVEL CO. — CLAUDE.md
-## Last Updated: December 14, 2026 (BUILT, NOT MERGED: `feature/sales-funnel` Phases 2 + 3 — the homepage as a sales page, the nav as a journey, /club, Poland retired, the six-field request, confirmation email, trip prefill, funnel events; the Dec 1 ship before it)
+## Last Updated: December 15, 2026 (SHIPPED to `main` with this record: `feature/sales-funnel` Phases 2 + 3 through `4981698` — the homepage as a sales page, the nav as a journey, /club, Poland retired, the six-field request, confirmation email, trip prefill, funnel events. Phase 4, `/trips`, stays on the branch until its research is done; the Dec 1 ship before it)
 > Sept 29: trimmed 3,005 → ~1,700 lines. Old session logs and shipped queues moved
 > verbatim to **`docs/history.md`** (a record, never a work order); their durable
 > rules are distilled in **`HARD-WON LESSONS`** below.
@@ -15,10 +15,10 @@ Stack: React + Vite, React Router, Three.js (react-three-fiber)
 Email: brady@ladstravel.com (Google Workspace active)
 Posture: PREVIEW — **launch target JANUARY 1, 2027, quality-gated.**
 Structure: LLC. No charity, no nonprofit, no "free" anywhere on site.
-Frameworks: **10** React destination routes on `feature/sales-funnel` (**Poland retired Dec 14,
-  2026**, ruled by Brady: the founders have not been; `/poland` → `/global`, data at
-  `retired/poland.js`, Krakow a copper research pin). `main` still carries 11 until that branch ships.
-Canonical total on the branch: **212 places · 13 validated cities · 10 countries · 4 continents**
+Frameworks: **10** React destination routes (**Poland retired Dec 14, 2026**, ruled by Brady: the
+  founders have not been; `/poland` → `/global`, data at `retired/poland.js`, Krakow a copper research
+  pin; on `main` since the Dec 15 ship).
+Canonical total: **212 places · 13 validated cities · 10 countries · 4 continents**
   (was 227 · 14 · 11 · 4 on `main`; the drop is Poland's 15 places and Krakow. Nothing was retyped.
   Brady: counts come back up when Puerto Rico or Costa Rica ships.)
   (cities 13 → 14 on **Sept 29**: Cusco graduated to a gold pin, ruled by Brady.)
@@ -283,7 +283,14 @@ shared checkout someone else is serving localhost from.
 
 ---
 
-## 🟡 DECEMBER 14, 2026 — THE SALES FUNNEL, PHASE 2: THE HOMEPAGE AS A SALES PAGE (branch `feature/sales-funnel`, BUILT AND PUSHED, NOT MERGED)
+## 🟢 DECEMBER 14–15, 2026 — THE SALES FUNNEL, PHASES 2 + 3 (merged to `main` Dec 15 with this record; Phase 4 `/trips` is still on `feature/sales-funnel`)
+
+**Shipped Dec 15 on Brady's ruling: "ship the first two phases and leave the page as is and come together for
+the final build when research is done."** `main` took the branch through `4981698` (the Phase 3 commit he
+reviewed on the preview); the two `/trips` checkpoints after it (`d9beac4`, `970e1f0`: the `/trips` slate and
+trip pages generated from verified research by `tools/build-trips.mjs`, three trips built, four waiting on
+their runs) stay on the branch. ⚠️ **When the branch merges next, merge `main` into it first**: this record
+and the branch's CLAUDE.md both moved. Read `git log` for the merge hash.
 
 Brady pasted the **"LADS WEBSITE POLISH & SALES CONVERSION PLAN"** (the file it names does not exist
 in the repo; the pasted text is the brief) and asked for a read-only audit first. The audit found: zero
@@ -1882,9 +1889,9 @@ not from memory, and not from this file's own previous record.**
 
 | | |
 |---|---|
-| `main` | **Dec 1: the `feature/local-3d` merge (27 commits: the 3D `/local` with landmarks and fares, `/bucket-list`, `/2027`, the deals refresh, the "free" pass, the `/outdoors` phone fix) rides with this record; read `git log` for the hash and check Vercel READY by SHA at the next `/morning` if the line below does not record it.** Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
+| `main` | **Dec 15: the sales-funnel Phases 2 + 3 merge (`feature/sales-funnel` through `4981698`) rides with this record; read `git log` for the hash and confirm Vercel READY by SHA.** Dec 1: the `feature/local-3d` merge (27 commits: the 3D `/local` with landmarks and fares, `/bucket-list`, `/2027`, the deals refresh, the "free" pass, the `/outdoors` phone fix) rides with this record; read `git log` for the hash and check Vercel READY by SHA at the next `/morning` if the line below does not record it.** Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
 | Working tree | clean at merge |
-| Pending `/ship` | **`feature/sales-funnel`** (Phase 2 of the sales plan, pushed Dec 14; Brady reviews the Vercel preview, then Phase 3 continues on the same branch or it ships). Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
+| Pending `/ship` | **`feature/sales-funnel`, Phase 4 only** (`/trips` + `/trips/<slug>`; the branch's first six commits merged Dec 15). Ships when the St Patrick's, Oktoberfest, Vivid Sydney and Galway Races runs are verified and Brady has reviewed the slate. Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
 | Vercel | Confirm the production deployment for the merge SHA reached **READY** at the start of the next session if this session did not record it below. |
 
 **✅ SHIPPED SEPT 29 (see `SEPTEMBER 29, 2026 — THE RESEARCH AGENTS`):** the 14
