@@ -1,0 +1,244 @@
+/* Nav — see Nav.jsx. Classes, not inline styles, so the phone rules do not
+   need !important to win (the old inline nav did, and half its media queries
+   were dead for exactly that reason). */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 14px 0;
+  background: rgba(20, 18, 16, 0.45);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid transparent;
+  transition:
+    padding 0.3s ease,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+.nav--scrolled,
+.nav--open {
+  padding: 10px 0;
+  background: rgba(20, 18, 16, 0.94);
+  border-bottom-color: rgba(212, 168, 67, 0.12);
+}
+.nav-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.nav-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+.nav-wordmark {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--cream);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.nav-link {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cream2, #b8ad9a);
+  text-decoration: none;
+  padding: 10px 14px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition:
+    color 0.2s ease,
+    background 0.2s ease;
+}
+.nav-link:hover,
+.nav-link:focus-visible {
+  color: var(--cream);
+  background: rgba(255, 255, 255, 0.06);
+  outline: none;
+}
+.nav-link.is-active {
+  color: var(--cream);
+}
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.nav-cta {
+  font-family: var(--sans);
+  font-size: 14px;
+  font-weight: 600;
+  padding: 10px 20px;
+  background: var(--gold);
+  color: #141210;
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease;
+}
+.nav-cta:hover {
+  background: #c49a35;
+}
+.nav-cta:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
+.nav-menu-btn {
+  display: none;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid rgba(232, 220, 200, 0.18);
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--cream);
+}
+.nav-burger,
+.nav-burger::before,
+.nav-burger::after {
+  display: block;
+  width: 16px;
+  height: 1.5px;
+  background: currentColor;
+  border-radius: 2px;
+  transition:
+    transform 0.25s ease,
+    opacity 0.2s ease;
+}
+.nav-burger {
+  position: relative;
+}
+.nav-burger::before,
+.nav-burger::after {
+  content: '';
+  position: absolute;
+  left: 0;
+}
+.nav-burger::before {
+  top: -5px;
+}
+.nav-burger::after {
+  top: 5px;
+}
+.nav--open .nav-burger {
+  background: transparent;
+}
+.nav--open .nav-burger::before {
+  transform: translateY(5px) rotate(45deg);
+}
+.nav--open .nav-burger::after {
+  transform: translateY(-5px) rotate(-45deg);
+}
+
+/* The folded menu. */
+.nav-menu {
+  border-top: 1px solid rgba(232, 220, 200, 0.08);
+  background: rgba(20, 18, 16, 0.98);
+  max-height: calc(100vh - 64px);
+  overflow-y: auto;
+}
+.nav-menu[hidden] {
+  display: none;
+}
+.nav-menu-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 12px 20px 28px;
+  display: grid;
+  gap: 18px;
+}
+.nav-menu-group {
+  display: grid;
+}
+.nav-menu-h {
+  font-family: var(--sans);
+  font-size: 12px;
+  color: #8a8070;
+  padding: 10px 12px 4px;
+}
+.nav-menu-link {
+  font-family: var(--editorial);
+  font-size: 24px;
+  font-style: italic;
+  color: var(--cream);
+  text-decoration: none;
+  padding: 10px 12px;
+  border-radius: 10px;
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+}
+.nav-menu-link--quiet {
+  font-family: var(--sans);
+  font-style: normal;
+  font-size: 16px;
+  color: var(--cream2, #b8ad9a);
+  padding: 8px 12px;
+}
+.nav-menu-link:hover,
+.nav-menu-link:focus-visible {
+  background: rgba(255, 255, 255, 0.05);
+  outline: none;
+}
+
+@media (max-width: 900px) {
+  .nav-inner {
+    padding: 0 20px;
+  }
+  .nav-links {
+    display: none;
+  }
+  .nav-menu-btn {
+    display: inline-flex;
+  }
+}
+@media (max-width: 540px) {
+  .nav-inner {
+    padding: 0 14px;
+    gap: 10px;
+  }
+  .nav-wordmark {
+    display: none;
+  }
+  .nav-cta {
+    font-size: 13px;
+    padding: 10px 16px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nav,
+  .nav-link,
+  .nav-cta,
+  .nav-burger,
+  .nav-burger::before,
+  .nav-burger::after {
+    transition: none;
+  }
+}
+
+/* The folded menu covers the page behind it rather than ending mid-screen. */
+.nav--open .nav-menu {
+  min-height: calc(100dvh - 72px);
+}

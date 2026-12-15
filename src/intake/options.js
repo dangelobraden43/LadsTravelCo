@@ -244,7 +244,6 @@ export const DESTINATIONS = [
   ['Prague, Czechia', 'PRG'],
   ['Vienna, Austria', 'VIE'],
   ['Munich, Germany', 'MUC'],
-  ['Poland', 'KRK'],
   ['Australia', 'SYD'],
   ['Peru', 'CUZ'],
   ['San Juan, Puerto Rico', 'SJU'],

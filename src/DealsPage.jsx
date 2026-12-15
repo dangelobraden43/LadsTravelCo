@@ -421,8 +421,8 @@ export default function DealsPage() {
               <Link className="dl-btn dl-btn-main" to="/plan-your-trip">
                 Plan my trip
               </Link>
-              <Link className="dl-btn dl-btn-ghost" to="/join">
-                Join the founding list
+              <Link className="dl-btn dl-btn-ghost" to="/club">
+                About the Travel Club
               </Link>
             </div>
           </div>

@@ -54,7 +54,11 @@ export const FRAMEWORKS = [
   { slug: 'prague', countries: ['Czech Republic', 'Germany'], continent: 'Europe' },
   { slug: 'vienna', countries: ['Austria'], continent: 'Europe' },
   { slug: 'munich', countries: ['Germany'], continent: 'Europe' },
-  { slug: 'poland', countries: ['Poland'], continent: 'Europe' },
+  /* Poland LEFT this table Dec 14 2026, ruled by Brady: the founders have not
+   * been, so it cannot be a validated framework and its 15 places cannot be
+   * counted. The data file is preserved at retired/poland.js (same as
+   * Thailand and Charleston); /poland redirects to /global. The counts moved
+   * themselves: nothing below was retyped. */
   { slug: 'michigan', countries: ['United States'], continent: 'North America' },
   { slug: 'peru', countries: ['Peru'], continent: 'South America' },
 ]
@@ -82,7 +86,6 @@ export const VALIDATED_CITY_PINS = [
   { city: 'Prague', lat: 50.08, lng: 14.44, slug: 'prague', primary: true, showLabel: true },
   { city: 'Vienna', lat: 48.21, lng: 16.37, slug: 'vienna', primary: true },
   { city: 'Munich', lat: 48.14, lng: 11.58, slug: 'munich', primary: true },
-  { city: 'Krakow', lat: 50.06, lng: 19.94, slug: 'poland', primary: true },
   { city: 'Michigan', lat: 42.96, lng: -85.67, slug: 'michigan', primary: true, showLabel: true },
   /* Graduated Sept 29 2026, ruled by Brady. Peru has counted 7 places since
    * Sept 24 (the founder-voice places); the founders walked Cusco in May 2026.
@@ -105,7 +108,6 @@ export const PIN_ATTRIBUTION = {
   prague: { primary: 'Prague', subs: {} },
   vienna: { primary: 'Vienna', subs: {} },
   munich: { primary: 'Munich', subs: {} },
-  poland: { primary: 'Krakow', subs: {} },
   michigan: { primary: 'Michigan', subs: {} },
   peru: { primary: 'Cusco', subs: {} },
 }
@@ -115,6 +117,7 @@ export const PIN_ATTRIBUTION = {
  * would read as validated coverage. Four of them are the September/November
  * build slate (San Juan, Costa Rica, Vancouver, plus the Bruce). */
 export const RESEARCH_CITY_PINS = [
+  { city: 'Krakow', lat: 50.06, lng: 19.94 },
   { city: 'Costa Rica', lat: 9.62, lng: -84.63 },
   { city: 'Vancouver', lat: 49.28, lng: -123.12 },
   { city: 'Chicago', lat: 41.88, lng: -87.63 },
