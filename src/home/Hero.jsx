@@ -47,8 +47,8 @@ export default function Hero({ onPlan }) {
           Your group. Your budget. <em>A trip worth taking.</em>
         </h1>
         <p className="hm-hero-sub">
-          We research the flights, places to stay, things to do, food and logistics. You get a trip
-          framework built around your group, with the freedom to book everything yourself.
+          We research the flights, stays, food, things to do and logistics. You get one plan built
+          around your group.
         </p>
         <div className="hm-actions">
           <button type="button" className="hm-btn hm-btn--gold" onClick={onPlan}>

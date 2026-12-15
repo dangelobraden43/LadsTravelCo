@@ -7,7 +7,6 @@ import Footer from './Footer'
 import HowItWorks from './HowItWorks'
 import EarlyAccess from './EarlyAccess'
 import Hero from './home/Hero'
-import Problem from './home/Problem'
 import UpcomingTrips from './home/UpcomingTrips'
 import Different from './home/Different'
 import Frameworks from './home/Frameworks'
@@ -24,8 +23,8 @@ import './home/Home.css'
  * what they would receive or what to do next. On a phone, the one call to
  * action was display:none.
  *
- * Now: eight sections in the order a stranger needs them. Hero (what we do, two
- * actions) · the problem · how it works · upcoming trips · what makes it
+ * Now: seven sections in the order a stranger needs them. Hero (what we do, two
+ * actions) · how it works · upcoming trips · what makes it
  * different · three example frameworks · the Club interest list · closing
  * action. The globe moved to /global, where the destinations are. The worlds
  * system (src/worlds/) and the Ladder are no longer imported by anything; the
@@ -64,7 +63,6 @@ export default function App() {
       <Nav scrolled={false} />
       <main>
         <Hero onPlan={plan} />
-        <Problem />
         <HowItWorks />
         <UpcomingTrips />
         <Different />
