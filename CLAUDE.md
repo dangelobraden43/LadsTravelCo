@@ -1,5 +1,5 @@
 # THE LADS TRAVEL CO. — CLAUDE.md
-## Last Updated: December 1, 2026 (SHIPPED: the 3D /local with its landmark layer and researched fares, the /bucket-list calendar, /2027, the deals refresh, the "free" pass; feature/local-3d merged to main; the Nov 10 ship before it)
+## Last Updated: December 14, 2026 (BUILT, NOT MERGED: `feature/sales-funnel` Phase 2 — the homepage as a sales page, the nav as a journey, /club, Poland retired, dead pages deleted, a 404; the Dec 1 ship before it)
 > Sept 29: trimmed 3,005 → ~1,700 lines. Old session logs and shipped queues moved
 > verbatim to **`docs/history.md`** (a record, never a work order); their durable
 > rules are distilled in **`HARD-WON LESSONS`** below.
@@ -15,9 +15,12 @@ Stack: React + Vite, React Router, Three.js (react-three-fiber)
 Email: brady@ladstravel.com (Google Workspace active)
 Posture: PREVIEW — **launch target JANUARY 1, 2027, quality-gated.**
 Structure: LLC. No charity, no nonprofit, no "free" anywhere on site.
-Frameworks: **11** React destination routes (Peru went public Sept 8 and entered
-  `canonical.js` Sept 16; Vienna split from Prague Aug 29)
-Canonical total: **227 places · 14 validated cities · 11 countries · 4 continents**
+Frameworks: **10** React destination routes on `feature/sales-funnel` (**Poland retired Dec 14,
+  2026**, ruled by Brady: the founders have not been; `/poland` → `/global`, data at
+  `retired/poland.js`, Krakow a copper research pin). `main` still carries 11 until that branch ships.
+Canonical total on the branch: **212 places · 13 validated cities · 10 countries · 4 continents**
+  (was 227 · 14 · 11 · 4 on `main`; the drop is Poland's 15 places and Krakow. Nothing was retyped.
+  Brady: counts come back up when Puerto Rico or Costa Rica ships.)
   (cities 13 → 14 on **Sept 29**: Cusco graduated to a gold pin, ruled by Brady.)
   (219 → 220 on Aug 31 via Short's Elk Rapids in michigan.js. Countries 10 → 11
   and continents 3 → 4 on Sept 16 when Peru joined the table. **220 → 227 on
@@ -65,9 +68,11 @@ Peru completed. Ford started May 18.
   of the same failure. **Re-read `git log` before writing any status here.**
   ✅ Peru's "What We'd Do Differently" LANDED Oct 6 (Brady's words, shaped into
   titled points at his direction). Still open on Peru: the photo-people ruling.
-🟢 **LIVE CALL TO ACTION — `/join`, shipped Sept 17.** `EarlyAccess.jsx` on the
-  homepage, `/local` and its own page, plus a gold nav CTA. Two tracks: the
-  founding-member list, and a 2026 trip enquiry. See the Sept 17 record.
+🟢 **CALL TO ACTION:** `/plan-your-trip` is the one intake (quiz → Airtable). The Club interest list
+  (`EarlyAccess.jsx`) lives on the homepage, `/local` and **`/club`** (was `/join` Sept 17 – Dec 14;
+  `/join` redirects). ⛔ **No cap, no "founding" language, no autumn-advising track** (Brady, Dec 14).
+  The nav's gold **"Plan my trip"** is visible at every width since Dec 14 (it was `display:none`
+  below 768px from Sept 17 to Dec 14: the one thing we wanted a phone visitor to do did not exist).
 LIVE: `/privacy` + footer affiliate disclosure.
 ⏸ **`/shop` HIDDEN since Sept 29, 2026** — Shopify store suspended. Out of nav/footer, `/shop` 302s to `/`. See the Sept 29 record §7 to restore.
 AFFILIATES: **VIATOR-DIRECT ONLY** (company Viator Partners account).
@@ -277,6 +282,80 @@ own branch** (see Parallel Agent Workflow at the foot of this file), never in th
 shared checkout someone else is serving localhost from.
 
 ---
+
+## 🟡 DECEMBER 14, 2026 — THE SALES FUNNEL, PHASE 2: THE HOMEPAGE AS A SALES PAGE (branch `feature/sales-funnel`, BUILT AND PUSHED, NOT MERGED)
+
+Brady pasted the **"LADS WEBSITE POLISH & SALES CONVERSION PLAN"** (the file it names does not exist
+in the repo; the pasted text is the brief) and asked for a read-only audit first. The audit found: zero
+stranger inquiries in Airtable (3 rows, all Oct 6 founder tests); the nav's only call to action hidden
+on phones; the homepage making the pitch five ways and never saying what a customer receives; three
+disconnected forms (Formspree ×2, the quiz); no funnel events anywhere; no 404; dead pages; a Cal.com
+script loading site-wide for a button nobody used. **Brady approved the plan and ruled (Dec 14):** keep
+the Jan 1 date · I decide the declutter · 5–8 trips by timing and location · **Stripe account exists**
+(⛔ never change its settings without approval) · Stage 1 = six fields, "make sure everything is
+accounted for" · I pick the confirmation-email path · **Club at `/club`, no cap, no "founding"** ·
+historical third-party price ranges may be discussed · legal drafts OK for attorney review · delete
+dead pages · **remove Poland** ("we will update counts with Puerto Rico or Costa Rica added") · he does
+not know the Vercel plan (the MCP shows one hobby-style personal team; treat custom Vercel events as
+unavailable and use Umami for funnel events). ⛔ **Brady: drop "AI guesses. We know." entirely** —
+an AI research pipeline is genuinely used; the new hook replaces it. ⛔ **Do not deploy to production
+without his explicit approval**; the brief's process is inspect → propose → approve → build → report
+→ review, one phase at a time.
+
+**Phase 2 shipped to the branch (`6dc69c6`; the CLAUDE.md commit follows it):**
+1. **Homepage** (`src/App.jsx` 1,587 → 80 lines; sections in `src/home/`): hero **"Your group. Your
+   budget. A trip worth taking."** with the brief's supporting line, two buttons at every width
+   ("Plan my trip" → `/plan-your-trip`, "Explore upcoming trips" → `/2027`), four hero photographs as
+   plain `<img>` crossfade (no WebGL, no Splitting). Then the problem · How It Works · **four upcoming
+   trips read from `bucketList.js`** (St Patrick's, the Spain eclipse, the Ryder Cup, Oktoberfest;
+   "Customize this trip" links `/plan-your-trip?trip=<id>`, which the quiz learns to read in Phase 3)
+   · what makes it different (the "you book directly" point included) · three walked frameworks ·
+   the Club interest list · a closing action. **Gone from the page:** the worlds system, the Ladder,
+   the count-ups, the team cards, the Greetwell blockquote, the "AI research agents" stat. ⚠️
+   `src/worlds/` is no longer imported by anything and still exists; delete it in a clean-up commit.
+2. **Nav** (`src/Nav.jsx` + `.css`, classes not inline styles): How it works (`/#how-it-works`) ·
+   Upcoming trips (`/2027`) · Destinations (`/global`) · Club (`/club`) · gold **Plan my trip** at
+   every width; below 900px the four fold into a 44px menu that also lists the guides and About.
+   🚩 The old `.nav-cta { display:none }` in `index.css` outranked the new stylesheet and hid the
+   button on phones again; the whole old nav block was deleted from `index.css`. **Check computed
+   styles at 390, not the new CSS.**
+3. **How It Works** steps rewritten to the visitor's journey (tell us · we research and build · you
+   receive · **you book it yourself**); the research pipeline is one click down, not the headline;
+   the Vancouver museum example came off the surface. `id="how-it-works"` for the nav.
+4. **`/join` → `/club`** (`ClubPage.jsx`): what we are building for members, no cap, no price,
+   "terms and cost published before it opens". `EarlyAccess.jsx` is the Club interest list; the
+   autumn-advising track is gone (trips go through the quiz). The quiz opt-in line no longer says
+   "founding-member offer".
+5. **Poland retired** (`canonical.js`, `Globe.jsx`, `main.jsx`, `trips.jsx`, `intake/options.js`,
+   sitemap, `vercel.json` 301 `/poland` → `/global`; `retired/poland.js`). Counts moved themselves.
+6. **Deleted:** `AdventurePage.jsx`, `WhenPage.jsx` (`/when` → `/2027`, 301), `ShopPage.jsx/.css`,
+   the `/lads` Formspree form and Cal "Book a Call" button, the Cal.com embed in `index.html`, the
+   `HEADED` aspirational list on `/global`. **The globe now lives on `/global`** with a CTA under it.
+7. **`index.html`:** title, descriptions and JSON-LD rewritten around the new positioning; the
+   Organization schema no longer claims `TravelAgency`. `public/favicon.svg` added (there was none).
+   `NotFoundPage.jsx` on `*` (the app used to render a blank page on an unknown path).
+8. **Tests:** `tools/tests/routes.test.mjs` (every `<Route>` has a rewrite, every rewrite a route, no
+   path both rewritten and redirected, sitemap entries are live routes) and `copy.test.mjs` (retired
+   phrases: "AI guesses", "AI-powered", "travel intelligence", "founding", "this autumn", "Poland
+   framework"). **`npm test` → 186.** Build clean. Verified in a real browser at 1440 and 390 by
+   evaluating computed styles and clicking: nav, menu, hero, trips, `/club`, the three redirects, the
+   404, the globe on `/global`, `/lads`, the step-4 panel, the quiz with `?trip=`.
+9. **Lesson:** the husky pre-commit runs eslint; `react-hooks/set-state-in-effect` is an **error**
+   there (a `setOpen(false)` on route change was rejected; the menu now closes in the click handler).
+   And the Bash heredoc rule bit again through a `node -e` string: regex backslashes were eaten.
+   **Write scripts with the Write tool.**
+
+**Open, in order (Phase 3 next, after Brady reviews the preview):** (a) **Phase 3 — the funnel:**
+Stage 1 six fields writing Airtable Status New on submit, Stage 2 = the existing steps on the same
+resume token, `?trip=` prefill + an Airtable `Trip` column, confirmation email (recommendation:
+MailerSend from a Vercel function once the domain is verified; Airtable automation as the zero-setup
+interim), `src/utils/track.js` → Umami events, Airtable Status lifecycle New → Qualified → Proposal
+sent → Paid → Delivered; Stripe Payment Links are sent by hand in the proposal (no checkout on the
+site yet). (b) **Phase 4 — `/trips`:** `src/data/trips.js` with `eventId` into `bucketList.js`,
+`TripPage.jsx`, 5–8 trips each through `/research`. (c) **Phase 5:** destinations polish, SEO, the
+legal drafts (terms, refund, disclaimer), and the **stale `/privacy`** (still names Cal.com, Shopify,
+GetYourGuide and says "no marketing email" while the quiz has an opt-in). (d) Delete `src/worlds/`.
+(e) The preview server from this session may still be listening on port 4174.
 
 ## 🟢 NOVEMBER 22 – DECEMBER 1, 2026 — THE `/local` LANDMARK LAYER, THE FARES RUN, `/2027`, THE DEALS REFRESH, THE "FREE" PASS (merged to `main` Dec 1 with this record)
 
@@ -1767,7 +1846,7 @@ not from memory, and not from this file's own previous record.**
 |---|---|
 | `main` | **Dec 1: the `feature/local-3d` merge (27 commits: the 3D `/local` with landmarks and fares, `/bucket-list`, `/2027`, the deals refresh, the "free" pass, the `/outdoors` phone fix) rides with this record; read `git log` for the hash and check Vercel READY by SHA at the next `/morning` if the line below does not record it.** Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
 | Working tree | clean at merge |
-| Pending `/ship` | nothing. `fix/outdoors-phone-title` was deleted on Dec 1: its one commit is inside the merge. |
+| Pending `/ship` | **`feature/sales-funnel`** (Phase 2 of the sales plan, pushed Dec 14; Brady reviews the Vercel preview, then Phase 3 continues on the same branch or it ships). Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
 | Vercel | Confirm the production deployment for the merge SHA reached **READY** at the start of the next session if this session did not record it below. |
 
 **✅ SHIPPED SEPT 29 (see `SEPTEMBER 29, 2026 — THE RESEARCH AGENTS`):** the 14
