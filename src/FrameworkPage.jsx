@@ -384,7 +384,7 @@ export default function FrameworkPage({ data, heroImg }) {
           &larr; Back to The Lads Travel Co.
         </Link>
         <div className="fw-hero-content">
-          <div className="fw-hero-badge">PERSONALLY VALIDATED</div>
+          <div className="fw-hero-badge">FROM OUR OWN TRIPS</div>
           <h1 className="fw-hero-name">{data.name}</h1>
           <p className="fw-hero-tagline">{data.tagline}</p>
           {/* Resolved, not read. A heroStat carrying a `derive` token or
@@ -459,8 +459,7 @@ export default function FrameworkPage({ data, heroImg }) {
           <div className="fw-section-label">ALL PLACES</div>
           <h2 className="fw-section-title">
             {totalSpots} Places —{' '}
-            {data.spots.filter((s) => s.validated && s.validator !== 'Research').length} Personally
-            Validated
+            {data.spots.filter((s) => s.validated && s.validator !== 'Research').length} Visited
           </h2>
 
           {/* Category filter pills */}

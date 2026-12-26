@@ -11,7 +11,7 @@ const FEATURED = [
     slug: 'dublin',
     name: 'Dublin',
     region: 'Ireland · Dublin and Galway',
-    lede: 'A week of pubs, cliffs and the west coast. Both founders walked it.',
+    lede: 'A week of pubs, cliffs and the west coast. Both founders have been.',
     img: IMAGES.cliffs,
   },
   {
@@ -41,8 +41,8 @@ export default function Frameworks() {
               What a framework looks like.
             </h2>
             <p className="hm-lede">
-              Every place in a framework is marked as walked by a founder or found through research.
-              These three are walked.
+              Every place in a framework is either from one of our own trips or found through
+              research, and the page says which. These three are from our trips.
             </p>
           </div>
           <Link className="hm-more" to="/global">
@@ -55,7 +55,9 @@ export default function Frameworks() {
               <img src={c.img} alt="" loading="lazy" />
               <div className="hm-card-shade" aria-hidden="true" />
               <div className="hm-card-body">
-                <div className="hm-card-tier">WALKED · {SPOTS_BY_FRAMEWORK[c.slug]} PLACES</div>
+                <div className="hm-card-tier">
+                  FROM OUR TRIPS · {SPOTS_BY_FRAMEWORK[c.slug]} PLACES
+                </div>
                 <h3>{c.name}</h3>
                 <div className="hm-card-region">{c.region}</div>
                 <p className="hm-card-lede">{c.lede}</p>

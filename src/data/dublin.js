@@ -15,7 +15,7 @@ const dublinData = {
   region: 'Ireland',
   route: '/dublin',
   tagline: '35+ pubs. One week. Both Lads were there.',
-  confidence: 'Personally Validated — All Three Lads',
+  confidence: 'All three founders visited',
   /* "35+ Pubs Visited" is a FOUNDER FACT and stays authored - both Lads did
    * that trip and hit that many pubs. The file holds 34 spot records, which is
    * a different thing from how many pubs they walked into, and deriving it

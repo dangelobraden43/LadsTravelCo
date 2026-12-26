@@ -7,7 +7,7 @@ export default {
   region: 'North Atlantic',
   route: '/iceland',
   tagline: 'One island. Two seasons. Four frameworks from firsthand Ring Road experience.',
-  confidence: 'Dawson — Personally Validated (Full Ring Road, Summer)',
+  confidence: 'Dawson drove the full Ring Road in summer',
   heroStats: [
     { value: '4', label: 'Trip Versions' },
     { value: '10', label: 'Days Ring Road' },

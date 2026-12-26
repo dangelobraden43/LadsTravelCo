@@ -25,7 +25,7 @@ const viennaData = {
   region: 'Central Europe',
   route: '/vienna',
   tagline: 'Imperial capital. Coffee houses, palaces, and Klimt.',
-  confidence: 'Brady — Personally Validated',
+  confidence: 'Brady visited',
   /* DERIVED. Authored `value` entries below are founder facts the data
    * cannot know - see src/utils/derive.js. */
   heroStats: [

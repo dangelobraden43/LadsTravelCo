@@ -17,7 +17,7 @@ export const SEO_DEFAULTS = {
    * that never matched canonical. Numbers here come from the build. */
   description:
     'Group trips, researched and planned. Tell us your group, dates and budget; we hand back a ' +
-    `trip framework you book yourself. ${TOTAL_SPOTS} places checked in person across ` +
+    `trip framework you book yourself. ${TOTAL_SPOTS} places from our own trips across ` +
     `${FRAMEWORKS} destinations.`,
   image: 'https://ladstravel.com/og-image.jpg',
   twitterHandle: '@ladstravelco',

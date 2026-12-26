@@ -1,5 +1,5 @@
 # THE LADS TRAVEL CO. — CLAUDE.md
-## Last Updated: December 15, 2026 (SHIPPED to `main` with this record: `feature/sales-funnel` Phases 2 + 3 through `4981698` — the homepage as a sales page, the nav as a journey, /club, Poland retired, the six-field request, confirmation email, trip prefill, funnel events. Phase 4, `/trips`, stays on the branch until its research is done; the Dec 1 ship before it)
+## Last Updated: December 25, 2026 (nothing merged; `fix/brady-photo` + `feature/stripe-checkout` await Brady's `/ship`, see the Dec 25 record. Last ship Dec 15: `feature/sales-funnel` Phases 2 + 3 through `4981698` — the homepage as a sales page, the nav as a journey, /club, Poland retired, the six-field request, confirmation email, trip prefill, funnel events. Phase 4, `/trips`, stays on the branch until its research is done)
 > Sept 29: trimmed 3,005 → ~1,700 lines. Old session logs and shipped queues moved
 > verbatim to **`docs/history.md`** (a record, never a work order); their durable
 > rules are distilled in **`HARD-WON LESSONS`** below.
@@ -282,6 +282,66 @@ own branch** (see Parallel Agent Workflow at the foot of this file), never in th
 shared checkout someone else is serving localhost from.
 
 ---
+
+## 🟡 DECEMBER 25, 2026 — THE BRAND PASS, BRADY'S PHOTO, AND STRIPE CHECKOUT (two branches, NOT merged; Brady's `/ship`)
+
+Seven days before the launch target. Brady asked for a status read, a check that "AI guesses" and anything
+off-brand was gone after the revamp, a new photo of himself on the team page, and Stripe "done today".
+Nothing merged this session; `main` is still the Dec 15 ship (`10cea91`, Vercel READY on that SHA).
+
+1. **`fix/brady-photo`** (`d1b07e0`, `901cc9c`; Vercel preview built per push). Brady picked frame
+   IMG_2531 (solo on the boulder at the Salkantay pass) from a preview artifact of Peru originals; it is
+   on Cloudinary as `peru/salkantay-pass-brady` and renders through `CloudImage` in `LadsSection.jsx`.
+   **Brady's rulings on register, now rules:** ⛔ no "walked / checked in person / validated places /
+   personally validated / WE DID THIS" anywhere; the replacement register is **"from our own trips" ·
+   "visited" · "researched"** (copper), and the site says which. ⛔ No quips ("Two guys…", "zero interest",
+   "No fluff, no ads", "Insane views"): "all needs to be more professional". The team page reads **"Two
+   founders helping people make the most of their trips."** All of it is in `copy.test.mjs` BANNED.
+   Found and fixed across `src/`, `index.html`, `seo.js`, `spain.js`, `peru.js`, `michigan.js`; the
+   homepage card eyebrow is FROM OUR TRIPS, the framework hero badge FROM OUR OWN TRIPS. Verified in a real
+   browser at 390 and 1440. **Left for Brady:** `spain.js` "This isn't research — this is home turf" and
+   the framework `ladsTake` on line ~1199 are his words; the `GALLERY_IMAGES` alt "Brady at St Peters Rome"
+   is a different person (unused, mislabeled); dead `confidence: 'Personally Validated'` keys in data
+   files are not rendered. **All three closed later the same evening on Brady's word (`9c77100`, on the Stripe
+   branch):** the Spain lines keep the fact and lose the slogan, the `confidence` keys read neutrally, the gallery
+   frame is captioned by the place.
+2. **`feature/stripe-checkout`** (`9c77100`, was `2fec5fa`, cut from `fix/brady-photo`, so it carries 1). The operating
+   manual is **`docs/stripe.md`**. ⛔ **Prices live in the Stripe dashboard, never in code**: the site
+   sells any active price with a **lookup key** on an active product, at Stripe's amount; archiving in
+   the dashboard is the off switch. Nothing in code creates or edits a product (the "never change Stripe
+   settings from code" rule holds). Without `STRIPE_SECRET_KEY` every endpoint is 503 and `/checkout`
+   says payments are not open. Pieces: `api/_lib/stripe.js`, `api/checkout.js` (catalogue · session
+   summary · create session), `api/stripe-webhook.js` (signature-checked; paid → **Airtable Orders** row
+   + buyer note + founder alert, once; Pending/Failed/Refunded; Delivered never undone; Airtable down →
+   500 so Stripe retries), `src/CheckoutPage.jsx` (`/checkout?buy=<key>&intake=<token>` and
+   `/checkout/success`, both noindex), `tools/intake/fake-stripe.mjs`, `checkout.test.mjs` (16).
+   **`npm test` → 213.** The **Orders** table was created Dec 25 in base `appMZByKEjR93axZb`
+   (`tblmdotznQE2EVsQ8`). No Buy button is on any public page: the checkout is reached from a founder's
+   proposal link, and putting a price on a page is the December pricing decision.
+   **Dec 26, done through connectors:** Brady set `STRIPE_SECRET_KEY` in Vercel by hand; the Stripe MCP
+   (live account `acct_1UmiknKN4PTrzlMc`, LLC verified, charges + payouts enabled) created webhook endpoint
+   `we_1Ur4mcKN4PTrzlMc6x46X7hj` → `/api/stripe-webhook` with the four events; the Vercel **CLI** (now signed
+   in and linked, `.vercel/` gitignored) added `STRIPE_WEBHOOK_SECRET` to Production (the Vercel MCP returns
+   403 on env vars; the CLI works). `vercel env ls` shows no `MAILERSEND_API_KEY`, so order and intake emails
+   are still a logged no-op. ⛔ **Brady, Dec 26: when a connector can do a step, do it; never hand him
+   dashboard click-paths first.** **Still owed:** products with lookup keys (prices are his to name) and,
+   optionally, Stripe's own receipts (dashboard only: Settings → Emails). ⛔ The secret key never goes in chat, a commit
+   or a `VITE_` variable; the publishable key is not needed at all.
+3. **Status facts verified Dec 25:** Airtable Intakes still holds only the 3 Oct 6 founder test rows (zero
+   stranger requests since the Dec 15 ship); MailerSend key status unknown (env list 403); the three Status
+   choices (Qualified, Proposal sent, Paid) are still not added; `/trips` Phase 4 still on
+   `feature/sales-funnel` (3 built, 4 awaiting research); all 28 travel windows still `sources: []`;
+   count 212 against the 300 gate; `dist` 45 MB. "AI guesses" is gone from `src/` and `index.html`
+   and `copy.test.mjs` keeps it gone.
+4. **Lessons:** Helmet ignores a `<title>` whose children are an expression plus text (use one template
+   literal); the pre-commit's `react-hooks/set-state-in-effect` error also catches a guard-clause
+   setState at the top of an effect (decide the initial phase in `useState(() => …)` instead); the
+   repo's eslint globals lack `URLSearchParams` (use `window.URLSearchParams`).
+
+**Open, in order:** (a) Brady reviews both previews and `/ship`s `feature/stripe-checkout` (which
+carries the photo and copy pass); (b) the Stripe dashboard steps above; (c) the "schedule" Brady asked
+for Dec 25 (what should run on its own: `/deals` re-reads, event re-runs, intake checks) is not set up;
+(d) everything in the Dec 14–15 "Open" list still stands.
 
 ## 🟢 DECEMBER 14–15, 2026 — THE SALES FUNNEL, PHASES 2 + 3 (merged to `main` Dec 15 with this record; Phase 4 `/trips` is still on `feature/sales-funnel`)
 
@@ -1891,7 +1951,7 @@ not from memory, and not from this file's own previous record.**
 |---|---|
 | `main` | **Dec 15: the sales-funnel Phases 2 + 3 merge (`feature/sales-funnel` through `4981698`) rides with this record; read `git log` for the hash and confirm Vercel READY by SHA.** Dec 1: the `feature/local-3d` merge (27 commits: the 3D `/local` with landmarks and fares, `/bucket-list`, `/2027`, the deals refresh, the "free" pass, the `/outdoors` phone fix) rides with this record; read `git log` for the hash and check Vercel READY by SHA at the next `/morning` if the line below does not record it.** Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
 | Working tree | clean at merge |
-| Pending `/ship` | **`feature/sales-funnel`, Phase 4 only** (`/trips` + `/trips/<slug>`; the branch's first six commits merged Dec 15). Ships when the St Patrick's, Oktoberfest, Vivid Sydney and Galway Races runs are verified and Brady has reviewed the slate. Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
+| Pending `/ship` | **Dec 25: `feature/stripe-checkout` (`2fec5fa`, carries `fix/brady-photo`): Stripe Checkout + the brand pass + Brady's photo; Brady reviews the previews first.** Then **`feature/sales-funnel`, Phase 4 only** (`/trips` + `/trips/<slug>`; the branch's first six commits merged Dec 15). Ships when the St Patrick's, Oktoberfest, Vivid Sydney and Galway Races runs are verified and Brady has reviewed the slate. Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
 | Vercel | Confirm the production deployment for the merge SHA reached **READY** at the start of the next session if this session did not record it below. |
 
 **✅ SHIPPED SEPT 29 (see `SEPTEMBER 29, 2026 — THE RESEARCH AGENTS`):** the 14

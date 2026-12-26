@@ -308,9 +308,8 @@ export default function ParksMapPage() {
       <section className="pk-further" aria-label="Further afield">
         <h2>Further afield</h2>
         <p>
-          Salkantay to Machu Picchu: five days on the trail and a pass at roughly 4,600 m, walked by
-          Brady in May 2026. The route, the four ways in and what to book ahead are in the Peru
-          guide.
+          Salkantay to Machu Picchu: five days on the trail and a pass at roughly 4,600 m. Brady did
+          it in May 2026. The route, the four ways in and what to book ahead are in the Peru guide.
         </p>
         <Link className="pk-btn pk-btn--quiet" to="/peru">
           Read the Peru guide

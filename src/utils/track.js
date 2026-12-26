@@ -12,6 +12,9 @@
  *   quiz_details      {}                 the traveller chose to go on to the full quiz
  *   quiz_full_sent    {}                 the full quiz landed
  *   club_interest     { stage, source }  the Club interest list (email, then preferences)
+ *   checkout_view     { key }            /checkout opened on an item that is for sale
+ *   checkout_start    { key }            Pay pressed; the browser is leaving for Stripe
+ *   checkout_paid     { key }            the success page confirmed a paid session
  */
 export function track(name, data) {
   try {

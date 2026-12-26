@@ -332,7 +332,7 @@ export function BookingCTA({ place, className = 'pl-book' }) {
     >
       {endorsed ? (
         <>
-          <span className={`${className}-flag`}>WE DID THIS</span>
+          <span className={`${className}-flag`}>RECOMMENDED</span>
           Book on {booking.platform} &rarr;
         </>
       ) : (

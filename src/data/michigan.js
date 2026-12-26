@@ -59,7 +59,7 @@ const michiganData = {
   region: 'Michigan',
   route: '/michigan',
   tagline: 'Every brewery, bar, concert, and golf course across Michigan.',
-  confidence: 'Brady — Personally Validated',
+  confidence: 'Brady lives there',
   /* DERIVED, all three. See src/utils/derive.js for the rule and for why
    * founder facts are the one thing that stays authored. */
   heroStats: [
@@ -500,9 +500,9 @@ const michiganData = {
  */
 const regionCount = michiganData.categories.filter((c) => c.id !== 'golf').length
 michiganData.overview.quickRead =
-  `Home turf. ${countSpotsExcept(michiganData, ['golf'])} validated venues across ` +
+  `Home turf. ${countSpotsExcept(michiganData, ['golf'])} venues across ` +
   `${regionCount} regions and ${countCategory(michiganData, 'golf')} golf destinations, ` +
-  `plus every dated event we can source on the Lads Local map. No fluff, no ads, just intel.`
+  `plus every dated event we can source on the Lads Local map.`
 
 export default michiganData
 

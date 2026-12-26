@@ -20,6 +20,17 @@ const BANNED = [
   ['cohort is capped', 'the Club has no cap (Brady, Dec 14 2026)'],
   ['this autumn', 'a season that passed while the copy stayed'],
   ['Poland framework', 'Poland retired Dec 14 2026'],
+  ['checked in person', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
+  ['zero interest', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
+  ['validated places', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
+  ['founder walked', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
+  ['founders walked', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
+  ['Walked frameworks', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
+  ['WE DID THIS</span>', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
+  ['PERSONALLY VALIDATED', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
+  ['>WALKED', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
+  ['Two guys', 'the team-page quip register, stripped Dec 25 2026 (Brady)'],
+  ['home turf', 'stripped Dec 25 2026 (Brady)'],
 ]
 
 function* walk(dir) {

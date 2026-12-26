@@ -34,6 +34,9 @@ const BucketListPage = lazy(() => import('./BucketListPage'))
 const Schedule2027Page = lazy(() => import('./Schedule2027Page'))
 const LocalPage = lazy(() => import('./LocalPage'))
 const PrivacyPage = lazy(() => import('./PrivacyPage'))
+/* /checkout (Dec 25 2026): the Stripe door a founder links from a proposal, and
+   where Stripe sends the buyer back. Prices live in the Stripe dashboard. */
+const CheckoutPage = lazy(() => import('./CheckoutPage'))
 // ShopPage stays in src/ but is not routed while the Shopify store is suspended (Sept 29 2026).
 /* Peru is NOT one of the DESTINATIONS slugs below. Those go through
    LazyFramework, which expects a data file with a default export, and
@@ -117,6 +120,8 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="/2027" element={<Schedule2027Page />} />
             <Route path="/local" element={<LocalPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/checkout" element={<CheckoutPage />} />
+            <Route path="/checkout/success" element={<CheckoutPage success />} />
             <Route path="/shop" element={<Navigate to="/" replace />} />
             <Route path="/peru" element={<PeruPage />} />
             {/* /club — the Travel Club interest list. Was /join from Sept 17 to

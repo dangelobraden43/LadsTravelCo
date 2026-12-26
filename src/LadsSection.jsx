@@ -2,7 +2,7 @@ import React, { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { IMAGES, NEW_IMAGES, BATCH3_IMAGES, BATCH4_IMAGES, HEIC_HERO_IMAGES } from './images-paths'
 import './LadsSection.css'
-import { TOTAL_SPOTS } from './utils/siteStats.js'
+import CloudImage from './CloudImage'
 
 /* THE TEAM PAGE BODY (/lads).
  *
@@ -50,8 +50,21 @@ function Reveal({ children, style = {}, delay = 0, type = 'up' }) {
   )
 }
 
+/* A founder card takes either a bundled image (`img`) or a Cloudinary asset
+ * (`cloud`, served through CloudImage so it adds nothing to `dist`). Brady's
+ * card moved to the Salkantay pass frame on Dec 25 2026 at his request: the
+ * surf-camp photo it replaced had eight people in it. */
 const FOUNDERS = [
-  { name: 'Brady', role: 'Builder / Data Science', img: IMAGES.surf },
+  {
+    name: 'Brady',
+    role: 'Builder / Data Science',
+    cloud: {
+      id: 'peru/salkantay-pass-brady',
+      alt: 'Brady standing on a boulder at the Salkantay pass, arms out, cloud moving through the peaks behind him',
+      width: 3024,
+      height: 4032,
+    },
+  },
   { name: 'Dawson', role: 'Analytics / Firsthand Knowledge', img: IMAGES.stoutie },
 ]
 
@@ -66,7 +79,7 @@ const TIMELINE = [
 
 const GALLERY_IMAGES = [
   { src: NEW_IMAGES.pragueOldTown, alt: 'Lads in Prague Old Town' },
-  { src: BATCH3_IMAGES.bradyStPeters, alt: 'Brady at St Peters Rome' },
+  { src: BATCH3_IMAGES.bradyStPeters, alt: "St Peter's Basilica, Rome" },
   { src: NEW_IMAGES.galwayGuinness, alt: 'Lads with Guinness Galway' },
   { src: BATCH3_IMAGES.kangarooFeeding, alt: 'Feeding a kangaroo' },
   { src: NEW_IMAGES.surfGroup, alt: 'Surf group Australia' },
@@ -84,21 +97,6 @@ const GALLERY_IMAGES = [
 export default function LadsSection() {
   return (
     <div className="lads-root">
-      <section className="lads-intro">
-        <div className="lads-inner">
-          <Reveal>
-            <div className="lads-label">THE LADS</div>
-            <h2 className="lads-title">
-              Who <em>We Are</em>
-            </h2>
-            <p className="lads-desc">
-              Two founders, {TOTAL_SPOTS} places checked in person, and zero interest in giving you
-              the same itinerary as everyone else.
-            </p>
-          </Reveal>
-        </div>
-      </section>
-
       <section className="lads-founders-section">
         <div className="lads-inner">
           <div className="lads-founders-grid">
@@ -106,7 +104,17 @@ export default function LadsSection() {
               <Reveal key={f.name} delay={fi * 150} type="scale">
                 <div className="lads-founder">
                   <div className="lads-founder-photo">
-                    <img src={f.img} alt={f.name} />
+                    {f.cloud ? (
+                      <CloudImage
+                        id={f.cloud.id}
+                        alt={f.cloud.alt}
+                        width={f.cloud.width}
+                        height={f.cloud.height}
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                      />
+                    ) : (
+                      <img src={f.img} alt={f.name} />
+                    )}
                     <div className="lads-founder-photo-overlay" />
                     <div className="lads-founder-photo-info">
                       <div className="lads-founder-name">{f.name}</div>

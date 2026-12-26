@@ -42,8 +42,8 @@ export default function Different() {
         </ul>
         {/* Derived at build from the data files; never typed. */}
         <p className="hm-quiet">
-          {TOTAL_SPOTS} places across {VALIDATED_CITIES} cities have been checked in person by a
-          founder. Everything else we recommend is researched, and the page says which is which.
+          {TOTAL_SPOTS} places across {VALIDATED_CITIES} cities are from our own trips. Everything
+          else is researched, and every page says which is which.
         </p>
       </div>
     </section>

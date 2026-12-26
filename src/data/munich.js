@@ -7,7 +7,7 @@ export default {
   region: 'Germany',
   route: '/munich',
   tagline: 'Tent strategy, cost intelligence, and day trips for a group of 4-10.',
-  confidence: 'Research-Based',
+  confidence: 'Researched',
   heroStats: [
     { value: 'Sept 19', label: 'Festival Opens' },
     { value: '4-10', label: 'Group Size' },

@@ -15,7 +15,7 @@ const spainData = {
   region: 'Spain',
   route: '/spain',
   tagline: 'Two Cities. Two Lads. One Definitive Guide.',
-  confidence: 'Both Lads — Personally Validated',
+  confidence: 'Both founders lived there',
 
   /* DERIVED. Authored `value` entries below are founder facts the data
    * cannot know - see src/utils/derive.js. */
@@ -41,7 +41,7 @@ const spainData = {
     philosophy:
       'Spain runs on its own clock. Dinner at 10pm, clubs at 1am, sleep at sunrise. Do not fight the schedule — lean into it. The cities reward late nights and slow mornings.',
     ladsBothKnow:
-      "Brady lived in Barcelona for a semester. Dawson lived in Madrid. Between the two of us, every neighbourhood, every bar, every shortcut in both cities has been walked personally. This isn't research — this is home turf.",
+      'Brady lived in Barcelona for a semester. Dawson lived in Madrid. Between the two of us, we know both cities neighbourhood by neighbourhood, from months of living there rather than a visit.',
   },
 
   timingWindows: [
@@ -1104,7 +1104,7 @@ const spainData = {
       name: 'Montserrat',
       from: 'Barcelona',
       description:
-        "Jagged mountain range with Benedictine monastery. R5 train from Placa d'Espanya + cable car or rack railway. Insane views. Half-day minimum.",
+        "Jagged mountain range with Benedictine monastery. R5 train from Placa d'Espanya + cable car or rack railway. Spectacular views. Half-day minimum.",
       price: '~€25',
       ladsRating: '9/10',
       bookingUrl:
@@ -1196,7 +1196,7 @@ const spainData = {
   ],
 
   ladsTake:
-    "Brady lived in Eixample. Dawson lived in Malasana. Between the two of us, these cities aren't recommendations — they're home turf. If you trust us on one framework, make it this one.",
+    'Brady lived in Eixample. Dawson lived in Malasana. Between the two of us, these are the two cities we know best. If you trust us on one framework, make it this one.',
 
   specialCallouts: [],
 

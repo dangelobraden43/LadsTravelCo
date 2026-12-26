@@ -8,7 +8,7 @@ const romeData = {
   region: 'Italy',
   route: '/rome',
   tagline: 'Five days that reveal themselves slowly. Pompeii redefines what ruins can be.',
-  confidence: 'Both Lads — Personally Validated',
+  confidence: 'Both founders visited',
 
   /* DERIVED. Authored `value` entries below are founder facts the data
    * cannot know - see src/utils/derive.js. */

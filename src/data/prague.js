@@ -18,7 +18,7 @@ const pragueData = {
   region: 'Central Europe',
   route: '/prague',
   tagline: 'The best value in European travel, plus a day trip across the border.',
-  confidence: 'Brady — Personally Validated',
+  confidence: 'Brady visited',
   /* DERIVED. Authored `value` entries below are founder facts the data
    * cannot know - see src/utils/derive.js. */
   heroStats: [
