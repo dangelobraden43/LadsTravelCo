@@ -318,9 +318,14 @@ Nothing merged this session; `main` is still the Dec 15 ship (`10cea91`, Vercel 
    **`npm test` → 213.** The **Orders** table was created Dec 25 in base `appMZByKEjR93axZb`
    (`tblmdotznQE2EVsQ8`). No Buy button is on any public page: the checkout is reached from a founder's
    proposal link, and putting a price on a page is the December pricing decision.
-   **Owed by Brady before a stranger can pay:** `STRIPE_SECRET_KEY` and `STRIPE_WEBHOOK_SECRET` in
-   Vercel (the MCP cannot write env vars: 403), the webhook endpoint in the Stripe dashboard, products
-   with lookup keys, Stripe receipts on; steps in the doc. ⛔ The secret key never goes in chat, a commit
+   **Dec 26, done through connectors:** Brady set `STRIPE_SECRET_KEY` in Vercel by hand; the Stripe MCP
+   (live account `acct_1UmiknKN4PTrzlMc`, LLC verified, charges + payouts enabled) created webhook endpoint
+   `we_1Ur4mcKN4PTrzlMc6x46X7hj` → `/api/stripe-webhook` with the four events; the Vercel **CLI** (now signed
+   in and linked, `.vercel/` gitignored) added `STRIPE_WEBHOOK_SECRET` to Production (the Vercel MCP returns
+   403 on env vars; the CLI works). `vercel env ls` shows no `MAILERSEND_API_KEY`, so order and intake emails
+   are still a logged no-op. ⛔ **Brady, Dec 26: when a connector can do a step, do it; never hand him
+   dashboard click-paths first.** **Still owed:** products with lookup keys (prices are his to name) and,
+   optionally, Stripe's own receipts (dashboard only: Settings → Emails). ⛔ The secret key never goes in chat, a commit
    or a `VITE_` variable; the publishable key is not needed at all.
 3. **Status facts verified Dec 25:** Airtable Intakes still holds only the 3 Oct 6 founder test rows (zero
    stranger requests since the Dec 15 ship); MailerSend key status unknown (env list 403); the three Status
