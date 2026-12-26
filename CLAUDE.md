@@ -302,8 +302,10 @@ Nothing merged this session; `main` is still the Dec 15 ship (`10cea91`, Vercel 
    browser at 390 and 1440. **Left for Brady:** `spain.js` "This isn't research — this is home turf" and
    the framework `ladsTake` on line ~1199 are his words; the `GALLERY_IMAGES` alt "Brady at St Peters Rome"
    is a different person (unused, mislabeled); dead `confidence: 'Personally Validated'` keys in data
-   files are not rendered.
-2. **`feature/stripe-checkout`** (`2fec5fa`, cut from `fix/brady-photo`, so it carries 1). The operating
+   files are not rendered. **All three closed later the same evening on Brady's word (`9c77100`, on the Stripe
+   branch):** the Spain lines keep the fact and lose the slogan, the `confidence` keys read neutrally, the gallery
+   frame is captioned by the place.
+2. **`feature/stripe-checkout`** (`9c77100`, was `2fec5fa`, cut from `fix/brady-photo`, so it carries 1). The operating
    manual is **`docs/stripe.md`**. ⛔ **Prices live in the Stripe dashboard, never in code**: the site
    sells any active price with a **lookup key** on an active product, at Stripe's amount; archiving in
    the dashboard is the off switch. Nothing in code creates or edits a product (the "never change Stripe
