@@ -8,7 +8,7 @@ const australiaData = {
   region: 'Southern Hemisphere',
   route: '/australia',
   tagline: 'Sydney. Tasmania. Queenstown. Built on six weeks of living there.',
-  confidence: 'Brady — Personally Validated (Sydney + Tasmania). NZ Research-Based.',
+  confidence: 'Brady visited Sydney and Tasmania. New Zealand is researched.',
   /* DERIVED. Authored `value` entries below are founder facts the data
    * cannot know - see src/utils/derive.js. */
   heroStats: [

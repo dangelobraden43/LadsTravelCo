@@ -30,6 +30,7 @@ const BANNED = [
   ['PERSONALLY VALIDATED', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
   ['>WALKED', 'the walked / in-person register, stripped Dec 25 2026 (Brady)'],
   ['Two guys', 'the team-page quip register, stripped Dec 25 2026 (Brady)'],
+  ['home turf', 'stripped Dec 25 2026 (Brady)'],
 ]
 
 function* walk(dir) {

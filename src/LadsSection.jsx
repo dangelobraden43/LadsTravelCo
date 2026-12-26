@@ -79,7 +79,7 @@ const TIMELINE = [
 
 const GALLERY_IMAGES = [
   { src: NEW_IMAGES.pragueOldTown, alt: 'Lads in Prague Old Town' },
-  { src: BATCH3_IMAGES.bradyStPeters, alt: 'Brady at St Peters Rome' },
+  { src: BATCH3_IMAGES.bradyStPeters, alt: "St Peter's Basilica, Rome" },
   { src: NEW_IMAGES.galwayGuinness, alt: 'Lads with Guinness Galway' },
   { src: BATCH3_IMAGES.kangarooFeeding, alt: 'Feeding a kangaroo' },
   { src: NEW_IMAGES.surfGroup, alt: 'Surf group Australia' },
