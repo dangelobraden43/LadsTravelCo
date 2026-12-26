@@ -384,7 +384,7 @@ export default function FrameworkPage({ data, heroImg }) {
           &larr; Back to The Lads Travel Co.
         </Link>
         <div className="fw-hero-content">
-          <div className="fw-hero-badge">PERSONALLY VALIDATED</div>
+          <div className="fw-hero-badge">FROM OUR OWN TRIPS</div>
           <h1 className="fw-hero-name">{data.name}</h1>
           <p className="fw-hero-tagline">{data.tagline}</p>
           {/* Resolved, not read. A heroStat carrying a `derive` token or

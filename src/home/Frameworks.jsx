@@ -55,7 +55,9 @@ export default function Frameworks() {
               <img src={c.img} alt="" loading="lazy" />
               <div className="hm-card-shade" aria-hidden="true" />
               <div className="hm-card-body">
-                <div className="hm-card-tier">WALKED · {SPOTS_BY_FRAMEWORK[c.slug]} PLACES</div>
+                <div className="hm-card-tier">
+                  FROM OUR TRIPS · {SPOTS_BY_FRAMEWORK[c.slug]} PLACES
+                </div>
                 <h3>{c.name}</h3>
                 <div className="hm-card-region">{c.region}</div>
                 <p className="hm-card-lede">{c.lede}</p>
