@@ -1,9 +1,14 @@
 /* Airtable when credentials exist, a stub that stores nothing otherwise. The stub
  * lets the quiz be built, deployed at a hidden URL and click-tested before Brady
- * creates the token. It never throws: a lost intake is worse than a reported one. */
-const TABLES = { intake: 'Intakes', companion: 'Companions' }
-const KEY = { intake: 'Resume', companion: 'Invite' }
-const SAFE = /^[0-9a-f]{16,64}$/
+ * creates the token. It never throws: a lost intake is worse than a reported one.
+ *
+ * Orders (Dec 25 2026): one row per Stripe Checkout session, keyed by the session
+ * id, written only by the webhook. The same find/upsert shape, so a Stripe retry
+ * lands on the row it already wrote. */
+const TABLES = { intake: 'Intakes', companion: 'Companions', order: 'Orders' }
+const KEY = { intake: 'Resume', companion: 'Invite', order: 'Session' }
+const SAFE = { intake: /^[0-9a-f]{16,64}$/, companion: /^[0-9a-f]{16,64}$/, order: /^cs_(test|live)_[A-Za-z0-9]{10,}$/ }
+const INTENT = /^pi_[A-Za-z0-9]{10,}$/
 
 export function createStore(env, fetchImpl = fetch) {
   const live = Boolean(env.AIRTABLE_TOKEN && env.AIRTABLE_BASE_ID)
@@ -13,10 +18,10 @@ export function createStore(env, fetchImpl = fetch) {
   const base = `https://api.airtable.com/v0/${env.AIRTABLE_BASE_ID}`
   const headers = { Authorization: `Bearer ${env.AIRTABLE_TOKEN}`, 'Content-Type': 'application/json' }
 
-  async function find(kind, key) {
-    if (!live || !SAFE.test(key || '')) return none
+  async function findBy(kind, field, value, re) {
+    if (!live || !re.test(value || '')) return none
     try {
-      const formula = encodeURIComponent(`{${KEY[kind]}}='${key}'`)
+      const formula = encodeURIComponent(`{${field}}='${value}'`)
       const res = await fetchImpl(`${base}/${encodeURIComponent(TABLES[kind])}?maxRecords=1&filterByFormula=${formula}`, { headers })
       if (!res.ok) {
         console.error(`[airtable] find ${kind} -> HTTP ${res.status}`)
@@ -28,9 +33,10 @@ export function createStore(env, fetchImpl = fetch) {
       return failed
     }
   }
+  const find = (kind, key) => findBy(kind, KEY[kind], key, SAFE[kind])
 
   async function upsert(kind, key, fields) {
-    if (!live || !SAFE.test(key || '')) return none
+    if (!live || !SAFE[kind].test(key || '')) return none
     try {
       const found = await find(kind, key)
       if (found.error) return none
@@ -57,5 +63,8 @@ export function createStore(env, fetchImpl = fetch) {
     upsertIntake: (k, f) => upsert('intake', k, f),
     findCompanion: (k) => find('companion', k),
     upsertCompanion: (k, f) => upsert('companion', k, f),
+    findOrder: (k) => find('order', k),
+    upsertOrder: (k, f) => upsert('order', k, f),
+    findOrderByIntent: (pi) => findBy('order', 'Payment intent', pi, INTENT),
   }
 }

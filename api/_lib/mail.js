@@ -88,3 +88,39 @@ export function founderText({ name, email, destination, dates, party, budget, st
     airtableHint || 'Open the Intakes table in Airtable to triage it.',
   ].join('\n')
 }
+
+/* After a payment lands (the webhook, Dec 25 2026). Plain text again. The amount
+ * is what Stripe charged, printed from Stripe's own figure; Stripe sends its own
+ * receipt too when the dashboard has receipts on, so this one is about what
+ * happens next, not the money. */
+export function orderText({ name, product, label }) {
+  const first = (name || '').trim().split(/\s+/)[0] || 'there'
+  return [
+    `Hi ${first},`,
+    '',
+    `Thank you. Your payment of ${label} for ${product} has gone through.`,
+    '',
+    'A founder has been told and will be in touch from this address with what you',
+    'bought and anything we need from you to finish it. Reply here with any question.',
+    '',
+    'Brady and Dawson',
+    'The Lads Travel Co.',
+    'https://ladstravel.com',
+  ].join('\n')
+}
+
+export function orderFounderText({ Name, Email, Product, Key, label, Intake, Trip, session }) {
+  return [
+    `${Name || '(no name)'} <${Email}>`,
+    '',
+    `Bought:   ${Product || Key}`,
+    `Paid:     ${label}`,
+    Intake ? `Request:  https://ladstravel.com/plan-your-trip?resume=${Intake}` : 'Request:  none linked',
+    Trip ? `Trip:     ${Trip}` : null,
+    `Session:  ${session}`,
+    '',
+    'The row is in Airtable (Lads Intakes -> Orders). Move it to Delivered when done.',
+  ]
+    .filter((l) => l !== null)
+    .join('\n')
+}

@@ -7,6 +7,17 @@ import { readFile, stat } from 'node:fs/promises'
 import path from 'node:path'
 import { handleIntake } from '../../api/intake.js'
 import { handleCompanion } from '../../api/companion.js'
+import { handleCheckout } from '../../api/checkout.js'
+import { fakeStripe } from './fake-stripe.mjs'
+
+/* /api/checkout against a fake Stripe holding two made-up test items, so the
+ * /checkout page can be clicked through locally. Test fixtures, never prices. */
+const stripe = fakeStripe({
+  prices: [
+    { lookup_key: 'test-item', unit_amount: 1234, name: 'Test item (local only)', description: 'A fixture for the local dev server.' },
+    { lookup_key: 'test-plan', unit_amount: 5678, name: 'Test plan (local only)', recurring: { interval: 'year' } },
+  ],
+})
 
 const DIST = path.resolve('dist')
 const PORT = Number(process.env.PORT || 4180)
@@ -36,6 +47,16 @@ async function body(req) {
 http
   .createServer(async (req, res) => {
     const url = new URL(req.url, `http://localhost:${PORT}`)
+    if (url.pathname === '/api/checkout') {
+      const out = await handleCheckout(
+        { method: req.method, query: Object.fromEntries(url.searchParams), body: req.method === 'POST' ? await body(req) : undefined },
+        { stripe },
+      )
+      /* dev only: "pay" the session the moment it is created, so the success page has something to show */
+      if (req.method === 'POST' && out.json?.id) stripe._pay(out.json.id, { email: 'local@example.com' })
+      res.writeHead(out.status, { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' })
+      return res.end(JSON.stringify(out.json))
+    }
     if (url.pathname === '/api/intake' || url.pathname === '/api/companion') {
       const handler = url.pathname === '/api/intake' ? handleIntake : handleCompanion
       const out = await handler(
