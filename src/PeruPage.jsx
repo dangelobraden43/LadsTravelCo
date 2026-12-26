@@ -1269,8 +1269,8 @@ function Places() {
             reader has no use for it. What survives is the only part that is
             about THEM: every place here was kept on the list deliberately. */}
         <p className="peru-lede">
-          Brady walked this list and pruned it himself. What is left is what the Lads would send a
-          friend to, grouped the way the trip actually ran.
+          Brady went through this list and pruned it himself. What is left is what the Lads would
+          send a friend to, grouped the way the trip actually ran.
         </p>
       </Reveal>
 

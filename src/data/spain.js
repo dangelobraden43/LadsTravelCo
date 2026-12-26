@@ -41,7 +41,7 @@ const spainData = {
     philosophy:
       'Spain runs on its own clock. Dinner at 10pm, clubs at 1am, sleep at sunrise. Do not fight the schedule — lean into it. The cities reward late nights and slow mornings.',
     ladsBothKnow:
-      "Brady lived in Barcelona for a semester. Dawson lived in Madrid. Between the two of us, every neighbourhood, every bar, every shortcut in both cities has been walked personally. This isn't research — this is home turf.",
+      "Brady lived in Barcelona for a semester. Dawson lived in Madrid. Between the two of us, we know every neighbourhood, every bar and every shortcut in both cities firsthand. This isn't research — this is home turf.",
   },
 
   timingWindows: [
@@ -1104,7 +1104,7 @@ const spainData = {
       name: 'Montserrat',
       from: 'Barcelona',
       description:
-        "Jagged mountain range with Benedictine monastery. R5 train from Placa d'Espanya + cable car or rack railway. Insane views. Half-day minimum.",
+        "Jagged mountain range with Benedictine monastery. R5 train from Placa d'Espanya + cable car or rack railway. Spectacular views. Half-day minimum.",
       price: '~€25',
       ladsRating: '9/10',
       bookingUrl:

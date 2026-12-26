@@ -48,7 +48,7 @@
 /* ===== Founders ===== */
 .lads-founders-section {
   background: var(--light-bg);
-  padding: 0 0 60px;
+  padding: 48px 0 60px;
 }
 .lads-founders-grid {
   display: grid;
@@ -76,6 +76,18 @@
 }
 .lads-founder:hover .lads-founder-photo img {
   transform: scale(1.03);
+}
+/* A CloudImage founder photo fills the same 3:4 box as a bundled one and keeps
+ * both its fade-in and the card's hover scale. */
+.lads-founder-photo .cloudimg {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.lads-founder-photo .cloudimg img {
+  transition:
+    opacity 0.6s ease,
+    transform 0.5s var(--transition);
 }
 .lads-founder-photo-overlay {
   position: absolute;

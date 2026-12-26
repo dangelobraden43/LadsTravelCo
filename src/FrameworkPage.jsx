@@ -459,8 +459,7 @@ export default function FrameworkPage({ data, heroImg }) {
           <div className="fw-section-label">ALL PLACES</div>
           <h2 className="fw-section-title">
             {totalSpots} Places —{' '}
-            {data.spots.filter((s) => s.validated && s.validator !== 'Research').length} Personally
-            Validated
+            {data.spots.filter((s) => s.validated && s.validator !== 'Research').length} Visited
           </h2>
 
           {/* Category filter pills */}

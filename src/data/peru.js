@@ -948,7 +948,7 @@ export const PERU_TIMING_WINDOWS = [
       'The Andean dry season. Clear mornings, hard frosts at altitude overnight, and the stable ground that makes multi-day trekking sensible rather than a gamble. Every operator runs a full schedule. The cost is that everyone else knows this too — it is simultaneously the best and the busiest half of the year.',
     sourcing: {
       basis:
-        'The Andean dry/wet season pattern, and the trip the Lads actually walked — the Salkantay days in this file are GPS-dated to early May, at the front edge of this window.',
+        'The Andean dry/wet season pattern, and the trip the Lads took — the Salkantay days in this file are GPS-dated to early May, at the front edge of this window.',
       checkedOn: '2026-09-02',
       sources: [],
     },

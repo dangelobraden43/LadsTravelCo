@@ -324,12 +324,12 @@ export function placeToPanel(place, { idPrefix = 'pin', sourceLabel = null } = {
 
   if (validated) {
     if (place.validatedBy) {
-      lines.push(`Validated firsthand by ${place.validatedBy}${when ? `, ${when}` : ''}.`)
+      lines.push(`Visited by ${place.validatedBy}${when ? `, ${when}` : ''}.`)
     } else if (when) {
-      lines.push(`Validated firsthand, ${when}.`)
+      lines.push(`Visited ${when}.`)
     }
   } else {
-    lines.push('On the list, not yet validated. We are not claiming to have been here.')
+    lines.push('Researched. Not visited.')
   }
 
   // Third-party numbers, labelled as third-party. These are not a Lads rating.
@@ -344,9 +344,7 @@ export function placeToPanel(place, { idPrefix = 'pin', sourceLabel = null } = {
     eyebrow: typeLabel(place.type).toUpperCase(),
     title: place.name,
     place: place.area || place.city || place.googleCategory || null,
-    status: validated
-      ? `VALIDATED${when ? ` · ${when.toUpperCase()}` : ''}`
-      : 'RESEARCH — NOT YET VALIDATED',
+    status: validated ? `VISITED${when ? ` · ${when.toUpperCase()}` : ''}` : 'RESEARCHED',
     statusTone: validated ? 'gold' : 'copper',
     lines,
     note: sourceLabel ? `Source: ${sourceLabel}` : null,
@@ -412,9 +410,7 @@ export default function MapPins({
         const validated = p.validated === true
         const tier = validated ? 'gold' : 'copper'
         const parts = iconSet[p.type] || FALLBACK_ICON
-        const label = `${p.name} — ${typeLabel(p.type)}, ${
-          validated ? 'validated' : 'research, not yet validated'
-        }`
+        const label = `${p.name} — ${typeLabel(p.type)}, ${validated ? 'visited' : 'researched'}`
         return (
           <g
             key={pin.id}

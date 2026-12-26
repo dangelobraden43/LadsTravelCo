@@ -220,7 +220,7 @@ function DestinationTheater() {
           <span className="explore-photo-count">
             {SPOTS_BY_FRAMEWORK[DESTINATIONS[active].slug]}
           </span>
-          <span className="explore-photo-word">validated places</span>
+          <span className="explore-photo-word">places</span>
         </div>
       </div>
     </div>
@@ -238,7 +238,7 @@ export default function ExplorePage() {
         <title>Destinations | The Lads Travel Co.</title>
         <meta
           name="description"
-          content="Every destination we have a framework for, on one globe and one list. Walked frameworks are marked; so are researched ones. Pick a place and tell us about your group."
+          content="Every destination we have a framework for, on one globe and one list. Places we have been are marked; so are researched ones. Pick a place and tell us about your group."
         />
         <link rel="canonical" href="https://ladstravel.com/global" />
         <meta property="og:url" content="https://ladstravel.com/global" />
@@ -298,8 +298,8 @@ export default function ExplorePage() {
                 Where do you want to go?
               </h1>
               <p style={{ fontFamily: "'Inter', sans-serif", fontSize: 15, color: '#8a8070' }}>
-                {TOTAL_SPOTS} validated places &middot; {VALIDATED_CITIES} cities &middot;{' '}
-                {COUNTRIES} countries &middot; {CONTINENTS} continents
+                {TOTAL_SPOTS} places &middot; {VALIDATED_CITIES} cities &middot; {COUNTRIES}{' '}
+                countries &middot; {CONTINENTS} continents
               </p>
             </Reveal>
           </div>
@@ -333,8 +333,7 @@ export default function ExplorePage() {
                 margin: '0 0 24px',
               }}
             >
-              Gold pins are frameworks a founder walked. Copper pins are researched. Click one to
-              open it.
+              Gold pins are places we have been. Copper pins are researched. Click one to open it.
             </p>
             <Suspense
               fallback={

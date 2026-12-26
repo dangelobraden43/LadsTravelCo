@@ -93,8 +93,7 @@ export default function LadsPage() {
                 maxWidth: 560,
               }}
             >
-              Two guys, {TOTAL_SPOTS} validated places, and zero interest in giving you the same
-              itinerary as everyone else.
+              Two founders helping people make the most of their trips.
             </p>
           </Reveal>
         </section>
