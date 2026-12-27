@@ -98,3 +98,6 @@ audit/
 /map*.png
 /ship*.png
 /final-*.png
+
+# Vercel CLI project link (local only)
+.vercel
