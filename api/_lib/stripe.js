@@ -18,7 +18,11 @@
  */
 import Stripe from 'stripe'
 
-export const SITE = 'https://ladstravel.com'
+/* The www host: the apex 307-redirects to it, and Stripe does not follow redirects
+ * (the webhook endpoint points at www for the same reason). A success URL that
+ * redirects would still work in a browser, but one hop with a session id in it is
+ * one hop too many. */
+export const SITE = 'https://www.ladstravel.com'
 
 /* A lookup key as a founder would type it in the dashboard: lower case, digits,
  * hyphens. Anything else is refused before it reaches Stripe. */
