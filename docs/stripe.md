@@ -19,7 +19,7 @@ everything below:
    site never loads Stripe in the browser. ⛔ Never paste the secret key into chat, a
    commit, or a `VITE_`-prefixed variable (those ship in the bundle).
 2. **Webhook.** Stripe → Developers → Webhooks → Add endpoint:
-   `https://ladstravel.com/api/stripe-webhook`, events
+   `https://www.ladstravel.com/api/stripe-webhook`, events
    `checkout.session.completed`, `checkout.session.async_payment_succeeded`,
    `checkout.session.async_payment_failed`, `charge.refunded`. Copy its **signing secret**
    (`whsec_…`) into Vercel as `STRIPE_WEBHOOK_SECRET`. Redeploy once so the functions see

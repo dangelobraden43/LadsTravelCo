@@ -320,7 +320,7 @@ Nothing merged this session; `main` is still the Dec 15 ship (`10cea91`, Vercel 
    proposal link, and putting a price on a page is the December pricing decision.
    **Dec 26, done through connectors:** Brady set `STRIPE_SECRET_KEY` in Vercel by hand; the Stripe MCP
    (live account `acct_1UmiknKN4PTrzlMc`, LLC verified, charges + payouts enabled) created webhook endpoint
-   `we_1Ur4mcKN4PTrzlMc6x46X7hj` → `/api/stripe-webhook` with the four events; the Vercel **CLI** (now signed
+   `we_1Ur4mcKN4PTrzlMc6x46X7hj` → `/api/stripe-webhook` (the **www** host: the apex 307-redirects and Stripe does not follow redirects) with the four events; the Vercel **CLI** (now signed
    in and linked, `.vercel/` gitignored) added `STRIPE_WEBHOOK_SECRET` to Production (the Vercel MCP returns
    403 on env vars; the CLI works). `vercel env ls` shows no `MAILERSEND_API_KEY`, so order and intake emails
    are still a logged no-op. ⛔ **Brady, Dec 26: when a connector can do a step, do it; never hand him
