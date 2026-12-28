@@ -25,6 +25,9 @@ const ExplorePage = lazy(() => import('./ExplorePage'))
 const LadsPage = lazy(() => import('./LadsPage'))
 // GiftPage (/gift/michigan, Apr 15 2026) retired Sept 29 2026 by Brady in favor of /local.
 const ClubPage = lazy(() => import('./ClubPage'))
+const PricingPage = lazy(() => import('./PricingPage'))
+const TermsPage = lazy(() => import('./TermsPage'))
+const RefundPage = lazy(() => import('./RefundPage'))
 const NotFoundPage = lazy(() => import('./NotFoundPage'))
 const PlanYourTrip = lazy(() => import('./PlanYourTrip'))
 const ChristmasMarketsPage = lazy(() => import('./ChristmasMarketsPage'))
@@ -127,6 +130,9 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             {/* /club — the Travel Club interest list. Was /join from Sept 17 to
                 Dec 14 2026; renamed when the Club became its own nav item. */}
             <Route path="/club" element={<ClubPage />} />
+            <Route path="/pricing" element={<PricingPage />} />
+            <Route path="/terms" element={<TermsPage />} />
+            <Route path="/refunds" element={<RefundPage />} />
             <Route path="/join" element={<Navigate to="/club" replace />} />
             <Route path="/plan-your-trip" element={<PlanYourTrip />} />
             <Route path="/christmas-markets" element={<ChristmasMarketsPage />} />

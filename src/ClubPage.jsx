@@ -4,14 +4,21 @@ import { Link } from 'react-router-dom'
 import { Nav } from './App'
 import Footer from './Footer'
 import EarlyAccess from './EarlyAccess'
-import { LAUNCH_LABEL } from './utils/launch.js'
+import { LAUNCH_LABEL, isLaunched } from './utils/launch.js'
+import { CLUB } from './utils/catalogue.js'
+import { useCatalogue } from './useCatalogue.js'
+import { PlanCard, CatalogueNote } from './PlanCards'
 
 /* /club — the Lads Travel Club.
  *
  * Was /join (Sept 17 – Dec 14 2026). Brady, Dec 14: the Club has no cap and no
- * founding tier. What the Club includes and what it costs are founder
- * decisions still being made, so this page says what we are building and
- * collects interest; it promises nothing and prices nothing.
+ * founding tier.
+ *
+ * Dec 28 2026: the page reads isLaunched(). Before launch day it says what we
+ * are building and collects interest, promising and pricing nothing. From
+ * launch day it shows the two Club years with their prices from the catalogue
+ * (never typed here) and a Buy button, and the interest list stays as the way
+ * to hear member news. No deploy is needed on the day.
  *
  * ⛔ Copy rules at the top of EarlyAccess.jsx apply here word for word. */
 
@@ -34,25 +41,77 @@ const BUILDING = [
   ],
 ]
 
+const WRAP = { maxWidth: 1100, margin: '0 auto', padding: '20px clamp(16px, 4vw, 32px) 0' }
+const H2 = {
+  fontFamily: "'Fraunces', serif",
+  fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
+  fontWeight: 400,
+  color: '#e8dcc8',
+  margin: '0 0 24px',
+}
+const NOTE = {
+  fontFamily: "'Inter', sans-serif",
+  fontSize: 14,
+  lineHeight: 1.65,
+  color: '#8a8070',
+  maxWidth: '64ch',
+  margin: '24px 0 0',
+}
+
+function ClubOffer() {
+  const { phase, byKey } = useCatalogue()
+  return (
+    <section style={WRAP} aria-labelledby="clubJoinHeading">
+      <h2 id="clubJoinHeading" style={H2}>
+        Join the Club
+      </h2>
+      <CatalogueNote phase={phase} />
+      <div className="pc-grid pc-grid--two">
+        {CLUB.map((plan) => (
+          <PlanCard
+            key={plan.key}
+            plan={plan}
+            item={byKey[plan.key]}
+            source="club"
+            eyebrow="Club, one year"
+          />
+        ))}
+      </div>
+      <p style={NOTE}>
+        Your year starts the day your first trip begins. Cancel any time, with a full refund in the
+        first 14 days or until your first plan is delivered. Every plan, and what else a year
+        includes, is on the{' '}
+        <Link to="/pricing" style={{ color: '#d4a843' }}>
+          pricing page
+        </Link>
+        .
+      </p>
+    </section>
+  )
+}
+
 export default function ClubPage() {
+  const live = isLaunched()
+
   useEffect(() => {
     window.scrollTo(0, 0)
   }, [])
+
+  const description = live
+    ? 'A membership for people who take more than one trip a year: a plan for each trip, the deals and timing research we already do, and founders who know your group. Open now.'
+    : `A membership for people who take more than one trip a year: a plan for each trip, the deals and timing research we already do, and founders who know your group. Opens ${LAUNCH_LABEL}.`
+  const ogDescription = live
+    ? 'Open now. Three or six trips a year, planned and re-checked by the founders.'
+    : `Opens ${LAUNCH_LABEL}. Leave your email and hear what it includes first.`
 
   return (
     <>
       <Helmet>
         <title>The Lads Travel Club | The Lads Travel Co.</title>
-        <meta
-          name="description"
-          content={`A membership for people who take more than one trip a year: a plan for each trip, the deals and timing research we already do, and founders who know your group. Opens ${LAUNCH_LABEL}.`}
-        />
+        <meta name="description" content={description} />
         <link rel="canonical" href="https://ladstravel.com/club" />
         <meta property="og:title" content="The Lads Travel Club" />
-        <meta
-          property="og:description"
-          content={`Opens ${LAUNCH_LABEL}. Leave your email and hear what it includes first.`}
-        />
+        <meta property="og:description" content={ogDescription} />
         <meta property="og:url" content="https://ladstravel.com/club" />
         <meta property="og:type" content="website" />
       </Helmet>
@@ -75,7 +134,7 @@ export default function ClubPage() {
               margin: '0 0 14px',
             }}
           >
-            The Lads Travel Club opens {LAUNCH_LABEL}
+            {live ? 'The Lads Travel Club is open' : `The Lads Travel Club opens ${LAUNCH_LABEL}`}
           </p>
           <h1
             style={{
@@ -108,24 +167,10 @@ export default function ClubPage() {
           </p>
         </section>
 
-        <section
-          style={{
-            maxWidth: 1100,
-            margin: '0 auto',
-            padding: '20px clamp(16px, 4vw, 32px) 0',
-          }}
-        >
-          <h2
-            style={{
-              fontFamily: "'Fraunces', serif",
-              fontSize: 'clamp(1.6rem, 3vw, 2.2rem)',
-              fontWeight: 400,
-              color: '#e8dcc8',
-              margin: '0 0 24px',
-            }}
-          >
-            What we are building for members
-          </h2>
+        {live && <ClubOffer />}
+
+        <section style={WRAP}>
+          <h2 style={H2}>{live ? 'What members get' : 'What we are building for members'}</h2>
           <div
             style={{
               display: 'grid',
@@ -169,24 +214,29 @@ export default function ClubPage() {
               </div>
             ))}
           </div>
-          <p
-            style={{
-              fontFamily: "'Inter', sans-serif",
-              fontSize: 14,
-              lineHeight: 1.65,
-              color: '#8a8070',
-              maxWidth: '64ch',
-              margin: '24px 0 0',
-            }}
-          >
-            Membership terms and what it costs are being finalised and will be published before it
-            opens. Nothing on this page is a sale or a reservation. If you have one trip to plan
-            now,{' '}
-            <Link to="/plan-your-trip" style={{ color: '#d4a843' }}>
-              start with that
-            </Link>
-            .
-          </p>
+          {live ? (
+            <p style={NOTE}>
+              Single trips are sold by length on the{' '}
+              <Link to="/pricing" style={{ color: '#d4a843' }}>
+                pricing page
+              </Link>
+              . If you have one trip to plan now,{' '}
+              <Link to="/plan-your-trip" style={{ color: '#d4a843' }}>
+                start with that
+              </Link>
+              .
+            </p>
+          ) : (
+            <p style={NOTE}>
+              Membership terms and what it costs are being finalised and will be published before it
+              opens. Nothing on this page is a sale or a reservation. If you have one trip to plan
+              now,{' '}
+              <Link to="/plan-your-trip" style={{ color: '#d4a843' }}>
+                start with that
+              </Link>
+              .
+            </p>
+          )}
         </section>
 
         <section

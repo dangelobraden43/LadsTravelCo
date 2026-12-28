@@ -1,7 +1,7 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 import './Footer.css'
-import { LAUNCH_LABEL } from './utils/launch.js'
+import { LAUNCH_LABEL, isLaunched } from './utils/launch.js'
 import { GUIDE_ITEMS } from './Nav'
 
 /* The footer is where the guides live now that the nav follows the visitor
@@ -9,6 +9,7 @@ import { GUIDE_ITEMS } from './Nav'
    so the two can never disagree. */
 const PLAN = [
   { label: 'Plan my trip', to: '/plan-your-trip' },
+  { label: 'Pricing', to: '/pricing' },
   { label: 'Upcoming trips', to: '/2027' },
   { label: 'Destinations', to: '/global' },
   { label: 'Travel Club', to: '/club' },
@@ -37,8 +38,10 @@ export default function Footer() {
             <span className="lads-footer-name">The Lads Travel Co.</span>
           </div>
           <p className="lads-footer-tag">
-            Trip research and planning for groups. You book everything yourself. Frameworks go on
-            sale {LAUNCH_LABEL}.
+            Trip research and planning for groups. You book everything yourself.{' '}
+            {isLaunched()
+              ? 'Trip plans and the Travel Club are open.'
+              : `Frameworks go on sale ${LAUNCH_LABEL}.`}
           </p>
         </div>
 
@@ -80,6 +83,12 @@ export default function Footer() {
               ))}
               <li>
                 <a href="mailto:brady@ladstravel.com">brady@ladstravel.com</a>
+              </li>
+              <li>
+                <Link to="/terms">Terms</Link>
+              </li>
+              <li>
+                <Link to="/refunds">Refunds</Link>
               </li>
               <li>
                 <Link to="/privacy">Privacy</Link>

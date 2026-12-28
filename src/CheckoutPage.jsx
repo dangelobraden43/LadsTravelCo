@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Nav } from './App'
 import Footer from './Footer'
 import { track } from './utils/track'
+import { isLaunched } from './utils/launch.js'
 import './CheckoutPage.css'
 
 /* /checkout?buy=<lookup key>[&intake=<resume token>][&trip=<id>]
@@ -112,10 +113,13 @@ function Buy() {
       {phase === 'loading' && <h1 className="co-title">One moment.</h1>}
       {phase === 'off' && (
         <>
-          <h1 className="co-title">Payments are not open yet.</h1>
+          <h1 className="co-title">
+            {isLaunched() ? 'Checkout is not available right now.' : 'Payments are not open yet.'}
+          </h1>
           <p className="co-text">
-            We are setting this up. If a founder sent you here, reply to that email and we will sort
-            it out directly.
+            {isLaunched()
+              ? 'Nothing was charged. If a founder sent you here, reply to that email and we will sort it out directly.'
+              : 'We are setting this up. If a founder sent you here, reply to that email and we will sort it out directly.'}
           </p>
         </>
       )}
