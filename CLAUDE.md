@@ -1,5 +1,5 @@
 # THE LADS TRAVEL CO. — CLAUDE.md
-## Last Updated: December 28, 2026 (pricing decided and six Stripe products live Dec 26; launch-prep swarm on `feature/launch-prep`, see the Dec 26–28 record. Last ship Dec 26: `feature/stripe-checkout` + `fix/www-host`, `main` = `982f60c`)
+## Last Updated: December 29, 2026 (launch prep built and the live QA fixes on `feature/launch-prep`, three framework fix passes verified, the Rio run; see the Dec 28–29 record. Last ship Dec 26: `main` = `d0a4525`)
 > Sept 29: trimmed 3,005 → ~1,700 lines. Old session logs and shipped queues moved
 > verbatim to **`docs/history.md`** (a record, never a work order); their durable
 > rules are distilled in **`HARD-WON LESSONS`** below.
@@ -282,6 +282,80 @@ own branch** (see Parallel Agent Workflow at the foot of this file), never in th
 shared checkout someone else is serving localhost from.
 
 ---
+
+## 🟢 DECEMBER 28–29, 2026 — LAUNCH PREP BUILT ON `feature/launch-prep`, THE LIVE QA SWEEP, THREE FIX PASSES VERIFIED, THE RIO RUN (branch pushed; Brady's `/ship`)
+
+Brady, Dec 28: update CLAUDE.md, review what is most pressing for launch, swarm it with agents; dig into the
+schedule and build out upcoming trips; and build the **Brazil founder trip** (four from ORD, 5 to 14 March 2027,
+Rio base, Christ the Redeemer a must) as the showcase of the research system. Dec 29, stepping away: keep working
+within the limits. Everything below is on **`feature/launch-prep`** (worktree `../lads-wt-launch`, `main` merged
+in at `be62f4a`) or in gitignored `internal/`. **Nothing reached production**; `main` is still `d0a4525`.
+
+1. **The launch build (`51db492`).** `/pricing` reads the Stripe catalogue (`src/utils/catalogue.js`,
+   `useCatalogue.js`, `PlanCards.jsx`, `PricingPage.jsx`): four plan lengths and two Club years, Buy into
+   `/checkout?buy=<key>`, no amount anywhere in code (`pricing.test.mjs`). **`isLaunched()`** in
+   `src/utils/launch.js`: the footer, Club page, interest list, hero and checkout copy flip at local midnight
+   Jan 1 2027 with no deploy. `/terms` and `/refunds` (drafts for attorney review) and a rewritten `/privacy`
+   (Stripe, Airtable, Vercel, Umami, Clarity, MailerSend, Formspree, Cloudinary, Google Fonts, Viator; 18+).
+   `docs/launch-ops.md` and `docs/templates/` (proposal email, order reply, call agenda, re-check checklist).
+   Questions for the founders and the attorney: `internal/launch-prep/legal-questions.md`. The pricing FAQ's
+   refund line matches the refund page (single plan: full refund before the call).
+2. **The live-site QA sweep** (`internal/launch-prep/qa-live-2026-12-28.md`, 26 routes at 1440 and 390,
+   structure clean) found six must-fixes, all fixed on the branch (`5f0330a`, `76a21dc`):
+   - 🚩 **`/peru` was publishing engineering provenance** on the trek rail and the map panel (EXIF anchors,
+     "FLAG 2 ... Needs Brady", "Peru is still not a framework", the saved list's owner). The components no
+     longer render `note`, `coordSource`, `coordPrecision` or `*_SOURCE.note`; `peru-provenance.test.mjs`
+     keeps it so. The data is untouched (it is provenance).
+   - **The walked/validated register was still live** on rome, spain, australia, dublin, munich and the
+     markets tag. Rewritten in the Dec 25 register; `copy.test.mjs` now scans `src/data` string literals too.
+   - **Canonical host.** The site serves on www (the apex 307s) but every canonical, og:url, sitemap `<loc>`
+     and robots line said the apex. **`SITE_ORIGIN`** in `src/utils/site.js` now feeds all of them;
+     `site-origin.test.mjs` fails on any apex URL. Sitemap: 24 unique locs, the duplicate root gone.
+   - Branded **`public/404.html`** (real 404 status kept). Framework pages carry the **site Nav** and a gold
+     "Plan a trip like this" button (`plan_click` source `framework`). Footer links are 44px at 390.
+   - **`/deals`** has a between-seasons state derived from the edition's dates; a sale with no published end
+     leaves the open list when the Dec 15 watch window closes. **The markets finder** starts today and marks
+     closed markets. `deals.test.mjs` runs the real data on injected clocks (Nov 25, Dec 28, Jan 20).
+   `npm test` → **238** (237 pass, 1 pre-existing skip). ⚠️ The pre-commit's `--max-warnings=200` counts
+   pre-existing warnings across every staged `src/` file: a 20-file commit tripped it, two commits did not.
+3. **Framework fix passes (Gate 2).** `/resource-frameworks` runs for **spain, rome, iceland** at
+   `internal/research/<slug>/2026-12-28T10-05/`: timing + costs agents, then verifiers (Spain 54 verdicts: 41
+   confirmed · 13 weakened; Rome 48: 23 · 25; Iceland 64: 45 · 19; **0 refuted, 0 unverifiable**). FIXES.md
+   for each is drafted from the verdicts in the Dublin shape (see each folder). ⛔ **Nothing applied to
+   `src/data`**: Brady sees each FIXES summary first. Runs for **australia, prague, munich, vienna, michigan**
+   at `2026-12-29T18-12/` (australia and prague dispatched Dec 29). Founder-level facts the verifiers surfaced:
+   Colosseum prices hold only through 28 Feb 2027 (new tariff 1 Mar, PDF unread); Rome tourist tax table from
+   delibera 255/2023; Vatican 2027 prices; Easter 2027 is 28 Mar; 4 Oct 2027 is a new Italian holiday;
+   Barcelona's tourist tax is official (Llei 2/2026) and steps up every 1 April; Sagrada Familia is NOT closed;
+   TMB 2027 fares live; Iceland's nature fee moved to 1 Nov 2027 and is not passed; Blue Lagoon 2027 card;
+   Reykjanes alert level 2, re-check after 5 Jan 2027.
+   🔧 Validator lessons: the 600-char claim rule bites every agent (a scratchpad splitter now splits at
+   sentence ends); `(costs-013, ISK 10,000-22,500)` reads as a point price because `013, ISK` matches the money
+   regex (write `costs-013: ISK ...`); `fixedPrice` must sit at the finding level with an official source.
+4. **The Rio run** `internal/research/brazil-march-2027/2026-12-28T10-40/` (mode researched). The intake was
+   taken in the terminal and stored in `RUN.json.scope.intake`: 5 to 9 nights by price, quality budget (3 to
+   4 star, every tier shown), sun and water + trails + a Maracanã match, packed days, the icons done right,
+   money on experiences, compare Rio-only against Rio plus one leg, deliver as a private guide AND a public
+   `/trips` page. Ten research files written and validated (timing, scout, flights, stays, provenance, entry,
+   getting-around, costs; bookings and deals in flight), then the verifier (budget 60) and the architect.
+   **What a founder should act on now:** every traveller needs Brazil's **e-Visa** (official VFS portal only,
+   up to 10 business days: apply by mid-February); **Christ the Redeemer is under works through May 2027**
+   (escalators off, about 80 steps, capacity halved: book a timed slot, afternoons Mon to Wed); the
+   **Campeonato Carioca final is Sun 7 Mar at the Maracanã**; GIG is the only airport with US service; no
+   ORD nonstop, KAYAK band for ORD-GIG is published in `lads-flights.json`; basic-economy bag fees to South
+   America can erase the fare gap for four; Ilha Grande's ferry moved to Barcarías Rio, never the night before
+   the flight; Pix does not work for a US visitor; yellow fever is recommended for Rio state.
+5. 🚩 **All eleven agents died at the 5-hour usage limit on Dec 28 evening and were resumed with
+   `SendMessage` after the reset**: every one continued from its saved state and finished. Agents without a
+   shell cannot run the validator; the main session validates every file (`runs.mjs` judges a resumed run
+   by its own day).
+
+**Open for Brady, in order:** (a) review the preview of `feature/launch-prep` and `/ship` it (it carries the
+pricing page, legal drafts, the six QA fixes and this record); (b) read the three FIXES.md summaries and say
+which frameworks to apply; (c) switch on the two Airtable automations, set `MAILERSEND_API_KEY`, add the three
+Intakes Status choices, delete the leftover `VercelLive` variable, turn on Stripe receipts; (d) the Rio packet
+when the verifier and architect finish, then pick dates and stays so the private guide can be built;
+(e) the launch date, honestly: gate 3 (300 described places) will not close by Jan 1.
 
 ## 🟢 DECEMBER 26–28, 2026 — PRICING DECIDED, STRIPE PRODUCTS LIVE, LAUNCH PREP SWARM
 
@@ -1994,7 +2068,7 @@ not from memory, and not from this file's own previous record.**
 |---|---|
 | `main` | **Dec 15: the sales-funnel Phases 2 + 3 merge (`feature/sales-funnel` through `4981698`) rides with this record; read `git log` for the hash and confirm Vercel READY by SHA.** Dec 1: the `feature/local-3d` merge (27 commits: the 3D `/local` with landmarks and fares, `/bucket-list`, `/2027`, the deals refresh, the "free" pass, the `/outdoors` phone fix) rides with this record; read `git log` for the hash and check Vercel READY by SHA at the next `/morning` if the line below does not record it.** Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
 | Working tree | clean at merge |
-| Pending `/ship` | **Dec 28: `feature/launch-prep` (pricing page, legal drafts, launch ops; Brady reviews the preview).** `feature/stripe-checkout` shipped Dec 26. Then **`feature/sales-funnel`, Phase 4 only** (`/trips` + `/trips/<slug>`; the branch's first six commits merged Dec 15). Ships when the St Patrick's, Oktoberfest, Vivid Sydney and Galway Races runs are verified and Brady has reviewed the slate. Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
+| Pending `/ship` | **Dec 29: `feature/launch-prep` (pricing page, legal drafts, launch ops, the six live-QA fixes, this record; `main` merged in at `be62f4a`; Brady reviews the preview).** `feature/stripe-checkout` shipped Dec 26. Then **`feature/sales-funnel`, Phase 4 only** (`/trips` + `/trips/<slug>`; the branch's first six commits merged Dec 15). Ships when the St Patrick's, Oktoberfest, Vivid Sydney and Galway Races runs are verified and Brady has reviewed the slate. Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
 | Vercel | Confirm the production deployment for the merge SHA reached **READY** at the start of the next session if this session did not record it below. |
 
 **✅ SHIPPED SEPT 29 (see `SEPTEMBER 29, 2026 — THE RESEARCH AGENTS`):** the 14
