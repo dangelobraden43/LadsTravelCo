@@ -1,5 +1,5 @@
 # THE LADS TRAVEL CO. — CLAUDE.md
-## Last Updated: December 25, 2026 (nothing merged; `fix/brady-photo` + `feature/stripe-checkout` await Brady's `/ship`, see the Dec 25 record. Last ship Dec 15: `feature/sales-funnel` Phases 2 + 3 through `4981698` — the homepage as a sales page, the nav as a journey, /club, Poland retired, the six-field request, confirmation email, trip prefill, funnel events. Phase 4, `/trips`, stays on the branch until its research is done)
+## Last Updated: December 28, 2026 (pricing decided and six Stripe products live Dec 26; launch-prep swarm on `feature/launch-prep`, see the Dec 26–28 record. Last ship Dec 26: `feature/stripe-checkout` + `fix/www-host`, `main` = `982f60c`)
 > Sept 29: trimmed 3,005 → ~1,700 lines. Old session logs and shipped queues moved
 > verbatim to **`docs/history.md`** (a record, never a work order); their durable
 > rules are distilled in **`HARD-WON LESSONS`** below.
@@ -282,6 +282,49 @@ own branch** (see Parallel Agent Workflow at the foot of this file), never in th
 shared checkout someone else is serving localhost from.
 
 ---
+
+## 🟢 DECEMBER 26–28, 2026 — PRICING DECIDED, STRIPE PRODUCTS LIVE, LAUNCH PREP SWARM
+
+**Shipped Dec 26 (before this record):** `feature/stripe-checkout` merged (`ec60fa6`, carries Brady's photo and
+the brand pass), then `fix/www-host` (`b5da0bc`): Stripe return URLs and the webhook use the **www** host because
+the apex 307-redirects. `main` = `982f60c`, Vercel READY, verified by SHA.
+
+1. **Pricing is DECIDED (Dec 26, Brady and Dawson's call) and lives only in Stripe.** The strategy work is in
+   `internal/strategy/2027-pricing/` (gitignored: five phases, two verifier passes, `rulings.md` with every ruling,
+   the options page source). Four rounds of an options page were rejected; what landed was **one anchor the
+   founders set (the Week plan) with every other price derived from it by relative hours** and the derivation
+   shown. Rules Brady set, now standing: **one rate for any group up to six** (no couples vs families); **price by
+   trip length** (Weekend up to 4 nights · Week 5–9 · Two weeks 10–16 · Longer 17+, quoted above a starting
+   price); **a call is included in every plan at no extra charge**; **the Club is three or six trips a year,
+   the year starts the day the first trip begins, members get a monthly note, points-and-miles notes and extra
+   work from us, about 25% off the one-at-a-time price**; study abroad is an inquiry line, not a product.
+   ⛔ The amounts are NOT typed here or anywhere in the repo: read them from the Stripe dashboard or
+   `GET https://www.ladstravel.com/api/checkout`.
+2. **Six Stripe products created Dec 26 through the Stripe connector** (live account `acct_1UmiknKN4PTrzlMc`),
+   each with one active price carrying a lookup key and `derived_from` / `set_on` metadata, default price set:
+   `plan-weekend` · `plan-week` · `plan-two-weeks` · `plan-longer` (one-time) · `club-three-trips` ·
+   `club-six-trips` (yearly). **Verified live:** the catalogue lists all six and a POST for `plan-week` opens a
+   Stripe-hosted checkout. Selling link: `https://www.ladstravel.com/checkout?buy=<key>&intake=<resume token>`.
+3. 🚩 **The key saga, now a rule.** The first `STRIPE_SECRET_KEY` in Vercel could not see the live prices (the
+   catalogue returned `[]`, a checkout said "not for sale"; no key would have been a 503). Brady created a new
+   live key but saved it in Vercel under the variable name **`VercelLive`**, which the code does not read, and
+   a **Sensitive** variable can be neither renamed nor read back. He re-added it as `STRIPE_SECRET_KEY`; a
+   redeploy fixed everything. ⛔ **The Vercel variable name must be exactly the name the code reads; the Stripe
+   key label is only a label.** A restricted key needs: Checkout Sessions write, Prices read, Products read,
+   Customers write. The leftover `VercelLive` variable can be deleted.
+4. **Dec 28, launch prep.** Two Airtable automations drafted through the connector (**must be switched ON in the
+   Airtable UI**): "New order: email the founders" (`wflyjn35JddBU5EMJ`, on a new Orders row) and "New trip
+   request: email the founders" (`wflvZhlqbJGjke20O`, when an Intakes row reaches Status New). They cover the
+   gap while **`MAILERSEND_API_KEY` is still not set** (the site's own emails are a logged no-op). The Airtable
+   connector cannot add select options, so the Intakes Status choices Qualified / Proposal sent / Paid are still
+   owed by hand. Then a **swarm on `feature/launch-prep`** (worktree `../lads-wt-launch`): a `/pricing` page
+   reading the catalogue with Buy buttons and launch-date-aware copy (`isLaunched()` so "opens January 1"
+   flips itself at midnight), Terms / Refunds / rewritten Privacy drafts for attorney review, `docs/launch-ops.md`
+   with templates, and a read-only QA sweep of the live site at 1440 and 390. Results in the next record.
+5. **Gates, honestly, four days out:** 1 purchasable ✅ (by founder link; the public Buy path is on the branch) ·
+   2 travel windows: **26 of 26 still `sources: []`** (`/resource-frameworks --all` is the fix; only Dublin's
+   Oct 12 FIXES.md exists) · 3 count **212 against 300**, will not close by Jan 1 · 4 `/local` ✅ · 5 the cap
+   rule is superseded (no cap, Dec 14) · 6 the sweep is running · 7 pricing ✅. The date is Brady's call.
 
 ## 🟡 DECEMBER 25, 2026 — THE BRAND PASS, BRADY'S PHOTO, AND STRIPE CHECKOUT (two branches, NOT merged; Brady's `/ship`)
 
@@ -1951,7 +1994,7 @@ not from memory, and not from this file's own previous record.**
 |---|---|
 | `main` | **Dec 15: the sales-funnel Phases 2 + 3 merge (`feature/sales-funnel` through `4981698`) rides with this record; read `git log` for the hash and confirm Vercel READY by SHA.** Dec 1: the `feature/local-3d` merge (27 commits: the 3D `/local` with landmarks and fares, `/bucket-list`, `/2027`, the deals refresh, the "free" pass, the `/outdoors` phone fix) rides with this record; read `git log` for the hash and check Vercel READY by SHA at the next `/morning` if the line below does not record it.** Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
 | Working tree | clean at merge |
-| Pending `/ship` | **Dec 25: `feature/stripe-checkout` (`2fec5fa`, carries `fix/brady-photo`): Stripe Checkout + the brand pass + Brady's photo; Brady reviews the previews first.** Then **`feature/sales-funnel`, Phase 4 only** (`/trips` + `/trips/<slug>`; the branch's first six commits merged Dec 15). Ships when the St Patrick's, Oktoberfest, Vivid Sydney and Galway Races runs are verified and Brady has reviewed the slate. Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
+| Pending `/ship` | **Dec 28: `feature/launch-prep` (pricing page, legal drafts, launch ops; Brady reviews the preview).** `feature/stripe-checkout` shipped Dec 26. Then **`feature/sales-funnel`, Phase 4 only** (`/trips` + `/trips/<slug>`; the branch's first six commits merged Dec 15). Ships when the St Patrick's, Oktoberfest, Vivid Sydney and Galway Races runs are verified and Brady has reviewed the slate. Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
 | Vercel | Confirm the production deployment for the merge SHA reached **READY** at the start of the next session if this session did not record it below. |
 
 **✅ SHIPPED SEPT 29 (see `SEPTEMBER 29, 2026 — THE RESEARCH AGENTS`):** the 14
