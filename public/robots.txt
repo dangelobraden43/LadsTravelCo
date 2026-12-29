@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://ladstravel.com/sitemap.xml
+Sitemap: https://www.ladstravel.com/sitemap.xml

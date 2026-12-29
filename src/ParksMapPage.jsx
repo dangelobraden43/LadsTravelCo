@@ -12,6 +12,7 @@
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Link } from 'react-router-dom'
 import { Nav } from './App'
 import Footer from './Footer'
@@ -211,7 +212,7 @@ export default function ParksMapPage() {
           name="description"
           content="A 3D relief map of every U.S. national park, built from the National Park Service's own records: where each park is, what it is known for and what it charges at the gate."
         />
-        <link rel="canonical" href="https://ladstravel.com/outdoors" />
+        <link rel="canonical" href={siteUrl('/outdoors')} />
       </Helmet>
       <Nav scrolled={true} />
 

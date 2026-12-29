@@ -1,4 +1,5 @@
 import { TOTAL_SPOTS, FRAMEWORKS } from './siteStats.js'
+import { siteUrl } from './site.js'
 /* Only `siteName` is consumed today (FrameworkPage's title and og:title).
  *
  * The old `description` here read "Free personal travel consulting through
@@ -19,7 +20,7 @@ export const SEO_DEFAULTS = {
     'Group trips, researched and planned. Tell us your group, dates and budget; we hand back a ' +
     `trip framework you book yourself. ${TOTAL_SPOTS} places from our own trips across ` +
     `${FRAMEWORKS} destinations.`,
-  image: 'https://ladstravel.com/og-image.jpg',
+  image: siteUrl('/og-image.jpg'),
   twitterHandle: '@ladstravelco',
 }
 

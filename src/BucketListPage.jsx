@@ -11,6 +11,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Nav } from './App'
 import Footer from './Footer'
 import { IMAGES, BATCH3_IMAGES, NEW_IMAGES } from './images-paths'
@@ -127,7 +128,7 @@ export default function BucketListPage() {
       <Helmet>
         <title>Bucket List: the trips you build a year around | The Lads Travel Co.</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href="https://ladstravel.com/bucket-list" />
+        <link rel="canonical" href={siteUrl('/bucket-list')} />
       </Helmet>
 
       <Nav scrolled={true} />

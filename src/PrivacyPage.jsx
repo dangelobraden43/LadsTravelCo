@@ -1,6 +1,7 @@
 import React, { useEffect, useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Nav } from './App'
 import Footer from './Footer'
 import './PrivacyPage.css'
@@ -151,7 +152,7 @@ export default function PrivacyPage() {
           name="description"
           content="What The Lads Travel Co. collects, what we do not, how payment data is handled, and every third-party service the site uses. Plain language."
         />
-        <link rel="canonical" href="https://ladstravel.com/privacy" />
+        <link rel="canonical" href={siteUrl('/privacy')} />
       </Helmet>
 
       <Nav scrolled={true} />

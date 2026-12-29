@@ -139,6 +139,18 @@
   .lads-footer-col:last-child {
     grid-column: 1 / -1;
   }
+  /* 44px tap targets on phones (Dec 28 2026: every footer link measured 20px
+     at 390). The target grows through padding on the anchor, not font size;
+     the list gap goes to zero so the column reads the same height as before. */
+  .lads-footer-col ul {
+    gap: 0;
+  }
+  .lads-footer-col a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0;
+  }
   .lads-footer-base {
     flex-direction: column;
     gap: 8px;

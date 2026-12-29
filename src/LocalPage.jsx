@@ -14,6 +14,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl, SITE_ORIGIN } from './utils/site.js'
 import { Nav } from './App'
 import Footer from './Footer'
 import EarlyAccess from './EarlyAccess'
@@ -491,22 +492,22 @@ export default function LocalPage() {
       <Helmet>
         <title>Lads Local: the Midwest, city by city | The Lads Travel Co.</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href="https://ladstravel.com/local" />
+        <link rel="canonical" href={siteUrl('/local')} />
         <meta property="og:title" content="Lads Local: the Midwest, city by city" />
         <meta property="og:description" content={description} />
-        <meta property="og:url" content="https://ladstravel.com/local" />
+        <meta property="og:url" content={siteUrl('/local')} />
         <meta property="og:type" content="website" />
         <script type="application/ld+json">
           {JSON.stringify({
             '@context': 'https://schema.org',
             '@type': 'CollectionPage',
             name: 'Lads Local: the Midwest, city by city',
-            url: 'https://ladstravel.com/local',
+            url: siteUrl('/local'),
             description,
             isPartOf: {
               '@type': 'WebSite',
               name: 'The Lads Travel Co.',
-              url: 'https://ladstravel.com',
+              url: SITE_ORIGIN,
             },
           })}
         </script>

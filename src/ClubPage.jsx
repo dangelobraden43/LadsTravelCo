@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Link } from 'react-router-dom'
 import { Nav } from './App'
 import Footer from './Footer'
@@ -109,10 +110,10 @@ export default function ClubPage() {
       <Helmet>
         <title>The Lads Travel Club | The Lads Travel Co.</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href="https://ladstravel.com/club" />
+        <link rel="canonical" href={siteUrl('/club')} />
         <meta property="og:title" content="The Lads Travel Club" />
         <meta property="og:description" content={ogDescription} />
-        <meta property="og:url" content="https://ladstravel.com/club" />
+        <meta property="og:url" content={siteUrl('/club')} />
         <meta property="og:type" content="website" />
       </Helmet>
 

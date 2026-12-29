@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Nav } from './App'
 import Footer from './Footer'
 import './TermsPage.css'
@@ -62,7 +63,7 @@ export default function TermsPage() {
           name="description"
           content="The terms for buying a trip plan or a Lads Travel Club membership from The Lads Travel Co., LLC. Plain language: what you get, what we do not do, and how payment and refunds work."
         />
-        <link rel="canonical" href="https://ladstravel.com/terms" />
+        <link rel="canonical" href={siteUrl('/terms')} />
       </Helmet>
 
       <Nav scrolled={true} />

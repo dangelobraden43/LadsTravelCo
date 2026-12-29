@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import Nav from './Nav'
 import PhotoStrip from './PhotoStrip'
 import Footer from './Footer'
@@ -58,7 +59,7 @@ export default function App() {
       {/* The homepage declares its own canonical. index.html must not carry
           one: in an SPA a static canonical overrides every route. */}
       <Helmet>
-        <link rel="canonical" href="https://ladstravel.com/" />
+        <link rel="canonical" href={siteUrl('/')} />
       </Helmet>
       <Nav scrolled={false} />
       <main>

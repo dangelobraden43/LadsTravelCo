@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Nav } from './App'
 import Footer from './Footer'
 import './RefundPage.css'
@@ -83,7 +84,7 @@ export default function RefundPage() {
           name="description"
           content="How refunds and cancellations work for trip plans and Lads Travel Club memberships from The Lads Travel Co. When you get a full refund, when you get part of one, and how to ask."
         />
-        <link rel="canonical" href="https://ladstravel.com/refunds" />
+        <link rel="canonical" href={siteUrl('/refunds')} />
       </Helmet>
 
       <Nav scrolled={true} />

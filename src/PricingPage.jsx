@@ -1,5 +1,6 @@
 import React, { useEffect } from 'react'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Link } from 'react-router-dom'
 import { Nav } from './App'
 import Footer from './Footer'
@@ -120,13 +121,13 @@ export default function PricingPage() {
           name="description"
           content="What a researched trip plan costs, by trip length, and what the Lads Travel Club includes. Any group up to six people, one rate. You book everything yourself."
         />
-        <link rel="canonical" href="https://ladstravel.com/pricing" />
+        <link rel="canonical" href={siteUrl('/pricing')} />
         <meta property="og:title" content="Pricing | The Lads Travel Co." />
         <meta
           property="og:description"
           content="Trip plans by length and two Travel Club years. Any group up to six people, one rate."
         />
-        <meta property="og:url" content="https://ladstravel.com/pricing" />
+        <meta property="og:url" content={siteUrl('/pricing')} />
         <meta property="og:type" content="website" />
       </Helmet>
 
