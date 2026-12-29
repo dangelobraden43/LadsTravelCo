@@ -340,6 +340,12 @@
 .dl-r-brand {
   font-weight: 600;
 }
+.dl-r-brand small {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--dl-paper-2);
+}
 .dl-r-why {
   color: var(--dl-paper-2);
   font-size: 15px;

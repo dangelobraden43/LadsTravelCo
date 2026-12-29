@@ -12,7 +12,7 @@ const australiaData = {
   /* DERIVED. Authored `value` entries below are founder facts the data
    * cannot know - see src/utils/derive.js. */
   heroStats: [
-    { derive: 'spots', label: 'Validated Places' },
+    { derive: 'spots', label: 'Places' },
     { value: '6', label: 'Weeks Lived There' },
     { derive: 'dayTrips', label: 'Day Trips' },
   ],

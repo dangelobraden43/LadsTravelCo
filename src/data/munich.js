@@ -27,7 +27,7 @@ export default {
     budget:
       '€330-380 lean to €620-750 generous (experience only). All-in with flights and accommodation: $1,800-$2,800 per person.',
     framework:
-      'Built from research across multiple Oktoberfest seasons. Tent rankings, cost models, and day trip logistics sourced from verified reports and local intelligence. Not yet personally validated.',
+      'Built from research across multiple Oktoberfest seasons. Tent rankings, cost models, and day trip logistics sourced from verified reports and local intelligence. Researched, not yet visited.',
     philosophy:
       'Oktoberfest rewards the group that commits to fewer tents and stays longer. Tent-hopping wastes time and guarantees you never get a seat. Pick your three sessions, arrive early, and stay put.',
   },

@@ -50,6 +50,18 @@ const MAP_PLACES = PERU_SAVED_PLACES.filter((p) => !p.recordIsOffice)
  * counted as one; it is a waypoint on the route. */
 const DAY_ANCHORS = PERU_PLACES.filter((p) => p.inPeruArc !== false && Number.isFinite(p.lat))
 
+/* DISPLAY NAMES FOR TWO ANCHORS — the same two PeruPage.jsx renames, kept in
+ * step by hand because this module is lazy-loaded and cannot import from the
+ * page without defeating the split. peru.js names day 6 "Day 6 anchor — label
+ * disputed" and day 9 "Day 9 anchor — approach to Machu Picchu"; those are
+ * ingest working notes, not places. Day 6 was settled from four independent
+ * directions (see PeruPage.jsx and CLAUDE.md). */
+const ANCHOR_DISPLAY_NAME = {
+  6: 'Vinicunca — Rainbow Mountain',
+  9: 'Santa Teresa — the approach',
+}
+const anchorName = (a) => ANCHOR_DISPLAY_NAME[a.day] || a.name
+
 /* Catmull-Rom through the real route coordinates, the same approach the
  * Midwest routes use. Real waypoints, never hand-tuned control points, so the
  * line re-fits itself if the projection ever changes. */
@@ -335,13 +347,15 @@ export default function PeruMap({ onSelect = null }) {
               onClick={() =>
                 activeId === id
                   ? show(null)
-                  : show({
+                  : /* The panel carries the day, the name and the date. The
+                       anchor's `note`, `manifestLabel` and `coordSource` are
+                       engineering provenance (EXIF tags, manifest headings,
+                       "Needs Brady" working notes) and are never rendered;
+                       tools/tests/peru-provenance.test.mjs enforces it. */
+                    show({
                       id,
-                      title: a.name,
-                      subtitle: a.date,
-                      body: a.manifestLabel,
-                      note: a.note,
-                      provenance: `Coordinate from ${a.coordSource}`,
+                      title: anchorName(a),
+                      subtitle: `Day ${a.day} · ${a.date}`,
                     })
               }
             >
@@ -442,11 +456,7 @@ export default function PeruMap({ onSelect = null }) {
               ))}
             </ul>
           ) : (
-            <>
-              {panel.body && <p className="peru-panel-body">{panel.body}</p>}
-              {panel.note && <p className="peru-panel-note">{panel.note}</p>}
-              {panel.provenance && <p className="peru-panel-prov">{panel.provenance}</p>}
-            </>
+            <>{panel.body && <p className="peru-panel-body">{panel.body}</p>}</>
           )}
         </div>
       )}

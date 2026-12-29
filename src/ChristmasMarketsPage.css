@@ -293,6 +293,20 @@
 .xm-row.is-open .xm-name {
   color: var(--xm-frost);
 }
+.xm-row.is-closed .xm-name {
+  color: var(--xm-frost-3);
+}
+.xm-row.is-closed .xm-bar {
+  opacity: 0.45;
+  border-style: dashed;
+}
+.xm-name .xm-closed {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--xm-frost-3);
+}
 .xm-name small {
   display: block;
   font-size: 12px;
