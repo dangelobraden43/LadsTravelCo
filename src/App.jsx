@@ -28,7 +28,7 @@ import './home/Home.css'
  * actions) · how it works · upcoming trips · what makes it
  * different · three example frameworks · the Club interest list · closing
  * action. The globe moved to /global, where the destinations are. The worlds
- * system (src/worlds/) and the Ladder are no longer imported by anything; the
+ * system (src/worlds/, deleted Dec 29 2026) and the Ladder are no longer imported by anything; the
  * files stay until the next clean-up pass so the deletion is its own commit.
  *
  * Nav and PhotoStrip used to be defined here and every page imports them from
