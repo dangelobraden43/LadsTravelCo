@@ -328,8 +328,8 @@ cancellation and a refund are separate events:
    `customer.subscription.deleted`; the webhook finds the member's latest Club row (by
    Stripe customer id) and appends `Cancelled <date> (<reason>). Subscription sub_… ended
    and will not renew.` to its Notes, leaving Status as it is, and emails both founders.
-   Nothing to write by hand once the event is on the endpoint (`docs/stripe.md`, the event
-   list at the top); until it is, write the line yourself.
+   Nothing to write by hand: the event has been on the endpoint since Dec 30 2026
+   (`docs/stripe.md`, the event list at the top).
 2. **Refund, if inside the window.** The full refund is available for fourteen days from
    purchase or until their first plan is delivered, whichever comes first. If they qualify,
    refund the payment (section 5). The webhook moves the row to **Refunded** on its own.
@@ -353,10 +353,10 @@ founders. If a retry pays, the same row turns Paid on its own. If Stripe gives u
 subscription and the cancellation note above lands on the member's latest row. Stripe's own
 "failed payment" emails to the member are on in Settings → Subscriptions and emails.
 
-⚠️ All three Club events (`invoice.paid`, `invoice.payment_failed`,
-`customer.subscription.deleted`) are handled in code but **must be added to the Stripe
-webhook endpoint** before the first anniversary (`docs/stripe.md`, top). Until then renewals
-and cancellations show only in the Stripe dashboard.
+All three Club events (`invoice.paid`, `invoice.payment_failed`,
+`customer.subscription.deleted`) are handled in code and on the Stripe endpoint since Dec 30
+2026 (`docs/stripe.md`, top). ⚠️ Before the first anniversary, confirm the Vercel key can read
+Subscriptions (a restricted key needs that permission for the renewal handler).
 
 ---
 
@@ -526,7 +526,7 @@ of them make the first weeks easier.
 | **Airtable automation, Intakes row reaches New**: email brady@ and dawson@ | same | A request lands silently; same |
 | **Intakes Status choices** Qualified, Proposal sent, Paid | Airtable, Intakes table, Status field header, Edit field, add options | The proposal stage is tracked in Notes at Needs follow-up. The connector cannot add select options, so this is a hand edit |
 | **A Club fields pass on Orders**: Year start, Plans used, Cancelled | Airtable, Orders table | Notes carries it until then |
-| ~~Renewal and cancellation events in the webhook~~ code done Dec 29 2026. **Still to do: add `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted` to the Stripe webhook endpoint** | Stripe, Developers, Webhooks, the endpoint, Update details, Select events (or the Stripe connector) | Renewals and cancellations are visible only in Stripe; check before each anniversary |
+| ~~Renewal and cancellation events in the webhook~~ code done Dec 29 2026, events on the endpoint Dec 30 2026. **Still to do: give the Vercel Stripe key Subscriptions read if it is a restricted key** | Stripe, Developers, API keys, the restricted key, edit permissions | A renewal would 500 at the subscription read and Stripe would keep retrying; check before the first anniversary |
 | **Member rate price** for extra Club plans (section 4) | Stripe, Products | Members pay the standard key until a founder decides the rate |
 
 When an item is done, strike it here in the same commit as the change that made it true.

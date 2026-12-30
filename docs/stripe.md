@@ -5,13 +5,14 @@
 > reference for the checkout and the webhook. The quiz and the Intakes row are in
 > [`docs/funnel.md`](funnel.md).
 
-## ⚠️ Webhook events the Stripe endpoint must listen for
+## Webhook events the Stripe endpoint listens for
 
 The endpoint `we_1Ur4mcKN4PTrzlMc6x46X7hj` → `https://www.ladstravel.com/api/stripe-webhook`
-was created Dec 26 2026 with the first four events. **The last three were added to the code on
-Dec 29 2026 and still have to be added to the endpoint** (Stripe dashboard → Developers →
-Webhooks → the endpoint → Update details → Select events, or through the Stripe connector). Until
-they are, Club renewals, failed renewals and cancellations are visible only in Stripe.
+was created Dec 26 2026 with the first four events; the last three were added to the code on
+Dec 29 2026 and **to the endpoint on Dec 30 2026 through the Stripe connector, on Brady's go**.
+⚠️ If `STRIPE_SECRET_KEY` is a restricted key it also needs **Subscriptions read** for the
+renewal handler (it retrieves the subscription to name the product); the first renewal cannot
+arrive before the first Club year ends, so this is owed before then, not before launch.
 
 | Event | Added to the endpoint | What the code does with it |
 |---|---|---|
@@ -19,9 +20,9 @@ they are, Club renewals, failed renewals and cancellations are visible only in S
 | `checkout.session.async_payment_succeeded` | Dec 26 2026 | Pending → Paid, then the two emails |
 | `checkout.session.async_payment_failed` | Dec 26 2026 | row → Failed |
 | `charge.refunded` | Dec 26 2026 | row → Refunded (found by payment intent) |
-| **`invoice.paid`** | **to add** | a Club renewal: a new Paid row keyed by the invoice, founder alert |
-| **`invoice.payment_failed`** | **to add** | a failed renewal attempt: a Pending row for the invoice, founder alert |
-| **`customer.subscription.deleted`** | **to add** | a membership ended: "Cancelled" line in the member's latest Club row, founder alert |
+| `invoice.paid` | Dec 30 2026 | a Club renewal: a new Paid row keyed by the invoice, founder alert |
+| `invoice.payment_failed` | Dec 30 2026 | a failed renewal attempt: a Pending row for the invoice, founder alert |
+| `customer.subscription.deleted` | Dec 30 2026 | a membership ended: "Cancelled" line in the member's latest Club row, founder alert |
 
 Exactly these seven. ⛔ Never change the endpoint, a product or a price from code; the webhook
 only reads what arrives.
