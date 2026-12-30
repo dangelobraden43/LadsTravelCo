@@ -32,8 +32,8 @@ test('SITE_ORIGIN is the www host and siteUrl resolves against it', () => {
   assert.equal(siteUrl('dublin'), 'https://www.ladstravel.com/dublin')
 })
 
-test('no file under src/, public/ or index.html names the apex host', () => {
-  const files = [...walk('src'), ...walk('public'), 'index.html']
+test('no file under src/, public/, api/ or index.html names the apex host', () => {
+  const files = [...walk('src'), ...walk('public'), ...walk('api'), 'index.html']
   const offenders = []
   for (const f of files) {
     const lines = fs.readFileSync(f, 'utf8').split('\n')

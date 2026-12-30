@@ -285,7 +285,9 @@ A Club purchase is a yearly Stripe subscription (`club-three-trips` or `club-six
 ### At purchase
 
 1. The webhook writes an Orders row exactly like a plan: Status **Paid**, Mode
-   `subscription`, the amount Stripe charged. One row, for the first payment.
+   `subscription`, the amount Stripe charged, and the subscription id (`sub_…`) as the first
+   line of Notes, so the membership can be found in Stripe from the row. One row, for the
+   first payment.
 2. Reply within **two business days** (the Club promise). The reply welcomes them, explains
    that their year starts with their first trip, and asks what that trip is.
 3. Record in the Orders row **Notes**: `Club <three|six> trips. Year starts: <date of first
@@ -318,21 +320,43 @@ send the standard key; never invent one.
 
 ### Cancellation and refund
 
-A member can cancel at any time. Two different things have to happen in Stripe, because
-the webhook handles only the refund:
+A member can cancel at any time. Two different things have to happen in Stripe, because a
+cancellation and a refund are separate events:
 
 1. **Cancel the subscription** so it does not renew: Stripe dashboard, Customers, the
-   member, their subscription, Cancel subscription. The webhook does not listen for this,
-   so write `Cancelled <date>` in the Orders Notes by hand.
+   member, their subscription, Cancel subscription. Stripe fires
+   `customer.subscription.deleted`; the webhook finds the member's latest Club row (by
+   Stripe customer id) and appends `Cancelled <date> (<reason>). Subscription sub_… ended
+   and will not renew.` to its Notes, leaving Status as it is, and emails both founders.
+   Nothing to write by hand once the event is on the endpoint (`docs/stripe.md`, the event
+   list at the top); until it is, write the line yourself.
 2. **Refund, if inside the window.** The full refund is available for fourteen days from
    purchase or until their first plan is delivered, whichever comes first. If they qualify,
    refund the payment (section 5). The webhook moves the row to **Refunded** on its own.
    If they are outside the window, the membership runs to the end of its year and does not
    renew; the row stays Paid.
 
-Renewals a year later: the webhook does not write a row for a renewal invoice, so a
-renewal shows only in the Stripe dashboard. Before a member's anniversary, check Stripe
-and add a line to Notes. This is a gap to close in code before the first renewal is due.
+### Renewals, a year later
+
+Stripe raises the renewal invoice itself. When it pays, the webhook writes a **new Orders
+row** keyed by the invoice id (Session `in_…`): Status Paid, Mode `subscription`, the product
+and key from the subscription's price, and a Notes line `Renewal of subscription sub_… for
+<start> to <end>. Previous order: <the first-year row>`. Both founders get a `Renewed:` email.
+Treat the new row as the member's record for the new year: reset the plans-used count in its
+Notes and send the welcome-back note. No email goes to the member from us; Stripe's receipt
+does.
+
+If the card fails, Stripe retries on its schedule and fires `invoice.payment_failed` each
+time. The webhook writes a **Pending** row for that invoice with a Notes line per attempt
+(`Payment failed <date>: renewal attempt N, Stripe retries on <date>`) and emails both
+founders. If a retry pays, the same row turns Paid on its own. If Stripe gives up, it ends the
+subscription and the cancellation note above lands on the member's latest row. Stripe's own
+"failed payment" emails to the member are on in Settings → Subscriptions and emails.
+
+⚠️ All three Club events (`invoice.paid`, `invoice.payment_failed`,
+`customer.subscription.deleted`) are handled in code but **must be added to the Stripe
+webhook endpoint** before the first anniversary (`docs/stripe.md`, top). Until then renewals
+and cancellations show only in the Stripe dashboard.
 
 ---
 
@@ -502,7 +526,7 @@ of them make the first weeks easier.
 | **Airtable automation, Intakes row reaches New**: email brady@ and dawson@ | same | A request lands silently; same |
 | **Intakes Status choices** Qualified, Proposal sent, Paid | Airtable, Intakes table, Status field header, Edit field, add options | The proposal stage is tracked in Notes at Needs follow-up. The connector cannot add select options, so this is a hand edit |
 | **A Club fields pass on Orders**: Year start, Plans used, Cancelled | Airtable, Orders table | Notes carries it until then |
-| **Renewal and cancellation events** in the webhook | code, later | Renewals and cancellations are visible only in Stripe; check before each anniversary |
+| ~~Renewal and cancellation events in the webhook~~ code done Dec 29 2026. **Still to do: add `invoice.paid`, `invoice.payment_failed`, `customer.subscription.deleted` to the Stripe webhook endpoint** | Stripe, Developers, Webhooks, the endpoint, Update details, Select events (or the Stripe connector) | Renewals and cancellations are visible only in Stripe; check before each anniversary |
 | **Member rate price** for extra Club plans (section 4) | Stripe, Products | Members pay the standard key until a founder decides the rate |
 
 When an item is done, strike it here in the same commit as the change that made it true.

@@ -6,6 +6,7 @@ import assert from 'node:assert/strict'
 import { handleCheckout, listCatalog } from '../../api/checkout.js'
 import { handleWebhook } from '../../api/stripe-webhook.js'
 import { money, LOOKUP_KEY } from '../../api/_lib/stripe.js'
+import { FOUNDER_EMAILS } from '../../api/_lib/mail.js'
 import { fakeStripe, signEvent, event, SECRET } from '../intake/fake-stripe.mjs'
 
 const PRICES = [
@@ -24,6 +25,14 @@ function memStore() {
     upsertOrder: async (k, f) => (rows.set(k, { ...(rows.get(k) || {}), ...f, Session: k }), { stored: true, id: k }),
     findOrderByIntent: async (pi) => {
       const hit = [...rows.values()].find((r) => r['Payment intent'] === pi)
+      return hit ? { stored: true, id: hit.Session, fields: hit } : { stored: false, id: null }
+    },
+    /* The member's newest subscription row, Paid at descending, unpaid rows last:
+     * the same order the Airtable query asks for. */
+    findLatestClubOrder: async (cus) => {
+      const hit = [...rows.values()]
+        .filter((r) => r.Customer === cus && r.Mode === 'subscription')
+        .sort((a, b) => (b['Paid at'] || '').localeCompare(a['Paid at'] || ''))[0]
       return hit ? { stored: true, id: hit.Session, fields: hit } : { stored: false, id: null }
     },
   }
@@ -178,8 +187,9 @@ test('a paid session becomes one Orders row and two emails, once, even when Stri
   assert.equal(mailer.sent.length, 2)
   assert.equal(mailer.sent[0].to, 'sam@example.com')
   assert.match(mailer.sent[0].text, /\$49\.00/)
-  assert.equal(mailer.sent[1].to, 'brady@ladstravel.com')
-  assert.match(mailer.sent[1].text, /plan-your-trip\?resume=b{32}/)
+  assert.deepEqual(mailer.sent[1].to, FOUNDER_EMAILS)
+  assert.deepEqual(FOUNDER_EMAILS, ['brady@ladstravel.com', 'dawson@ladstravel.com'])
+  assert.match(mailer.sent[1].text, /https:\/\/www\.ladstravel\.com\/plan-your-trip\?resume=b{32}/)
 
   const again = await handleWebhook(signEvent(ev), { stripe, env, store, mailer })
   assert.equal(again.status, 200)
@@ -244,4 +254,183 @@ test('unknown events are acknowledged and ignored', async () => {
   const out = await handleWebhook(signEvent(event('customer.created', { id: 'cus_1' })), { stripe: fakeStripe(), env, store: memStore(), mailer: spyMailer() })
   assert.equal(out.status, 200)
   assert.equal(out.json.ignored, 'customer.created')
+})
+
+/* ---- The Club's later years (Dec 29 2026) ---- */
+
+/* A paid Club checkout: one subscription row, and the fixtures that follow it. */
+async function joinClub({ store, mailer, email = 'sam@example.com', intake = 'c'.repeat(32) }) {
+  const stripe = fakeStripe({ prices: PRICES })
+  const { json } = await handleCheckout({ method: 'POST', body: { key: 'club-year', email, intake } }, { stripe })
+  const s = stripe._pay(json.id)
+  await handleWebhook(signEvent(event('checkout.session.completed', s)), { stripe, env, store, mailer })
+  return { stripe, session: s, subId: s.subscription }
+}
+
+test('a Club checkout records the subscription id in Notes once, on creation', async () => {
+  const store = memStore()
+  const mailer = spyMailer()
+  const { stripe, session, subId } = await joinClub({ store, mailer })
+  assert.match(subId, /^sub_/)
+  const row = store.rows.get(session.id)
+  assert.equal(row.Mode, 'subscription')
+  assert.match(row.Notes, new RegExp(`Subscription ${subId}`))
+  row.Notes = 'Founder wrote this'
+  await handleWebhook(signEvent(event('checkout.session.completed', session)), { stripe, env, store, mailer })
+  assert.equal(store.rows.get(session.id).Notes, 'Founder wrote this', 'a retry never rewrites Notes')
+})
+
+test('a Club renewal is a new Paid row keyed by the invoice, named from the price, with the period in Notes, and one founder alert', async () => {
+  const store = memStore()
+  const mailer = spyMailer()
+  const { stripe, session, subId } = await joinClub({ store, mailer })
+  const before = mailer.sent.length
+
+  const invoice = stripe._renew(subId)
+  const ev = event('invoice.paid', invoice)
+  const out = await handleWebhook(signEvent(ev), { stripe, env, store, mailer })
+  assert.equal(out.status, 200)
+  assert.equal(out.json.renewal, true)
+  assert.equal(out.json.status, 'Paid')
+  assert.equal(out.json.mailed, true)
+  assert.equal(store.rows.size, 2)
+  const row = store.rows.get(invoice.id)
+  assert.ok(row, 'the renewal has its own row, keyed by the invoice id')
+  assert.equal(row.Status, 'Paid')
+  assert.equal(row.Mode, 'subscription')
+  assert.equal(row.Product, 'Lads Travel Club, one year')
+  assert.equal(row.Key, 'club-year')
+  assert.equal(row.Amount, 199)
+  assert.equal(row.Currency, 'USD')
+  assert.equal(row.Email, 'sam@example.com')
+  assert.equal(row.Name, 'Sam Example')
+  assert.equal(row.Customer, session.customer)
+  assert.equal(row.Intake, 'c'.repeat(32), 'the intake rides on the subscription metadata')
+  assert.match(row['Payment intent'], /^pi_renew/)
+  assert.ok(row['Paid at'])
+  assert.match(row.Notes, new RegExp(`Renewal of subscription ${subId} for \\d{4}-\\d{2}-\\d{2} to \\d{4}-\\d{2}-\\d{2}\\. Previous order: ${session.id}`))
+  assert.equal(store.rows.get(session.id).Status, 'Paid', 'the first-year row is untouched')
+
+  assert.equal(mailer.sent.length, before + 1)
+  const alert = mailer.sent.at(-1)
+  assert.deepEqual(alert.to, FOUNDER_EMAILS)
+  assert.match(alert.subject, /^Renewed: Lads Travel Club, one year/)
+  assert.match(alert.text, /\$199\.00/)
+  assert.match(alert.text, new RegExp(`Previous order row: ${session.id}`))
+
+  const again = await handleWebhook(signEvent(ev), { stripe, env, store, mailer })
+  assert.equal(again.json.duplicate, true)
+  assert.equal(again.json.mailed, false)
+  assert.equal(mailer.sent.length, before + 1)
+  assert.equal(store.rows.size, 2)
+  assert.equal(store.rows.get(invoice.id).Notes.split('\n').length, 1, 'a retry writes no second Notes line')
+
+  const first = stripe._renew(subId, { billingReason: 'subscription_create' })
+  const ignored = await handleWebhook(signEvent(event('invoice.paid', first)), { stripe, env, store, mailer })
+  assert.equal(ignored.json.ignored, 'invoice.paid:subscription_create')
+  assert.equal(store.rows.size, 2)
+})
+
+test('a failed renewal attempt is a Pending row with a note and an alert; the retry that pays turns the same row Paid', async () => {
+  const store = memStore()
+  const mailer = spyMailer()
+  const { stripe, subId } = await joinClub({ store, mailer })
+  const before = mailer.sent.length
+
+  const invoice = stripe._failRenewal(subId, { attempt: 1 })
+  const ev1 = event('invoice.payment_failed', invoice)
+  const out = await handleWebhook(signEvent(ev1), { stripe, env, store, mailer })
+  assert.equal(out.status, 200)
+  assert.equal(out.json.status, 'Pending')
+  const row = store.rows.get(invoice.id)
+  assert.equal(row.Status, 'Pending')
+  assert.equal(row.Mode, 'subscription')
+  assert.equal(row.Key, 'club-year')
+  assert.equal(row.Amount, 199)
+  assert.equal(row['Paid at'], undefined)
+  assert.match(row.Notes, /Payment failed \d{4}-\d{2}-\d{2}: renewal attempt 1, Stripe retries on \d{4}-\d{2}-\d{2}/)
+  assert.equal(mailer.sent.length, before + 1)
+  assert.deepEqual(mailer.sent.at(-1).to, FOUNDER_EMAILS)
+  assert.match(mailer.sent.at(-1).subject, /^Renewal payment failed/)
+
+  const retry = await handleWebhook(signEvent(ev1), { stripe, env, store, mailer })
+  assert.equal(retry.json.duplicate, true)
+  assert.equal(mailer.sent.length, before + 1)
+
+  const second = { ...invoice, attempt_count: 2 }
+  await handleWebhook(signEvent(event('invoice.payment_failed', second)), { stripe, env, store, mailer })
+  assert.equal(store.rows.get(invoice.id).Notes.split('\n').length, 2, 'a second attempt is its own line')
+  assert.equal(mailer.sent.length, before + 2, 'and its own alert')
+
+  const paidNow = { ...invoice, status: 'paid', amount_paid: invoice.amount_due, payment_intent: 'pi_renewpaidnow01', payments: { data: [{ payment: { type: 'payment_intent', payment_intent: 'pi_renewpaidnow01' } }] }, status_transitions: { paid_at: invoice.period_start } }
+  const paid = await handleWebhook(signEvent(event('invoice.paid', paidNow)), { stripe, env, store, mailer })
+  assert.equal(paid.json.status, 'Paid')
+  const settled = store.rows.get(invoice.id)
+  assert.equal(settled.Status, 'Paid')
+  assert.ok(settled['Paid at'])
+  assert.equal(settled['Payment intent'], 'pi_renewpaidnow01')
+  assert.equal(settled.Notes.split('\n').length, 3, 'the failures stay on the row above the renewal line')
+  assert.equal(store.rows.size, 2, 'the same invoice, the same row')
+  assert.equal(mailer.sent.length, before + 3)
+
+  const firstInvoice = stripe._failRenewal(subId, { billingReason: 'subscription_create' })
+  const skipped = await handleWebhook(signEvent(event('invoice.payment_failed', firstInvoice)), { stripe, env, store, mailer })
+  assert.match(skipped.json.ignored, /first invoice/)
+})
+
+test('a cancellation leaves Status alone, writes a Cancelled line in the latest Club row, and alerts the founders once', async () => {
+  const store = memStore()
+  const mailer = spyMailer()
+  const { stripe, session, subId } = await joinClub({ store, mailer })
+  const renewal = stripe._renew(subId)
+  await handleWebhook(signEvent(event('invoice.paid', renewal)), { stripe, env, store, mailer })
+  store.rows.get(renewal.id)['Paid at'] = '2028-01-01T00:00:00.000Z'
+  const before = mailer.sent.length
+
+  const sub = stripe._cancel(subId)
+  const ev = event('customer.subscription.deleted', sub)
+  const out = await handleWebhook(signEvent(ev), { stripe, env, store, mailer })
+  assert.equal(out.status, 200)
+  assert.equal(out.json.cancelled, true)
+  assert.equal(out.json.order, renewal.id, 'the newest paid Club row gets the note')
+  const row = store.rows.get(renewal.id)
+  assert.equal(row.Status, 'Paid', 'no new Status choice is invented')
+  assert.match(row.Notes, new RegExp(`Cancelled \\d{4}-\\d{2}-\\d{2} \\(requested by the member\\)\\. Subscription ${subId} ended`))
+  assert.equal(store.rows.get(session.id).Notes.includes('Cancelled'), false, 'only the latest row is annotated')
+  assert.equal(store.rows.size, 2)
+  assert.equal(mailer.sent.length, before + 1)
+  assert.deepEqual(mailer.sent.at(-1).to, FOUNDER_EMAILS)
+  assert.match(mailer.sent.at(-1).subject, /^Club membership ended: Lads Travel Club, one year/)
+  assert.match(mailer.sent.at(-1).text, new RegExp(`Order row: ${renewal.id}`))
+
+  const again = await handleWebhook(signEvent(ev), { stripe, env, store, mailer })
+  assert.equal(again.json.duplicate, true)
+  assert.equal(mailer.sent.length, before + 1)
+
+  const stranger = { ...sub, id: 'sub_nobodyknows1234', customer: 'cus_nobodyknows' }
+  const unknown = await handleWebhook(signEvent(event('customer.subscription.deleted', stranger)), { stripe, env, store, mailer })
+  assert.equal(unknown.json.cancelled, true)
+  assert.equal(unknown.json.order, null)
+  assert.equal(mailer.sent.length, before + 2, 'the founders still hear about it')
+  assert.match(mailer.sent.at(-1).text, /none found by customer id/)
+})
+
+test('an Airtable failure on a Club event answers 500 so Stripe retries', async () => {
+  const good = memStore()
+  const mailer = spyMailer()
+  const { stripe, subId } = await joinClub({ store: good, mailer })
+  const down = { ...good, findLatestClubOrder: async () => ({ stored: false, id: null, error: true }) }
+  const before = mailer.sent.length
+  for (const ev of [
+    event('invoice.paid', stripe._renew(subId)),
+    event('invoice.payment_failed', stripe._failRenewal(subId)),
+    event('customer.subscription.deleted', stripe._cancel(subId)),
+  ]) {
+    const out = await handleWebhook(signEvent(ev), { stripe, env, store: down, mailer })
+    assert.equal(out.status, 500, ev.type)
+  }
+  assert.equal(mailer.sent.length, before, 'nothing is announced that was not stored')
+  const noSave = { ...good, upsertOrder: async () => ({ stored: false, id: null }) }
+  const out = await handleWebhook(signEvent(event('invoice.paid', stripe._renew(subId))), { stripe, env, store: noSave, mailer })
+  assert.equal(out.status, 500)
 })
