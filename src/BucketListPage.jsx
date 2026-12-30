@@ -161,7 +161,7 @@ export default function BucketListPage() {
               <Reveal key={ev.id} delay={i * 90}>
                 <article className="event-card">
                   <div className="event-card-img-wrap">
-                    <img src={ev.img} alt="" className="event-card-img" loading="lazy" />
+                    <img src={ev.img} alt={ev.name} className="event-card-img" loading="lazy" />
                     <div className="event-card-tint" />
                     {eventStatus(ev, today) === 'now' ? (
                       <span className="event-pill event-pill--now">HAPPENING NOW</span>

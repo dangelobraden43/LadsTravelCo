@@ -52,7 +52,7 @@ export default function Frameworks() {
         <div className="hm-cards">
           {FEATURED.map((c) => (
             <Link className="hm-card" to={`/${c.slug}`} key={c.slug}>
-              <img src={c.img} alt="" loading="lazy" />
+              <img src={c.img} alt={`${c.name}: a photograph from our trip`} loading="lazy" />
               <div className="hm-card-shade" aria-hidden="true" />
               <div className="hm-card-body">
                 <div className="hm-card-tier">

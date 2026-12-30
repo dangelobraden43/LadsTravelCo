@@ -51,7 +51,7 @@ export default function UpcomingTrips() {
         <div className="hm-trips">
           {trips.map((e) => (
             <article className="hm-trip" key={e.id}>
-              <img className="hm-trip-photo" src={e.img} alt="" loading="lazy" />
+              <img className="hm-trip-photo" src={e.img} alt={e.name} loading="lazy" />
               <div className="hm-trip-body">
                 <div className="hm-trip-when">
                   {KIND_LABELS[e.kind]}

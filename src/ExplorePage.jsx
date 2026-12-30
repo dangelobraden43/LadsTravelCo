@@ -260,7 +260,7 @@ export default function ExplorePage() {
         >
           <img
             src={IMAGES.montserrat}
-            alt=""
+            alt="The serrated peaks of Montserrat above Catalonia"
             loading="eager"
             style={{
               position: 'absolute',
