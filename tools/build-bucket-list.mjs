@@ -85,12 +85,33 @@ const LABELS = {
   'time-rec-035': { name: 'Melbourne Cup', city: 'Melbourne', country: 'Australia', kind: 'sport' },
   'time-rec-036': { name: 'Iceland Airwaves', city: 'Reykjavik', country: 'Iceland', kind: 'music' },
   'time-rec-037': { name: 'Vienna Christmas markets', city: 'Vienna', country: 'Austria', kind: 'winter' },
+  /* Dec 30 refresh: the festival's 2027 home was announced 10 Dec 2026 (Atlanta). The finding keeps the Nov 17
+   * name so the build replaces that row (see ALIAS); the row takes its plain name here. */
+  'time-rf-022': { name: 'Essence Festival of Culture', city: 'Atlanta', country: 'United States', kind: 'music' },
 }
 /* traps in the Nov 10 run that name no event: where they belong */
 const TRAP_TARGET = { 'time-028': 'time-007' }
 /* a researcher could only read these dates second-hand ("expected"); the verifier then read them on
  * the organiser's own page (lads-verifier.json, Nov 18), so they are confirmed */
-const UPGRADED = new Set(['europe|time-eu-016', 'europe|time-eu-022', 'europe|time-eu-028'])
+const UPGRADED = new Set([
+  'europe|time-eu-016',
+  'europe|time-eu-022',
+  'europe|time-eu-028',
+  /* Dec 30-31 refresh: the researcher found only press or a blank home page; the verifier then read the date on
+   * the organiser's or a government body's own page (a search restricted to that domain) and corrected the
+   * sourcing sentence in a weakened verdict. The date is the organiser's, so the row is confirmed. */
+  'refresh|time-rf-002',
+  'refresh|time-rf-003',
+  'refresh|time-rf-006',
+  'refresh|time-rf-007',
+  'refresh|time-rf-019',
+  'refresh|time-rf-022',
+  'refresh|time-rf-026',
+  'refresh|time-rf-028',
+  'refresh|time-rf-034',
+])
+/* a trip whose Nov 17 row carried a caveat in its name: the later row replaces it under the plain name */
+const ALIAS = { 'essence-festival-of-culture-2027-location-undecided': 'essence-festival-of-culture' }
 /* Holy Week in Rome: the finding's range runs on to World Youth Day in Seoul; the trip is the week */
 const RANGE_OVERRIDE = { 'time-rec-028': { start: '2027-03-21', end: '2027-03-28' } }
 
@@ -169,7 +190,7 @@ for (const runDir of runDirs) {
       const s2027 = String(val.status2027 || '').toLowerCase()
       let status = !start ? 'not-announced' : s2027.startsWith('expected') ? 'expected' : s2027.startsWith('not') ? 'expected' : 'confirmed'
       if (start && /conflict|computed|fixed/.test(s2027)) status = 'expected'
-      if (start && UPGRADED.has(`${part}|${x.id}`) && v && v.verdict === 'confirmed') status = 'confirmed'
+      if (start && UPGRADED.has(`${part}|${x.id}`) && v && (v.verdict === 'confirmed' || v.verdict === 'weakened')) status = 'confirmed'
       events.push({
         id: `${slug(name)}-${start ? start.slice(0, 4) : '2027'}`,
         findingId: x.id,
@@ -239,7 +260,13 @@ for (const t of traps) {
 
 /* one entry per trip: a later run's reading of the same name replaces an earlier one */
 const seen = new Map()
-for (const e of events) seen.set(slug(e.name), e)
+for (const e of events) {
+  const key = ALIAS[slug(e.name)] || slug(e.name)
+  const prev = seen.get(key)
+  // trap rows are pushed after the dated rows, so push order is not run order: the later run wins by its id
+  if (prev && String(prev.run) > String(e.run)) continue
+  seen.set(key, e)
+}
 const unique = [...seen.values()].map((e) => {
   const rest = { ...e }
   delete rest.findingId
