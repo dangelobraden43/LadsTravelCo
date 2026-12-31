@@ -1,3 +1,4 @@
 - [Ski pass and resort booking sources](reference_ski_pass_sources.md) — Indy/Ikon pages that fetch, epicpass.com queue, Vail Pre-Arrival pages, Viator for ski regions
 - [Event booking sources](reference_event_booking_sources.md) — shared WebSearch cap + fetch-first; eclipse/ferry, Ryder Cup/Ireland and Rugby World Cup pages that fetch or block; PDFs unreadable; Viator title/URL mismatch
+- [Brazil / Rio booking sources](reference_brazil_rio_booking_sources.md) — parquenacionaldatijuca.rio is the one-call Corcovado source; tremdocorcovado/viator/icmbio 403; socio-tier + biometrics + passport-for-CPF football pattern; AAA TripCanvas exposes Viator codes
 - [Booking sources and Viator matching](reference_booking_sources.md) — NPS concessioner/CUA pages, operator FAQs, Recreation.gov conflicts, WV state rafting licences, Gauley season end, VA attraction sites that 403/redirect, Viator mis-resolves

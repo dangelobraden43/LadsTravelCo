@@ -386,4 +386,163 @@ metadata:
   blocked brand settles its sale status. Cruise pages render CMS placeholders ('Previewing: Promo Dashboard Campaigns',
   blank countdowns, {dynamicYear}); the figures still change day to day, so the placeholder is not a reason to distrust them.
 
+- **Rome (framework fix pass, 2026-12-28/29).** The Italian culture-ministry block **2.42.229.x times out on every fetch**:
+  colosseo.it (all paths and its wp-content PDFs), parcocolosseo.it, cultura.gov.it (nine attempts over two days); do not
+  spend more than one fetch there per run. ticketing.colosseo.it is a Midaticket/sicuranext browser check. **A WebSearch
+  restricted to colosseo.it + ticketing.colosseo.it + cultura.gov.it returns the official hours table, closure dates, ticket
+  prices, the 30-day sale window and the no-charge dates** (one search settles 4-6 findings), but two summaries of one PDF
+  disagreed on figures, so treat PDF summaries as flags only. comune.roma.it: the scheda-servizi page prints no rates, but
+  its linked delibera PDF (web-resources/cms/documents/...) fetches as binary and **reads fully via the saved-PDF Read
+  fallback** (tourist-tax table); the taxi tariff PDF TariffarioTaxi_giugno2026.pdf is the official fixed-fare source.
+  adr.it taxi pages are script-rendered (domain search works). Fetch cleanly: turismoroma.it /en/node/<id> and /it/ pages
+  (events, first-Sunday list, Christmas plan), atac.roma.it/en/tickets-and-passes/tickets, trenitalia.com
+  /it/regionale/collegamenti-regionale/leonardo-express.html, museivaticani.va tariffs and orari pages (full 2027 closure
+  list), irishrugby.ie fixture releases, runromethemarathon.com/en/ (mixes last year's blocks in), climatestotravel.com
+  (1991-2020 tables), numbeo.com, nomadicmatt.com guides (show Last Updated), qualitytravel.it (Federalberghi/STR quarterly
+  ADR), sicurauto.it (dated), hostelworld.com/st/hostels/... (109 listings with 'from' prices, undated), ECB USD graph page
+  (four-month daily table; summary cells show "Loading"), romeing.it, wantedinrome.com, vaticannews.va .print.html pages,
+  monito.com wiki, kayak.com flight-routes (ORD-FCO and United-States-US0 pages). normattiva.it law pages surface in search
+  for statutory questions. **The 5-hour usage limit hit again at about 20 fetches + 12 searches in one sitting**; the
+  skeleton-first, write-early pattern meant nothing was lost and the pass finished after the reset.
+
+- **Iceland (fix pass, 2026-12-28/29).** Refuse fetch: skatturinn.is (ETIMEDOUT, four tries across two agents),
+  althingi.is altext and lagas pages (403), island.is manuals (403). All three answer a WebSearch in Icelandic with
+  the statute or page name (gistinattaskattur, kilometragjald, natturu- og innvidagjald, thingskjal numbers), which
+  returns the amounts and committee dates. Fetch cleanly: en.vedur.is news (dated updates, hazard-map validity),
+  safetravel.is home (alerts headed by the day they apply to), vegagerdin.is/en opening-of-mountain-roads (2021-2025
+  table) and winter-services, visiticeland.com articles, visitvatnajokull.is FAQ, south.is newsblog, reykjavik.is
+  event pages (menningarnott, vetrarhatid print next year's date), icelandairwaves.is, secretsolstice.is, dalurinn.is,
+  rmi.is/en/the-race (marathon; reykjaviksport.is lags), kefairport.com/news monthly releases, statice.is news
+  releases, straeto.is/en/fares pricing and capping, thingvellir.is parking-service, bluelagoon.com
+  travel-professionals/BL-ratecard<year> (2027 exists; seismic-activity page has no status line), northsailing.is,
+  numbeo, guidetoiceland.is travel-info articles (show 'Last updated'), isnet.is, hostelworld city page (from-prices
+  in EUR), kayak.com route page, visitreykjavik.is, wise.com blog (dated 2024), taxsummaries.pwc.com, ECB ISK graph
+  (gives min/max over the recent months), USNO API, stjornarradid.is news. **Ferdamalastofa "Ferdathjonusta i tolum"
+  PDFs**: WebFetch calls them image-only, but the saved file reads with the Read tool and the text layer carries the
+  monthly departures bar labels and the full hotel-occupancy table (national and capital, 12 months). The Guide to
+  Iceland "ring-road-hotel-prices" URL returns a listing page with no article.
+
+- **Spain (2026-12-28/29, 21 searches + 34 fetches for 54 findings).** Fetch cleanly: aemet.es valoresclimatologicos?l=<station>
+  (full 1981-2010 table with legend; 0076 Barcelona Aeropuerto, 3195 Madrid Retiro), boe.es/diario_boe/txt.php?id=BOE-A-...
+  (holiday annex renders as plain text; column assignment is inferred, cross-check two reads), ine.es/dyngs/Prensa/en/CTH<mm><yy>.htm,
+  idescat.cat/novetats/?id=<n>&lang=en (monthly ADR by brand), tmb.cat fares pages (the next-year page is live in December),
+  sagradafamilia.org (prices, tickets, home, dated news slugs), parkguell.barcelona prices-and-times and buy-tickets,
+  tibidabo.cat/en/plan-the-visit/schedules (prints the current year's calendar), kayak.com route pages, numbeo.com,
+  hostelworld.com city pages, en.ara.cat, eclipse.gsfc.nasa.gov SEpath tables, ecb.europa.eu eurofxref-graph-usd (daily
+  calendar values by date), cushmanwakefield.com/en/spain/news, hospitalitynet.org, lamoncloa.gob.es notas de prensa
+  (mirror DGT when dgt.es is in maintenance), beteve.cat, barcelona.cat/santjordi, wise.com/gb/blog, madridtourism.org.
+  PDFs that read via the saved-file fallback: boe.es/ccaa/dogc/<year>/<num>/f00001-00009.pdf (DOGC law text with tariff
+  tables), ajuntament.barcelona.cat/transparencia ordinance PDFs, portal-cec.consumo.gob.es releases. 404: atc.gencat.cat
+  /en/tributs/ieet/ (use the DOGC law instead). Organiser-domain-restricted WebSearch returned usable text for
+  primaverasound.com, sonar.es, uefa.com, gsma.com (MWC dates), barcelona.cat (La Merce, beach season), esmadrid.com
+  (resolves again; many pages titled next year still carry this year's programme), idescat.cat, eclipsophile.com,
+  climatestotravel.com, lamoncloa.gob.es. Madrid's Observatorio Economico 2026 tourism notes live at
+  observatorioeconomico.madrid.es/wp-content/uploads/2026/<MM>/NOTA-TURISMO-<MES>-2026.pdf, not under madrid.es.
+- **The 5-hour tool limit can hit mid-run when other agents share the window** (Spain: after 15 fetches + 9 searches). The
+  skeleton-first habit worked: the partial file on disk let the coordinator restart me cleanly after the reset.
+
+- **Australia (fix pass, 2026-12-30).** 404 on fetch: airportlink.com.au/tickets-and-fares/ and transportnsw.info
+  /tickets-fares/fares/sydney-airport-station-access-fee (the live fee is on transportnsw.info/travel-info/airport-travel/
+  getting-to-from-sydney-airport, which fetches and prints every access-fee amount, the weekly cap and the Mascot/Green
+  Square flat fees). transportnsw.info/tickets-fares/fares/adult-opal-fares fetches but its band tables are collapsed
+  (caps and the off-peak rule read fine); IPART's "Fact-sheet-Opal-fares-from-14-July-2025.PDF" and a transport.nsw.gov.au
+  domain search give the bands and the fare-freeze release. BridgeClimb rate cards: connect.bridgeclimb.com/getmedia/...
+  eFactsheet PDFs come back "binary" but read fully via the saved-file Read fallback (the 2025-26 and 2026-27 cards both
+  live there; bridgeclimb.com itself 403s, a domain-restricted search quotes its prices page). Fetch cleanly:
+  rba.gov.au exchange-rates table and the 2026-03 conclusions-paper FAQ, ECB eurofxref-graph-aud, sydneyoperahouse.com
+  tour pages (full price grid including the next year's step), mona.net.au/visit, nsw.gov.au/about-nsw/public-holidays
+  (full table with additional days), education.nsw.gov.au/schooling/calendars/<year>, decyp.tas.gov.au/about-us/term-dates,
+  discovertasmania.com.au event pages (print next year's dates on a this-year slug), vividsydney.com, eastershow.com.au,
+  mardigras.org.au (festival span only), afl.com.au news ids, sen.com.au, metrotas.com.au blog, parks.tas.gov.au news and
+  cradle-mountain shuttle pages, islandconnections.com.au/bruny-island, rolexsydneyhobart.com, sydneynewyearseve.com,
+  destinationnsw.com.au/newsroom (2015 article still live), australian.museum/visit, sydneyfestival.org.au (no span
+  printed), climatestotravel.com Sydney and Hobart (1991-2020 tables), kayak.com route pages (US0 and ORD to SYD),
+  numbeo Sydney and Hobart, nomadicmatt Sydney and Australia guides (show Last Updated), hostelworld.com/st/hostels/
+  oceania/australia/sydney/ (EUR, 30 of 60 shown), hospitalitynet.org and hotel-online.com CoStar reproductions (every
+  figure), cbre.com insights figures pages, business.gov.au display-prices, australia.com key facts. Domain-restricted
+  searches that worked where fetch is blocked: tas.gov.au + fairwork.gov.au (Tasmanian holidays, Anzac substitute rule,
+  Royal Hobart Show date), premier.tas.gov.au + transport.tas.gov.au + derwentferries.com.au (no-fare scheme scope and
+  end date), ausopen.com + melbournepark.com.au (ticket FAQ with main-draw dates), bridgeclimb.com. Google-indexed
+  parliament.tas.gov.au bill pages and pulsetasmania.com.au settle Tasmanian legislation status in one search.
+
+- **Prague and Dresden (fix pass, 2026-12-30).** 403 on every path: hrad.cz (tickets, opening-hours, PDFs); a
+  WebSearch restricted to hrad.cz returns the hours, the rules-and-regulations PDF text and old price lists, and the
+  JP/CN language pages carry what the English page garbles. prague.eu https 301s to http (fetch the http URL; it
+  carries every castle price and the hours). dresden.de and striezelmarkt.dresden.de still 503 on fetch (fourth run)
+  but their PDFs (STM tender text, Amtsblatt) and press releases appear in search summaries. msmt.cz 302s to
+  msmt.gov.cz, whose PDF renders as the site title only; an msmt.gov.cz-restricted search returns the dated calendar
+  page. steuerzahler.de Bettensteuer PDF reads fully via the saved-PDF fallback (one table, every city). Fetch
+  cleanly: dpp.cz/en fare pricelist (no effective date printed), dvb.de Ticketubersicht (prints next year's prices
+  from December with a 'gultig ab' line), skd.museum/en/visit (full table; validity only in the PDF filename),
+  praha1.cz (stay fee, school year), trhypraha.cz/en (http; Taiko market dates and holiday hours), festival.cz/en/news
+  (dated items), runczech.com/en (race list with Sold Out labels), signalfestival.com/en (dates printed as
+  '14 -> 17 10' with no year beside them), kudyznudy.cz articles (dated, with next-year sidebar teasers),
+  csu.gov.cz/pha quarterly releases, climatestotravel.com (full monthly table), zakonyprolidi.cz (law text with
+  version date), kalenderpedia.de, letenskyzamecek.cz, saechsische-dampfschifffahrt.de/en/prices-schedule (period
+  tables), cnb.cz desatero and payment-statistics commentary, bundesbank.de press releases, expats.cz articles
+  (some paywalled past the lede), tasteofprague.com, berlin.de tourism pages, loudavymkrokem.cz, hospitalitynet.org,
+  cushmanwakefield.com news and marketbeat pages, hostelworld city list (30 per page with dorm/private from-prices),
+  kayak.com and cheapflights.com route pages, ECB graph pages, numbeo.com. chmi.cz-restricted search returns only
+  national normals (the 2024 yearbook PDF row), never a Prague station table.
+
+- **World event organisers, refresh (bucket-list-2027, 2026-12-30/31).** 403 on fetch: essence.com (all paths),
+  citycouncil.atlantaga.gov, discoveratlanta.com, tickets.afrikaburn.org and afrikaburn.org (read cleanly in Nov, 403 now),
+  daytonainternationalspeedway.com (all paths incl. dated releases), nascar.com, tiff.net. ECONNRESET: usopen.org (every
+  run). Empty render: stagecoachfestival.com/plan/ (home page reads). All of these answer a domain-restricted WebSearch
+  with the date, venue and ticket text. Fetch cleanly: setneg.go.id (Indonesian holiday decree, full list), andina.pe
+  English articles (dated, with tables), n-kishou.com sakura page, lta.org.uk fan-zone articles, thegrio.com,
+  en.people.cn (dated), uphellyaa.org, vivelatino.com.mx/boletos (dates only in ticket URLs), visittrinidad.tt,
+  artbasel.com/miami-beach, nojazzfest.com, governorsballmusicfestival.com, summersonic.com, aclfestival.com,
+  sundance.org/blogs/<slug>, sevilla.org news items (dated to the minute) and visitasevilla.es, visitvalencia.com
+  programme pages, koelnerkarneval.de and its event pages, bonnaroo.com, bluesfest.com.au (truncates), nps.gov
+  yose horsetailfall and grsm fireflies (print Last updated), mexicocity.cdmx.gob.mx/?p= pages, neworleans.com.
+  Finance ministry SEIP PDFs (finance.gov.tt) settle whether a tourism company is state-owned via a domain search.
+
+- **Munich (fix pass, 2026-12-30/31).** Fetch cleanly: oktoberfest.de/en (home, information/events, information/barometer
+  with the full day-by-time table, beer-tents/beer-tent-opening-times, the reservations page with quotas and the average
+  voucher value, the family-day page), muenchen.de (veranstaltungen/top-events-highlights-<year>-muenchen settles 30+ dated
+  events in one fetch incl. Allianz Arena concerts; /christkindlmarkt; oktoberfest/oktoberfest-zahlen; feiertage-bayern page
+  with the stille-Tage rule; tollwood-winterfestival-<year>; fruehlingsfest-<year>-theresienwiese with its FAQ caveat;
+  verkehr/aktuell/mvv-fahrkarten-preise.html; sehenswuerdigkeiten/museen/deutsches-museum-muenchen), km.bayern.de Ferientermine,
+  opendata.muenchen.de tourismus.csv (113k chars; ask for the Uebernachtungen/insgesamt rows by year), DWD multi_annual
+  mean_91-20 files (Temperatur: station 3379 sits past offset 100000; Niederschlag is 994k chars, station 3379 at offset
+  ~480000), dfb.de and bundesliga.com Rahmenterminkalender news, zugspitze.at opening-hours (full revision calendar),
+  paulaner-nockherberg.com/strong-beer-festival, ab-in-den-urlaub.de press releases, tageskarte.io, hogapage.de, sonntagsblatt.de,
+  in-muenchen.de/?p= ids, mvv-muenchen.de press releases (prices in text) and ticket pages (validity and child rules; every
+  price cell renders 0,00), bahn.de Bayern-Ticket (Stand date printed), neuschwanstein.de and residenz-muenchen.de
+  /englisch/tourist/admiss.htm (next year's table from December), deutsches-museum.de admission page, stadt.muenchen.de
+  /rathaus/stadtrecht/vorschrift/410/version<n>/0.html (taxi tariff ordinance with amendment dates and the airport fixed fare),
+  hospitalitynet.org reports, amadeus.com press releases, hostelworld.com/st/hostels/europe/germany/munich/, kayak.com and
+  cheapflights.com route pages, sparkasse.de Ratgeber (Stand date), bundesbank.de press releases, wise.com/gb/blog,
+  beck-aktuell.de, ECB USD graph (daily table for four months). **PDFs that read via the saved-file fallback:** the city's
+  Bierpreis_Oktoberfest<year>.pdf (every tent, every drink, 2025 comparison, averages) and MVV's
+  fileadmin/mediapool/downloads/tickets/preislisten/<year>_A4_quer_MVVtarife_Web.pdf (full zone grid: columns are M, one outer
+  zone, two outer zones, then M-1 to M-12; the Single Tageskarte M-5 is the eighth column). 404: zugspitze.de Revision_EN and
+  the _bba_ news slugs (a domain search quotes the operating-hours page and season-pass terms). tollwood.de 403 on fetch but a
+  search returns its event pages. Google-indexed lmg.bayern.de holds the Munich taxi ordinance amendment PDFs.
+
+- **Rio de Janeiro / Brazil (brazil-march-2027, 2026-12-29 to 12-31, 36 searches + ~75 fetches for 293 findings).** Captcha or
+  block: every gov.br consulate page (a WebSearch with `allowed_domains: ["gov.br"]` returns the e-Visa, Receita and museum text),
+  tremdocorcovado.rio (403; domain-restricted search works), br.usembassy.gov (403), aa.com baggage pages (403; news.aa.com
+  releases and the optional-service-fees search summary carry the fee table), marinha.mil.br (403), museunacional.ufrj.br
+  (TLS error), lamsa.com.br (522), culturaniteroi.com.br (500), sescrio.org.br unit page (serves a JPEG), tourmaracana.com.br
+  and museuimperial.museus.gov.br/visite (404; the museum's /organize-sua-visita/ page surfaces in a gov.br search),
+  timeout.com churrascarias list (404), unicafacil.com.br (no DNS). **Fetch cleanly and settle a lot:** parquenacionaldatijuca.rio
+  (como-visitar-o-corcovado: every official Corcovado price, hours, works notice; novas-regras-de-visitacao: sector hours,
+  trail cut-offs, car caps), santuariocristoredentor.com.br, paineirascorcovado.com.br, bondinho.com.br/ingresso-bondinho,
+  museudoamanha.org.br/visite/programe-sua-visita, museudeartedorio.org.br/visite/horarios-e-ingresso, normasbrasil.com.br
+  (SMTR taxi resolutions; the URL needs the `-rio-de-janeiro_<id>` suffix), planalto.gov.br decrees and laws, febreamarela.rj.gov.br,
+  gov.br/receitafederal guia-do-viajante pages, wwwnc.cdc.gov traveler pages (the yellow-book Brazil page is
+  cdc.gov/yellow-book/hcp/americas-caribbean/brazil.html; the by-country index is a dropdown), gov.uk FCDO safety page,
+  en.wikipedia.org Rio de Janeiro Metro (lines, termini, fare), Mains electricity by country, kayak.com route pages, ecb.europa.eu
+  BRL graph, numbeo.com, diariodorio.com (dated to the minute; crime tables, fares, Linha Amarela), diariodotransporte.com.br,
+  folhadoleste.com.br, gazetaesportiva.com, lance.com.br, netvasco.com.br, revistaoeste.com, correiodamanha.com.br, brasildefato,
+  timeout.com/pt/rio-de-janeiro venue pages (dated), site.bileto.sympla.com.br venue pages, info.flightmapper.net flight pages,
+  flightsfrom.com route pages, Wikipedia API `prop=coordinates|pageprops&redirects=1` (settles name-collision traps).
+  **Google News RSS in Portuguese** (`hl=pt-BR&gl=BR&ceid=BR:pt-419`) settles brand status for Brazilian venues, bus companies
+  and trams in one fetch each; OR three venue names at most. **Wikidata:** `wbgetentities` with 17 QIDs truncated after 5
+  entities (the JSON is wide); the SPARQL endpoint with a VALUES block of 55 QIDs returned every row in one fetch, so use
+  SPARQL for bulk and wbgetentities only for one or two items. Grep's `-A` shows "[Omitted long context line]" for claims
+  over ~500 chars: Read the single line by number instead.
+
 Related: [[verification-patterns]]

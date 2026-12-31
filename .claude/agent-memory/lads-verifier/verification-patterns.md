@@ -378,4 +378,159 @@ Failure shapes seen in agent output (first seen Vancouver pilot 2026-09-29). Che
   December 1' vs TMR's Dec 4); (7) a 'next check' date in a finding's notes (Interrail, Nov 25) is a flag to re-read
   first. Verdict rule used: terms changed = weakened with today's wording; offer past its own end = refuted "ended".
 
+- **Framework fix pass (Rome, 2026-12-28/29, 17 searches + 25 fetches for 48 findings, every one a real verdict).**
+  Official fare and hours pages held without exception (ATAC, Trenitalia, Vatican Museums, STR quarterly ADR, fixed taxi
+  fares, Irish Rugby, organiser pages); the faults sat in third-party tables, derived arithmetic and date-bound prices.
+  Shapes: (1) **a per-type fee table copied from a third-party blog was wrong on 3 of 8 rows** (tourist tax 2-star, 4-star,
+  agriturismi); always read the delibera itself, the PDF reads via the saved-file fallback; (2) **halving-then-multiplying
+  slips**: half of 163 times five was written as 457 (is 407.50), so recompute every tier floor and ceiling by hand, it costs
+  nothing; (3) **a derived floor "set a notch higher" by judgment** is not a derivation, weaken it back to the arithmetic;
+  (4) **an attraction price with an announced change date**: the Colosseum publishes a visitor regulation "in force from
+  1 March 2027" with new prices, so a confirmed 2026 price needs "through <date>" beside it; search for "regolamento in
+  vigore dal" / press on "nuove tariffe" for any state site before confirming a ticket price for a next-year framework;
+  (5) **two domain-restricted search summaries of the same PDF extracted different figures**: a search summary of an unread
+  PDF is never a price source, only a flag; (6) "not yet published" timetables publish between research and verify (the
+  2027 Colosseum calendar appeared within a day), so re-search before carrying the gap forward; (7) a "two of three sources
+  say X" line where the two pages read say nothing of the kind (aperitivo buffet "is the exception"); (8) statutory holiday
+  lists: check for newly created holidays (Italy's 4 October, Law 151/2025); (9) RatePunk's live band had moved again
+  ($512-1,315 -> $614-1,664) and KAYAK's own page contradicts itself on nonstop carriers, so name carriers from the FAQ
+  only with "the page says". Easter and every weekday recomputed from 1 January: all 60-odd dates in the two files held.
+
+- **Framework fix pass, Iceland (2026-12-28/29, 64 findings, 21 searches + ~41 fetches, every one a real verdict).**
+  Official-page RECHECKs (USNO, Vegagerdin, Visit Iceland, organiser pages) held every time; the 19 weakenings sat
+  at the edges. Shapes: (1) **a bill's start date moves in committee**: the researcher carried the consultation
+  draft's 1 May 2027; thingskjol 633 and 661 moved it to 1 Sept then 1 Nov 2027. For any "proposed from <date>"
+  trap, search the parliament's nefndaralit/breytingartillaga before confirming the date. (2) **My own correction
+  was wrong**: 2025 press said the cruise infrastructure fee was ISK 2,500; the 2026 law cut it to 1,600 and PwC
+  (reviewed Jun 2026) had it right. Before overruling a tax figure with press, check the figure's year against the
+  law's year (Skattabreytingar a arinu <year> pages). (3) **Tourist Board provisional occupancy figures get revised**
+  between monthly PDFs (Dec 2025 45.1 -> 45.3, Jan 2026 42.4 -> 43.0): cite the latest table and its edition.
+  (4) **"Not yet published" dates**: the marathon's 2027 date was on the organiser's race site (rmi.is), not the
+  umbrella site the researcher read (reykjaviksport.is); the same organiser can have two domains. (5) **A split
+  claim can be a fragment** ("8% nationally in June 2025) so rooms...") after the orchestrator's 600-char split:
+  read every "b" part for a sentence that cannot render. (6) **An alert dated in the future** (Safetravel heading
+  30 Dec read on 28 Dec) is the forecast day, not an issued date; reword as "a warning for <date>". (7) **Group-only
+  rates read as the floor** (Blue Lagoon ISK 10,500 is an 11+ adult summer-slot rate); and the next year's rate card
+  often exists at the same path pattern: read it when datedUntil is days away. (8) A per-km fee "took effect at the
+  turn of 2025" (PwC) meant 1 Jan 2026; read the ministry release for the actual date. (9) "Five-day shutdown" for
+  Easter overstated the law (shops must close Good Friday and Easter Sunday only; Holy Saturday trades). (10) A
+  "unserviced road" claim with no official source was "closed in winter" in guides; do not upgrade one to the other.
+  (11) Lines like "service charge included", "tip jars", "drivers do not sell tickets" rode on pages that only say
+  "tipping not expected" / "drivers do not carry change (Reykjanesbaer)"; ask the fetch for each sentence.
+- **The 5-hour cap mid-run (again):** writing the file at the cap with every unopened finding marked
+  "not checked: usage limit" and then re-opening them after the reset worked; the coordinator resumed me with the
+  partial file on disk. Keep writing the partial file the moment the cap hits.
+
+- **Framework fix pass with a dated-step trap (Spain, 2026-12-28/29, 54 findings: 41 confirmed, 13 weakened).** Agent
+  readings of official pages held throughout (AEMET normals, BOE holiday annex, INE, Numbeo, KAYAK, Ara, Sagrada Familia
+  prices, Park Guell); the faults were omitted dated steps and stale lists. Shapes: (1) a tax or fare true today but
+  already superseded for the trip year: Barcelona's tourist-tax surcharge steps up every 1 April (ordinance table) and TMB
+  fares change every 1 January (the 2027 page is live in December), so ask "when does the next step land?" for every fee;
+  (2) an official page carrying a stale template line ("temporarily closed to the public" on the Sagrada Familia tickets
+  page; the dated notice was October 2020): check the home page's dated news before any closure wording; (3) a
+  next-year fares page with a typo'd year ("its price for 2026 is 6.15" on the 2027 page): publish the pair as a span;
+  (4) a closure-protocol park list carried from press after the council reformed it (Retiro, June 2026): search
+  "<protocol> cambia/relaja" for the year; (5) "wettest month by rain days" read off one column when another month is
+  higher (Madrid May 7.3 vs October 6.9): recompute superlatives from the full table; (6) a climatology summary inverted
+  ("favours the Alboran coast" where the page calls it the cloudiest); (7) an organiser's on-sale date confused with a
+  sibling product's (Primavera Pro accreditations vs festival tickets); (8) an aggregator's stated cheapest dorm figure
+  that is really a private-room price (Hostelworld). Write proposedClaims as "EUR a to b (2026-27 to 2027-28 rates)"
+  pairs to carry two dated fixed fees past the point-price check.
+
+- **Framework fix pass, Australia (2026-12-30, 71 findings: 45 confirmed, 26 weakened, 17 searches + ~44 fetches, every
+  one a real verdict).** Official pages held throughout; the errors were stale third-party tables and misread climate
+  superlatives. Shapes: (1) **an operator's annual rate card expires on a fixed date** (BridgeClimb 1 April to 31 March):
+  the agent's band mixed two climb types off the expired card; read the current card PDF via the saved-file fallback and
+  note the next card's start date beside any derived total. (2) **A government fare freeze does not cover a privately set
+  fee**: Opal fares froze (July 2026) but the Airport Link station access fee rose, and Transport NSW prints the old figure
+  in its 2026 brochure and the new one on its live airport page; carry both, name the setter. (3) **Climate superlatives
+  misread off the agent's own table** ("September the driest" where October is lower; "February the wettest" where June is
+  higher; "cloudiest" pinned to the wettest months): recompute every "driest/wettest/cloudiest" from the full table, it
+  costs nothing. (4) **A sports body can print an impossible weekday** (AFL "Sunday 30 August 2027", a Monday): when the
+  computus/weekday check fails against an official page, weaken to the weekend rather than pick a day. (5) **"Not published"
+  claims about a sibling page** (Australian Open main-draw start was on the ticket FAQ, not the venue page; the Sydney
+  Festival span was in the launch press, not the homepage): search once before confirming an absence. (6) **An event
+  homepage updates between research and verify** (Vivid's "first look at the 2027 lineup" appeared within a day): re-read
+  before carrying "programme not yet published". (7) **Press "pencilled in" dates** (NRL Grand Final) ride into findings as
+  fixtures; ask whether a venue is secured. (8) **Holiday-rule misapplications across years**: NSW adds an Anzac Day
+  substitute only for a Sunday (2027), not a Saturday (2026); check the rule's weekday condition for each year named.
+  (9) Hostelworld's first page shows half the listings; the "lowest private" on page one is not the city floor.
+
+- **Framework fix pass, Prague and Dresden (2026-12-30, 65 findings: 51 confirmed, 14 weakened, 14 searches + 38 fetches).**
+  Official fare, price and organiser pages held every time (DPP, DVB 2027, SKD, Praha 1 stay fee, Taiko markets,
+  festival.cz, RunCzech, CZSO, Dampfschifffahrt, Numbeo rows, KAYAK, ECB); the faults sat in dates and details.
+  Shapes: (1) **a researcher's "day numbers repeat last year's, maybe a placeholder" flag was itself wrong**: the
+  prior year ran 15-18 Oct, and 14-17 Oct in the new year is the same Thu-Sun slot. Before confirming a "repeat
+  dates" suspicion, compute the weekday of both years; a festival keeps its weekday, not its day number. (2) **An
+  official site's language versions disagree** (hrad.cz: the English hours page garbles winter hours to 17:00; the
+  rules PDF and the JP/CN pages give 16:00 and a 1 November garden closure). A domain-restricted search surfaces
+  the other language versions; report the disagreement. (3) Guide-sourced cut-off dates (13 Nov garden closure)
+  masquerade as official when the official page could not be fetched; weaken to the official page's date.
+  (4) Opening-day details drift (26 Nov 16:00 vs the city tender's 25 Nov 16:30): read the organiser's tender or
+  press text for the first day, not a rail-company listing. (5) A luxury-segment ADR figure appeared in a claim
+  that cited three pages none of which carried it: ask each hotel-market page for the segment figure by name.
+  (6) A consumer-law claim bundled three sources' clauses under the central bank's page (opening-hours clock,
+  machine window); ask the official page for each clause. (7) Partner/sponsored press (expats.cz + an exchange
+  office) is fine for general advice; strip its promotional lines and do not upgrade "investigators linked
+  incidents near X" to "police-reported losses cluster at X". (8) A decree's scope can be widened by a later
+  amendment (Prague pyrotechnics 12/2026 -> 20/2026): quote both dates.
+
+- **Bucket-list refresh pass (bucket-list-2027 refresh, 2026-12-30/31, 34 findings: 21 confirmed, 12 weakened, 1 refuted,
+  21 searches + 30 fetches).** Every date held (weekday arithmetic first, all 30-odd right). **Nine of 34 findings said
+  "the organiser prints no 2027 dates" and were wrong**: the researcher read the organiser's HOME page, which carried a
+  poster image or a sign-up prompt, while the date sat on the organiser's own blog post, event listing, plan/FAQ page,
+  ticketing company or dated news item (Sundance blog, Festkomitee event listing, Visit Valencia programme page,
+  Stagecoach /plan/, usopen.org news article, essence.com 2027 page, Daytona event page, AfrikaBurn ticket site,
+  amsterdam.nl). **How to apply:** for every "expected (organiser prints none)" or "not-announced" row, run ONE
+  WebSearch restricted with `allowed_domains` to the organiser's domain(s) plus its promoter or ticketing arm
+  (goldenvoice.com for Stagecoach, ticketmaster.com.mx for OCESA festivals) and the host city's .gov; it flipped the
+  status on nine rows for nine calls. A "not-announced" row that is actually announced is **refuted**, not weakened
+  (its null dates must not render); put the full corrected row in the reason. Other shapes: a ticket-sale schedule
+  copied with the wrong times and periods (Machu Picchu: citadel at noon, trail at 9:00, Aug-Dec on 25 not 24 Dec),
+  so re-read every row of a schedule table; a computed end date (Harbin 28 Feb) where the previous season closed
+  early in a thaw, so search "<event> closes" for last season before accepting a season-length estimate; a city
+  tourism site printing weekdays without the year ("Tuesday 13th to Sunday 18th April"), which the weekday check
+  pins to the year; two pages of one organiser disagreeing on ticket status (Cologne grandstands), report both.
+
+- **Framework fix pass, Munich (2026-12-30/31, 64 findings: 46 confirmed, 18 weakened, 6 searches + 52 fetches, every one a
+  real verdict).** Organiser and official pages (oktoberfest.de barometer, reservations, opening times; muenchen.de highlights,
+  holidays, MVV portal; city beer-price PDF; DWD normals; Open Data CSV; DFB/Bundesliga; palace fee pages; bahn.de) held
+  throughout; every weakening was an edge or a count. Shapes: (1) **"X of N fall on weekends" counts** were wrong (5, not 3):
+  recount every tally from the list the agent itself printed. (2) **Month rankings** ("fourth-highest", "lowest outside
+  Jan-Feb") were off by one against the CSV the agent read; re-sort the series. (3) **"No charge" claims hide small fees**: the
+  reservation page adds postage and a per-person lump sum; the Nockherberg "admission while seats last" is a paid ticket.
+  (4) **A location attached to an event from general knowledge** (stand concert "at the Bavaria") that neither cited page
+  states. (5) **A 2025 table inside a 2026 article** (IN Muenchen's Hendl list) carried as 2026 figures. (6) **A span whose
+  top excludes the outlier tent** (alcohol-free beer 16.80 vs Kufflers 18.40): read the whole PDF column. (7) **"Same product,
+  same price for one or a group"** was wrong; MVV day tickets come in single and group versions, and the official fare PDF
+  (read via the saved-file fallback) settles a "gap" the agent could not render. (8) **Crowdsourced taxi rates vs the city
+  ordinance**: Numbeo's low matched the regulated km rate exactly; its high needs waiting time. Fetch the municipal tariff
+  ordinance once. (9) **Cheapflights figures move daily and the page prints two averages**; KAYAK held exactly, so label the
+  Cheapflights half as a dated reading. (10) **A derived ceiling nudged up "to leave room"** (1,783 published as 1,810) is
+  the Rome judgment-notch shape again; recompute and publish the arithmetic. (11) A costs agent's `fixedPrice: true` on an
+  exchange-rate band is harmless but wrong; note it. The 5-hour cap hit again after ~50 fetches; the skeleton-first file let
+  the coordinator resume me with one message.
+
+- **Ten-agent destination run, researched mode (brazil-march-2027, 2026-12-29 to 12-31, 293 findings; 36 searches + ~75
+  fetches gave about 190 a real verdict).** Official pages and Wikidata held throughout (every one of 60-odd QID coordinates
+  exact; every official price); the faults were cross-file contradictions, dates off by one, and stale venue lists. Shapes:
+  (1) **two findings in one file contradict each other** (SDU cap "6.5 million" in fly-002, "5 million" in fly-003): grep a
+  figure across the file before confirming either. (2) **A notes field can carry a wrong fact the claim does not** ("two hours
+  ahead" for Rio vs Chicago; it is three until the US clock change): read notes, not only claims, and weaken with the
+  correct line. (3) **Fare-rise dates off by one day** (ferry "8 February" for a Monday 9 February rise): the article's own
+  date settles it. (4) **"The only bairro with a no-change ride"** when the shared track gives four others the same ride:
+  check "only" claims against the network page. (5) **Wikivoyage club and bar lists** carried as current: in one city three
+  of eight named clubs were closed, renamed or moved (prov file had already found it); weaken the scout line to drop names
+  and point at the closures findings. (6) **A venue "operating" because it has a Wikidata record**: AquaRio had Dec 2026
+  news, the Ferris wheel had none in a year of headlines; say "status unconfirmed" for the silent one. (7) **Works notices
+  change a place's shape** (Feira de Sao Cristovao requalification from Sept 2026): a news-feed check per headline venue finds
+  them. (8) **A toll amount from April press** when the operator's tariff has been re-set by court order since; weaken to
+  "read the operator's page" for any litigated fee. (9) **Mode-of-transport claims riding on a 2026 schedule** for a March
+  2027 trip (UA 844 timing): confirm the pattern, say the 2027 schedule is unpublished. (10) **A provenance trap that the
+  verifier can resolve** (Quitandinha: Sesc centre is live, Wikivoyage's "condominiums only" is stale) should be confirmed
+  with the resolution in the reason so the architect can print one version. Calendar arithmetic (Carnival 2026 and 2027,
+  Ash Wednesday, the 7 March final, the 14 March clock change) was right in every finding; check it first, it is free.
+  Founder flags found in verification but missing from every finding: Angra dos Reis's Ilha Grande visitor fee (2026),
+  Priscilla at Circo Voador on 12 March 2027 inside the window, the city's beach "Tolerancia Zero" operation from 13 Dec 2026.
+
 Related: [[source-access-notes]]

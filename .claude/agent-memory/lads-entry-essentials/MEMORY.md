@@ -1,2 +1,2 @@
-- [Entry source lessons](source-lessons.md) — state.gov/usembassy 403; ETIAS portal JS-only; Ireland/UK live URLs + ETA traps; budget order
+- [Entry source lessons](source-lessons.md) — state.gov/usembassy 403; Factbook discontinued Feb 2026; Brazil gov.br/VFS fetch map; ETIAS portal JS-only; Ireland/UK URLs; budget order
 - [Gibraltar border regime](gibraltar-border-regime.md) — pre-15 July 2026 Gibraltar/La Linea guidance is obsolete; check source dates
