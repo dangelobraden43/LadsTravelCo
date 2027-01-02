@@ -21,7 +21,7 @@ import {
   VALIDATED,
   CHECKED_ON,
 } from './data/christmasMarkets.js'
-import { todayISO } from './utils/deals.js'
+import { todayISO } from './utils/events.js'
 import './ChristmasMarketsPage.css'
 
 const PHOTOS = {

@@ -31,7 +31,6 @@ const RefundPage = lazy(() => import('./RefundPage'))
 const NotFoundPage = lazy(() => import('./NotFoundPage'))
 const PlanYourTrip = lazy(() => import('./PlanYourTrip'))
 const ChristmasMarketsPage = lazy(() => import('./ChristmasMarketsPage'))
-const DealsPage = lazy(() => import('./DealsPage'))
 const ParksMapPage = lazy(() => import('./ParksMapPage'))
 const BucketListPage = lazy(() => import('./BucketListPage'))
 const Schedule2027Page = lazy(() => import('./Schedule2027Page'))
@@ -136,7 +135,7 @@ ReactDOM.createRoot(document.getElementById('root')).render(
             <Route path="/join" element={<Navigate to="/club" replace />} />
             <Route path="/plan-your-trip" element={<PlanYourTrip />} />
             <Route path="/christmas-markets" element={<ChristmasMarketsPage />} />
-            <Route path="/deals" element={<DealsPage />} />
+            <Route path="/deals" element={<Navigate to="/2027" replace />} />
             <Route path="/plan-your-trip/join/:invite" element={<PlanYourTrip companion />} />
             {/* Kept reachable (out of nav) */}
             <Route path="/lads" element={<LadsPage />} />

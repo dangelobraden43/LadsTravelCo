@@ -28,7 +28,6 @@ export const GUIDE_ITEMS = [
   { label: 'National parks', to: '/outdoors' },
   { label: 'Lads Local', to: '/local' },
   { label: 'Christmas markets', to: '/christmas-markets' },
-  { label: 'Holiday travel sales', to: '/deals' },
 ]
 
 export const PLAN_PATH = '/plan-your-trip'

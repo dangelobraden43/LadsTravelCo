@@ -16,6 +16,7 @@
     { "source": "/gift/:slug*", "destination": "/local", "permanent": true },
     { "source": "/poland", "destination": "/global", "permanent": true },
     { "source": "/when", "destination": "/2027", "permanent": true },
+    { "source": "/deals", "destination": "/2027", "permanent": false },
     { "source": "/join", "destination": "/club", "permanent": true }
   ],
   "rewrites": [
@@ -34,7 +35,6 @@
     { "source": "/refunds", "destination": "/" },
     { "source": "/plan-your-trip", "destination": "/" },
     { "source": "/christmas-markets", "destination": "/" },
-    { "source": "/deals", "destination": "/" },
     { "source": "/plan-your-trip/join/:invite", "destination": "/" },
     { "source": "/lads", "destination": "/" },
     { "source": "/rome", "destination": "/" },
