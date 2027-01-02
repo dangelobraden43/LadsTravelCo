@@ -275,7 +275,16 @@ export function StepStart({ s, d, trip }) {
 
 /* After the six things land: the request is in, and the detail steps are offered,
  * not required. */
-export function StepQuickSent({ s, stored, resume, ordered, resumeUrl, onContinue, onCopy }) {
+export function StepQuickSent({
+  s,
+  stored,
+  mailed,
+  resume,
+  ordered,
+  resumeUrl,
+  onContinue,
+  onCopy,
+}) {
   return (
     <div className="pyt-done">
       <div className="pyt-bigstamp">
@@ -288,7 +297,15 @@ export function StepQuickSent({ s, stored, resume, ordered, resumeUrl, onContinu
         Got it, {s.name}. <em>Your request is in.</em>
       </h1>
       {stored ? (
-        <p className="pyt-lede">A founder reads every request and writes to you by email.</p>
+        <p className="pyt-lede">
+          {mailed && (
+            <>
+              We sent a confirmation to {s.email}. If it is not there in a few minutes, check
+              spam.{' '}
+            </>
+          )}
+          A founder reads every request and writes to you by email.
+        </p>
       ) : (
         <p className="pyt-lede">
           We couldn&rsquo;t save this automatically. Email it to{' '}

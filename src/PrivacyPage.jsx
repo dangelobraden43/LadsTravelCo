@@ -82,10 +82,10 @@ const THIRD_PARTIES = [
       'Records how pages are used (clicks, scrolling, session replays) so we can see what is confusing and fix it. Form fields are masked. Uses cookies.',
   },
   {
-    name: 'MailerSend',
-    role: 'Transactional email',
+    name: 'Google Workspace',
+    role: 'Our email',
     detail:
-      'Sends the confirmation when you send a trip request and the note when you place an order. Receives your name and email for that message only. Nothing is sent if this service is not switched on.',
+      'Sends the confirmation when you send a trip request and the note when you place an order. Our mailbox is hosted here, so Google handles the messages we exchange with you.',
   },
   {
     name: 'Formspree',

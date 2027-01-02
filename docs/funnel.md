@@ -77,22 +77,17 @@ things and the resume link, reply-to set to the traveller. The traveller's email
 a price or a turnaround time. The same file carries the order and Club alerts the webhook
 sends (`docs/stripe.md`).
 
-It sends through **MailerSend** and is a logged no-op until the key exists, so the quiz
-works either way. To switch it on:
+It sends from **brady@ladstravel.com itself**, over Gmail SMTP, and is a logged no-op until the
+password exists, so the quiz works either way. To switch it on:
 
-1. Create a MailerSend account (the free tier covers thousands of emails a month).
-2. Add the domain `ladstravel.com` and put the DNS records it gives you (SPF, DKIM, return
-   path) into Cloudflare. Verification takes minutes to an hour.
-3. Create an API token with email-sending permission.
-4. In Vercel → lads-travel-co → Settings → Environment Variables add
-   `MAILERSEND_API_KEY` (the token) and, optionally, `MAIL_FROM` (defaults to
-   brady@ladstravel.com, which must be on the verified domain). Redeploy.
-5. Send a test request from the live quiz and check both inboxes. Vercel runtime logs show
-   `[mail] … -> HTTP nnn` on a failure and `[intake] quick submit … mailed=true` on success.
+1. Signed in as brady@ladstravel.com with 2-Step Verification on, create an app password at
+   `https://myaccount.google.com/apppasswords`.
+2. In Vercel, lads-travel-co, Settings, Environment Variables: add `GMAIL_APP_PASSWORD`
+   (Production). ⛔ Never in chat, a commit or a `VITE_` variable. Redeploy.
+3. Send a test request from the live quiz and check both inboxes. Vercel runtime logs show
+   `[mail] … -> EAUTH 535` when Google refuses the password and `mailed=true` on success.
 
-**Until then,** the two Airtable automations drafted Dec 28 are the alerts, once they are
-switched on in the Airtable UI: "New trip request: email the founders" (an Intakes row
-reaches Status New) and "New order: email the founders" (a new Orders row). Both go to brady@.
+Changing the Google account password cancels the app password: make a new one.
 
 ## Funnel events (Umami)
 

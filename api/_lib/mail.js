@@ -1,53 +1,57 @@
-/* Transactional email for the intake: a confirmation to the traveller and a note
- * to the founders, sent through MailerSend once MAILERSEND_API_KEY is set in
- * Vercel and ladstravel.com is verified there. Without the key every call is a
- * logged no-op, so the quiz works the same before and after the account exists.
- * Nothing here is ever a reason to fail an intake: a lost email is a nuisance, a
- * lost request is a lost customer. */
+/* Transactional email, sent from Brady's own Google Workspace mailbox over SMTP
+ * once GMAIL_APP_PASSWORD is set in Vercel (Jan 2 2027; it replaced a MailerSend
+ * route that was never switched on). Mail from the real mailbox needs no DNS work
+ * and a reply lands where a founder reads it. Without the password every call is a
+ * logged no-op, so the quiz works either way. Nothing here is ever a reason to
+ * fail an intake: a lost email is a nuisance, a lost request is a lost customer. */
+import nodemailer from 'nodemailer'
 import { SITE_ORIGIN } from '../../src/utils/site.js'
 
-const ENDPOINT = 'https://api.mailersend.com/v1/email'
 /* Every founder alert goes to Brady's mailbox (his call, Jan 2 2027). The first
- * address is also the default sender and reply-to: it is the mailbox a traveller writes back
- * to, and it must be on the domain MailerSend has verified. */
+ * address is also the mailbox we send from and the default reply-to. */
 export const FOUNDER_EMAILS = ['brady@ladstravel.com']
 export const FOUNDER_EMAIL = FOUNDER_EMAILS[0]
 const FROM_NAME = 'The Lads Travel Co.'
 
 const recipients = (to) => (Array.isArray(to) ? to : [to]).filter(Boolean)
 
-export function createMailer(env, fetchImpl = fetch) {
-  const key = env.MAILERSEND_API_KEY
-  const from = env.MAIL_FROM || FOUNDER_EMAIL
-  const live = Boolean(key)
+/* Short timeouts: the traveller is waiting on the request that sends this. */
+const gmail = (user, pass) =>
+  nodemailer.createTransport({
+    host: 'smtp.gmail.com',
+    port: 465,
+    secure: true,
+    auth: { user, pass },
+    connectionTimeout: 6000,
+    greetingTimeout: 6000,
+    socketTimeout: 8000,
+  })
+
+export function createMailer(env, makeTransport = gmail) {
+  /* Google shows the password in four groups; the spaces are not part of it. */
+  const pass = (env.GMAIL_APP_PASSWORD || '').replace(/\s/g, '')
+  const live = Boolean(pass)
+  const transport = live ? makeTransport(FOUNDER_EMAIL, pass) : null
 
   /* `to` is one address or an array of them; `toName` applies only to a single
    * recipient. */
   async function send({ to, toName, subject, text, replyTo }) {
     const list = recipients(to)
     if (!live) {
-      console.log(`[mail] skipped (no MAILERSEND_API_KEY): "${subject}" -> ${list.join(', ')}`)
+      console.log(`[mail] skipped (no GMAIL_APP_PASSWORD): "${subject}"`)
       return { sent: false, skipped: true }
     }
     try {
-      const res = await fetchImpl(ENDPOINT, {
-        method: 'POST',
-        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          from: { email: from, name: FROM_NAME },
-          to: list.map((email) => ({ email, name: list.length === 1 ? toName || undefined : undefined })),
-          reply_to: { email: replyTo || FOUNDER_EMAIL, name: 'Brady at The Lads Travel Co.' },
-          subject,
-          text,
-        }),
+      await transport.sendMail({
+        from: { address: FOUNDER_EMAIL, name: FROM_NAME },
+        to: list.map((address) => ({ address, name: (list.length === 1 && toName) || '' })),
+        replyTo: replyTo || FOUNDER_EMAIL,
+        subject,
+        text,
       })
-      if (!res.ok) {
-        console.error(`[mail] "${subject}" -> HTTP ${res.status}`)
-        return { sent: false }
-      }
       return { sent: true }
-    } catch {
-      console.error(`[mail] "${subject}" -> network error`)
+    } catch (e) {
+      console.error(`[mail] "${subject}" -> ${e?.code || 'error'} ${e?.responseCode || ''}`)
       return { sent: false }
     }
   }
@@ -57,9 +61,9 @@ export function createMailer(env, fetchImpl = fetch) {
 
 /* What the traveller gets the moment a request lands. Plain text on purpose: it
  * reads as a note from a person, lands in the primary tab, and nothing in it can
- * break. No price, no promised turnaround: a founder replies when a founder has
- * read it. */
-export function confirmationText({ name, destination, dates, party, resumeUrl }) {
+ * break. No price, no promised turnaround. `payUrl` is the checkout for the plan that
+ * fits the trip; it is absent when the trip is quoted or its length is not known. */
+export function confirmationText({ name, destination, dates, party, resumeUrl, payUrl }) {
   const first = (name || '').trim().split(/\s+/)[0] || 'there'
   const lines = [
     `Hi ${first},`,
@@ -70,9 +74,11 @@ export function confirmationText({ name, destination, dates, party, resumeUrl })
     `  When:   ${dates || 'not set yet'}`,
     `  Who:    ${party}`,
     '',
-    'A founder reads every request and replies from this address, usually with a',
-    'question or two before the research starts.',
+    'A founder reads every request and writes to you from this address.',
     '',
+    ...(payUrl
+      ? ['Ready to book? This is the plan that fits your trip (skip this if you have already paid):', `  ${payUrl}`, '']
+      : []),
     'If you have ten more minutes, the rest of the quiz tells us how your group',
     'likes to travel: pace, food, where you want the money to go. It makes the plan',
     'noticeably sharper. Pick it up where you left off here:',

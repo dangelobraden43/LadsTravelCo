@@ -139,6 +139,7 @@ function Organiser() {
   const [problems, setProblems] = useState([])
   const [sending, setSending] = useState(false)
   const [stored, setStored] = useState(true)
+  const [mailed, setMailed] = useState(false)
   const [honeypot, setHoneypot] = useState('')
   const [copied, setCopied] = useState('')
 
@@ -342,6 +343,7 @@ function Organiser() {
       else {
         remember(j)
         setStored(Boolean(j.stored))
+        setMailed(Boolean(j.mailed))
         setQuick(true)
         setMaxStep((m) => Math.max(m, 1))
         track('quiz_quick_sent', s.trip ? { trip: s.trip } : {})
@@ -463,6 +465,7 @@ function Organiser() {
           <StepQuickSent
             s={s}
             stored={stored}
+            mailed={mailed}
             resume={resume}
             ordered={ordered}
             resumeUrl={resumeUrl}

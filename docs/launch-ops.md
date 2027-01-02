@@ -84,9 +84,9 @@ A sale starts one of two ways. Both end at the same Stripe checkout and the same
 | Alert to brady@ on a new Orders row | Airtable automation | Works once the automation is switched on in the Airtable UI |
 | Alert to brady@ when an Intakes row reaches New | Airtable automation | Works once the automation is switched on in the Airtable UI |
 | Stripe's own receipt to the buyer | Stripe | **Off** until turned on in the Stripe dashboard (Settings, Emails, Successful payments) |
-| Our "your order is in" note to the buyer | `api/_lib/mail.js` through MailerSend | **Does not send.** MailerSend is not configured; the function logs `[mail] skipped` and nothing else happens |
-| Our "Paid:" alert to the founder address | same | **Does not send**, same reason |
-| Our "your request is with us" note after a quiz submit | same | **Does not send**, same reason |
+| Our "your order is in" note to the buyer | `api/_lib/mail.js` from the brady@ mailbox | Sends once `GMAIL_APP_PASSWORD` is set in Vercel (`docs/funnel.md`, Email) |
+| Our "Paid:" alert to the founder address | same | same |
+| Our "your request is with us" note after a quiz submit | same | same |
 
 So in the first weeks the buyer hears nothing automatic except the success page. **The
 first reply after a payment is a founder's email, and it is the only confirmation they
@@ -520,7 +520,7 @@ of them make the first weeks easier.
 
 | Item | Where | Effect of leaving it |
 |---|---|---|
-| **MailerSend**: account, `ladstravel.com` verified (SPF, DKIM, return path records into Cloudflare), API token, `MAILERSEND_API_KEY` in Vercel Production, redeploy | mailersend.com, Cloudflare, Vercel | No confirmation email to a traveller who sends a request, no order note to a buyer, no `Paid:` alert to the founder address. Everything relies on the Airtable automations and a founder's reply |
+| **Site email**: a Google app password for brady@, saved as `GMAIL_APP_PASSWORD` in Vercel Production, redeploy (`docs/funnel.md`, Email) | Google, Vercel | No confirmation email to a traveller who sends a request, no order note to a buyer, no `Paid:` alert to the founder address. Everything relies on the Airtable automations and a founder's reply |
 | **Stripe receipts**: Settings, Emails, Successful payments on | `https://dashboard.stripe.com/settings/emails` | The buyer gets no receipt from anyone until a founder emails them |
 | **Airtable automation, new Orders row**: email brady@ | Airtable, base `appMZByKEjR93axZb`, Automations, switch on | A sale lands silently; it is found only in the daily check |
 | **Airtable automation, Intakes row reaches New**: email brady@ | same | A request lands silently; same |

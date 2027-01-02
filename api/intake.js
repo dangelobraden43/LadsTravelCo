@@ -5,6 +5,8 @@ import { checkSpam } from './_lib/spam.js'
 import { createStore } from './_lib/store.js'
 import { createMailer, confirmationText, founderText, FOUNDER_EMAILS } from './_lib/mail.js'
 import { SITE_ORIGIN } from '../src/utils/site.js'
+import { planFor, needsQuote } from '../src/intake/planFor.js'
+import { buyPath } from '../src/utils/catalogue.js'
 
 const TOKEN = /^[0-9a-f]{32}$/
 /* Statuses the client may set. Anything else in Airtable was set by a founder and
@@ -50,7 +52,7 @@ function stageOf(body) {
 }
 
 export async function handleIntake(req, { store, env, now, fetchImpl, mailer }) {
-  const mail = mailer || createMailer(env || {}, fetchImpl)
+  const mail = mailer || createMailer(env || {})
   if (req.method === 'GET') {
     const resume = req.query?.resume
     if (!TOKEN.test(resume || '')) return { status: 404, json: { error: 'not found' } }
@@ -115,8 +117,10 @@ export async function handleIntake(req, { store, env, now, fetchImpl, mailer }) 
   if (firstSubmit && saved.stored) {
     const common = { name: data.name, destination: destinationLine(data), dates: datesLine(data), party: partyLine(data) }
     const resumeUrl = `${SITE}/plan-your-trip?resume=${resume}`
+    const plan = needsQuote(data) ? null : planFor(data)
+    const payUrl = plan ? `${SITE}${buyPath(plan)}&intake=${resume}` : ''
     const [toTraveller] = await Promise.all([
-      mail.send({ to: data.email, toName: data.name, subject: 'Your trip request is with us', text: confirmationText({ ...common, resumeUrl }) }),
+      mail.send({ to: data.email, toName: data.name, subject: 'Your trip request is with us', text: confirmationText({ ...common, resumeUrl, payUrl }) }),
       mail.send({
         to: FOUNDER_EMAILS,
         subject: `New trip request: ${data.name}, ${destinationLine(data) || 'help choose'}`,

@@ -137,7 +137,7 @@ test('a quick request has its own, shorter speed floor', async () => {
   assert.equal(r.json.reason, 'too-fast')
 })
 
-test('without a MailerSend key the mailer is a logged no-op and the intake still succeeds', async () => {
+test('without a mailbox password the mailer is a logged no-op and the intake still succeeds', async () => {
   const mailer = createMailer({})
   assert.equal(mailer.live, false)
   const out = await mailer.send({ to: 'x@y.z', subject: 's', text: 't' })
@@ -149,13 +149,41 @@ test('without a MailerSend key the mailer is a logged no-op and the intake still
   assert.equal(store.rows.intake.get(r.json.resume).Status, 'New')
 })
 
-test('a MailerSend failure is reported as not sent, never thrown', async () => {
-  const mailer = createMailer({ MAILERSEND_API_KEY: 'k' }, async () => ({ ok: false, status: 422 }))
-  assert.deepEqual(await mailer.send({ to: 'x@y.z', subject: 's', text: 't' }), { sent: false })
-  const down = createMailer({ MAILERSEND_API_KEY: 'k' }, async () => {
-    throw new Error('offline')
-  })
+test('a mailbox failure is reported as not sent, never thrown', async () => {
+  const down = createMailer({ GMAIL_APP_PASSWORD: 'k' }, () => ({
+    sendMail: async () => {
+      throw Object.assign(new Error('bad login'), { code: 'EAUTH', responseCode: 535 })
+    },
+  }))
   assert.deepEqual(await down.send({ to: 'x@y.z', subject: 's', text: 't' }), { sent: false })
+})
+
+test('mail goes out from the founder mailbox, and the spaces Google prints are dropped', async () => {
+  const sent = []
+  let login
+  const mailer = createMailer({ GMAIL_APP_PASSWORD: 'abcd efgh ijkl mnop' }, (user, pass) => {
+    login = [user, pass]
+    return { sendMail: async (m) => sent.push(m) }
+  })
+  assert.deepEqual(await mailer.send({ to: 'x@y.z', toName: 'X', subject: 's', text: 't', replyTo: 'r@y.z' }), { sent: true })
+  assert.deepEqual(login, ['brady@ladstravel.com', 'abcdefghijklmnop'])
+  assert.equal(sent[0].from.address, 'brady@ladstravel.com')
+  assert.deepEqual(sent[0].to, [{ address: 'x@y.z', name: 'X' }])
+  assert.equal(sent[0].replyTo, 'r@y.z')
+})
+
+test('the confirmation links the plan that fits, and never for a quoted or unknown length', async () => {
+  const body = async (data) => {
+    const mailer = spyMailer()
+    await handleIntake(post({ data, stage: 'quick' }), deps(memStore(), mailer))
+    assert.equal(mailer.sent.length, 2)
+    return mailer.sent.find((m) => m.to === data.email).text
+  }
+  const dated = { ...quick, dateMode: 'fixed', start: '2027-09-18', end: '2027-09-25' }
+  assert.match(await body(dated), /checkout\?buy=plan-week&intake=[0-9a-f]{32}/)
+  assert.doesNotMatch(await body({ ...dated, end: '2027-10-20' }), /checkout/)
+  assert.doesNotMatch(await body({ ...dated, adults: 9 }), /checkout/)
+  assert.doesNotMatch(await body(quick), /checkout/)
 })
 
 test('the confirmation reads as a note from a person and carries the resume link', () => {

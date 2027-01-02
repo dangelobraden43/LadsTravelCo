@@ -294,8 +294,11 @@ Brady sent a real request from his phone: no email arrived and nothing asked him
    emails only people with access to the base, and brady@ladstravel.com has none. The order alert has the same recipient.
    Fix: give brady@ access to the base, or send to the address that owns it. Done only when `list_automation_runs`
    shows a success and the email is in the inbox.
-   ⛔ The traveller still gets no email from us: that needs `MAILERSEND_API_KEY`. Setting it also turns on the site's
-   own founder alerts, which duplicate the Airtable ones: switch the Airtable pair off then.
+   **The real fix is the site's own email**, now sent from brady@ over Gmail SMTP (`api/_lib/mail.js`, nodemailer):
+   a confirmation to the traveller with the checkout link for the plan that fits, and the alert to Brady, for requests
+   and orders. It is OFF until `GMAIL_APP_PASSWORD` is set in Vercel Production and redeployed. It replaces MailerSend,
+   which was never set up: read `MAILERSEND_API_KEY` anywhere below as history. Once it is proven, switch the Airtable
+   pair off.
 2. **Payment:** both Received screens ended on "a founder will reply". They now carry `src/intake/PayForPlan.jsx`: the
    three fixed plans at Stripe's own prices, the one that fits the trip length first (`src/intake/planFor.js`), linking
    to `/checkout?buy=<key>&intake=<token>`, so the order lands beside the request. Trips of 17+ nights and groups over

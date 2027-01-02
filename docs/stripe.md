@@ -56,7 +56,7 @@ only reads what arrives.
    `STRIPE_WEBHOOK_SECRET` in Vercel. Redeploy once after either variable changes.
 3. **Receipts.** Stripe → Settings → Emails → "Successful payments" on, so the buyer gets
    Stripe's receipt. Our own note to the buyer and the founder alerts need
-   `MAILERSEND_API_KEY`; without it the site logs the skipped email and nothing else is
+   `GMAIL_APP_PASSWORD`; without it the site logs the skipped email and nothing else is
    affected (`docs/funnel.md`, Email).
 4. **Products.** Six, created Dec 26 2026, each with one active price carrying a **lookup key**:
    `plan-weekend`, `plan-week`, `plan-two-weeks`, `plan-longer` (one-time) and
@@ -119,7 +119,7 @@ later rather than losing the order; a Stripe API failure during a Club event pro
 same 500.
 
 Founder alerts go to `brady@ladstravel.com`
-(`FOUNDER_EMAILS` in `api/_lib/mail.js`); reply-to is the buyer. Until `MAILERSEND_API_KEY` is
+(`FOUNDER_EMAILS` in `api/_lib/mail.js`); reply-to is the buyer. Until `GMAIL_APP_PASSWORD` is
 set every email is a logged no-op (`[mail] skipped …` in Vercel runtime logs) and the two
 Airtable automations are the alerts (`docs/launch-ops.md`, "Not done").
 
