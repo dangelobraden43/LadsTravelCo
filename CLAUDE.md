@@ -283,13 +283,17 @@ shared checkout someone else is serving localhost from.
 
 ---
 
-## 🟢 JANUARY 2, 2027 (AFTERNOON) — A REQUEST NOW LEADS TO PAYMENT, AND THE ALERTS ARE ON (`feature/pay-after-request`, merged to `main` with this record)
+## 🟢 JANUARY 2, 2027 (AFTERNOON) — A REQUEST NOW LEADS TO PAYMENT; THE ALERTS ARE ON BUT CANNOT REACH brady@ YET (`feature/pay-after-request`, merged to `main` with this record)
 
 Brady sent a real request from his phone: no email arrived and nothing asked him to pay. Two causes.
 
 1. **Email:** the request was saved, but both Airtable automations were off and `MAILERSEND_API_KEY` is not set, so nobody
    was told. Both automations ("New trip request: email Brady", "New order: email Brady") were switched on Jan 2 in
    Brady's signed-in Chrome. This supersedes "Owed by Brady: switch ON the two Airtable automations" below.
+   🚩 **On is not delivered.** The first live run (Jan 2, 2:11pm ET) FAILED with `NON_COLLABORATOR_RECIPIENTS`: Airtable
+   emails only people with access to the base, and brady@ladstravel.com has none. The order alert has the same recipient.
+   Fix: give brady@ access to the base, or send to the address that owns it. Done only when `list_automation_runs`
+   shows a success and the email is in the inbox.
    ⛔ The traveller still gets no email from us: that needs `MAILERSEND_API_KEY`. Setting it also turns on the site's
    own founder alerts, which duplicate the Airtable ones: switch the Airtable pair off then.
 2. **Payment:** both Received screens ended on "a founder will reply". They now carry `src/intake/PayForPlan.jsx`: the
