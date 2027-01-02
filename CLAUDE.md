@@ -296,7 +296,8 @@ Brady sent a real request from his phone: no email arrived and nothing asked him
    shows a success and the email is in the inbox.
    **The real fix is the site's own email**, now sent from brady@ over Gmail SMTP (`api/_lib/mail.js`, nodemailer):
    a confirmation to the traveller with the checkout link for the plan that fits, and the alert to Brady, for requests
-   and orders. It is OFF until `GMAIL_APP_PASSWORD` is set in Vercel Production and redeployed. It replaces MailerSend,
+   and orders. **ON since Jan 2, 2:50pm ET** (`GMAIL_APP_PASSWORD` set, redeployed; a live test
+   request answered `mailed: true`; the order emails are not proven until a real purchase). It replaces MailerSend,
    which was never set up: read `MAILERSEND_API_KEY` anywhere below as history. Once it is proven, switch the Airtable
    pair off.
 2. **Payment:** both Received screens ended on "a founder will reply". They now carry `src/intake/PayForPlan.jsx`: the
