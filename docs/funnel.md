@@ -72,7 +72,7 @@ every sale goes through the same Checkout and has an Orders row.
 
 `api/_lib/mail.js` sends two plain-text emails the first time a request lands: a
 confirmation to the traveller (what we have, the resume link, "a founder replies") and a
-note to **both founders** (`FOUNDER_EMAILS`: brady@ and dawson@ladstravel.com) with the six
+note to **brady@ladstravel.com** (`FOUNDER_EMAILS`) with the six
 things and the resume link, reply-to set to the traveller. The traveller's email never states
 a price or a turnaround time. The same file carries the order and Club alerts the webhook
 sends (`docs/stripe.md`).
@@ -92,8 +92,7 @@ works either way. To switch it on:
 
 **Until then,** the two Airtable automations drafted Dec 28 are the alerts, once they are
 switched on in the Airtable UI: "New trip request: email the founders" (an Intakes row
-reaches Status New) and "New order: email the founders" (a new Orders row). Both go to brady@
-and dawson@.
+reaches Status New) and "New order: email the founders" (a new Orders row). Both go to brady@.
 
 ## Funnel events (Umami)
 

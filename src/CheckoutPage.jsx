@@ -149,9 +149,16 @@ function Buy() {
             <span className="co-price-amount">{item.label}</span>
             {item.interval && <span className="co-price-interval">per {item.interval}</span>}
           </div>
+          {item.interval && (
+            <p className="co-text">
+              This membership renews every {item.interval}, on the date you buy it, until you
+              cancel. We write to you before it renews. To cancel, email{' '}
+              <a href="mailto:brady@ladstravel.com">brady@ladstravel.com</a>.
+            </p>
+          )}
           <form className="co-form" onSubmit={pay}>
             <label className="co-label" htmlFor="co-email">
-              Email for your receipt
+              {item.interval ? 'Email for your membership' : 'Email for your receipt'}
             </label>
             <input
               id="co-email"
@@ -159,6 +166,7 @@ function Buy() {
               type="email"
               inputMode="email"
               autoComplete="email"
+              required
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}

@@ -7,10 +7,10 @@
 import { SITE_ORIGIN } from '../../src/utils/site.js'
 
 const ENDPOINT = 'https://api.mailersend.com/v1/email'
-/* Every founder alert goes to both founders (Dec 29 2026). The first address is
- * also the default sender and reply-to: it is the mailbox a traveller writes back
+/* Every founder alert goes to Brady's mailbox (his call, Jan 2 2027). The first
+ * address is also the default sender and reply-to: it is the mailbox a traveller writes back
  * to, and it must be on the domain MailerSend has verified. */
-export const FOUNDER_EMAILS = ['brady@ladstravel.com', 'dawson@ladstravel.com']
+export const FOUNDER_EMAILS = ['brady@ladstravel.com']
 export const FOUNDER_EMAIL = FOUNDER_EMAILS[0]
 const FROM_NAME = 'The Lads Travel Co.'
 

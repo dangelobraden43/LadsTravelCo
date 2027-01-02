@@ -80,7 +80,8 @@ function ClubOffer() {
       </div>
       <p style={NOTE}>
         Your year starts the day your first trip begins. Cancel any time, with a full refund in the
-        first 14 days or until your first plan is delivered. Every plan, and what else a year
+        first 14 days or until your first plan is delivered. Membership renews each year on the date
+        you joined until you cancel, and we write to you first. Every plan, and what else a year
         includes, is on the{' '}
         <Link to="/pricing" style={{ color: '#d4a843' }}>
           pricing page

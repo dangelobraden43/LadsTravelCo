@@ -68,6 +68,10 @@ const CLUB_YEAR = [
     'Your year starts with your first trip',
     'Membership runs from the day your first trip begins. Cancel any time: a full refund in the first 14 days, or until your first plan is delivered.',
   ],
+  [
+    'It renews until you cancel',
+    'The card is charged when you join and again each year on that date. We write to you before it renews, and one email cancels it.',
+  ],
 ]
 
 const FAQ = [

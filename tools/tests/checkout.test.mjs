@@ -188,7 +188,7 @@ test('a paid session becomes one Orders row and two emails, once, even when Stri
   assert.equal(mailer.sent[0].to, 'sam@example.com')
   assert.match(mailer.sent[0].text, /\$49\.00/)
   assert.deepEqual(mailer.sent[1].to, FOUNDER_EMAILS)
-  assert.deepEqual(FOUNDER_EMAILS, ['brady@ladstravel.com', 'dawson@ladstravel.com'])
+  assert.deepEqual(FOUNDER_EMAILS, ['brady@ladstravel.com'])
   assert.match(mailer.sent[1].text, /https:\/\/www\.ladstravel\.com\/plan-your-trip\?resume=b{32}/)
 
   const again = await handleWebhook(signEvent(ev), { stripe, env, store, mailer })
@@ -457,4 +457,28 @@ test('a plan quoted per trip is never sold from a card at its starting price', a
   const { readFile } = await import('node:fs/promises')
   const card = await readFile(new URL('../../src/PlanCards.jsx', import.meta.url), 'utf8')
   assert.match(card, /plan\.from \? \([\s\S]*?to="\/plan-your-trip"[\s\S]*?\) : \(\s*<Link className="pc-buy" to=\{buyPath/)
+})
+
+/* Jan 2 2027: Stripe sends the plan receipt itself, and a yearly charge is
+ * disclosed before anyone pays it. */
+test('a plan purchase asks Stripe to email the receipt; a membership does not send a field Stripe refuses', async () => {
+  const calls = []
+  const stripeFor = (recurring) => ({
+    prices: { list: async () => ({ data: [{ id: 'price_x', active: true, lookup_key: 'plan-week', unit_amount: 1, currency: 'usd', recurring, product: { active: true, name: 'x' } }] }) },
+    checkout: { sessions: { create: async (p) => (calls.push(p), { id: 'cs', url: 'https://stripe.test' }) } },
+  })
+  const post = (stripe, email) => handleCheckout({ method: 'POST', body: { key: 'plan-week', email } }, { stripe })
+  await post(stripeFor(null), 'sam@example.com')
+  await post(stripeFor(null), undefined)
+  await post(stripeFor({ interval: 'year' }), 'sam@example.com')
+  assert.equal(calls[0].payment_intent_data.receipt_email, 'sam@example.com')
+  assert.ok(!('receipt_email' in calls[1].payment_intent_data))
+  assert.equal(calls[2].payment_intent_data, undefined)
+})
+
+test('the yearly renewal is stated at checkout, on the pricing page and on the Club page', async () => {
+  const { readFile } = await import('node:fs/promises')
+  for (const f of ['CheckoutPage', 'PricingPage', 'ClubPage']) {
+    assert.match(await readFile(new URL(`../../src/${f}.jsx`, import.meta.url), 'utf8'), /renews/, f)
+  }
 })

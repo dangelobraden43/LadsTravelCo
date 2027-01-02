@@ -76,7 +76,7 @@ export const PLANS = [
     label: 'A trip in January or February',
     verdict: 'This is what the sales are for.',
     steps: [
-      'Most holiday sales cover travel from early January to early March, the quietest weeks of the year. If your trip falls in that stretch, Black Friday week is worth waiting for.',
+      'Most holiday sales cover travel from early January to early March, the quietest weeks of the year. Black Friday week is the time to buy a trip in that stretch.',
       'Check the holiday weekends first. Last year Southwest blocked Presidents’ Day weekend and Frontier blocked mid-January.',
       'Check the days of the week, too. Several sales only covered midweek flights.',
     ],
@@ -99,7 +99,7 @@ export const PLANS = [
   {
     id: 'christmas',
     label: 'Christmas or New Year',
-    verdict: 'Book now. The sales won’t help.',
+    verdict: 'Book by late October. The sales won’t help.',
     steps: [
       'Almost every holiday sale blocks out Christmas week, and most only cover travel from January.',
       'Google’s data puts the cheapest Christmas fares about eight weeks out, which means booking by late October.',
@@ -125,7 +125,7 @@ export const PLANS = [
   {
     id: 'ski',
     label: 'A ski trip',
-    verdict: 'Buy the pass now. Book the travel in the sales.',
+    verdict: 'Buy the pass before December. Book the travel in the sales.',
     steps: [
       'Epic and Ikon season passes get more expensive from spring until they stop selling in December. Waiting for Black Friday only costs you.',
       'If you’re 30 or under, Epic charges less, and every Epic pass comes with refund cover for injury, illness and job loss.',

@@ -101,7 +101,7 @@ test('email goes out once, to the traveller and to the founders, on the first su
   assert.match(traveller.text, /Munich, Germany/)
   assert.match(traveller.text, new RegExp(`resume=${a.json.resume}`))
   assert.doesNotMatch(traveller.text, /\$\d/, 'no money in the confirmation')
-  assert.deepEqual(founder.to, ['brady@ladstravel.com', 'dawson@ladstravel.com'])
+  assert.deepEqual(founder.to, ['brady@ladstravel.com'])
   assert.equal(founder.replyTo, 'sam@example.com')
   assert.match(founder.text, /Oktoberfest 2027/)
   const b = await handleIntake(post({ resume: a.json.resume, data: full, stage: 'full' }), deps(store, mailer))

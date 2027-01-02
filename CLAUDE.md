@@ -1,5 +1,5 @@
 # THE LADS TRAVEL CO. — CLAUDE.md
-## Last Updated: December 29, 2026 (launch prep built and the live QA fixes on `feature/launch-prep`, three framework fix passes verified, the Rio run; see the Dec 28–29 record. Last ship Dec 26: `main` = `d0a4525`)
+## Last Updated: January 2, 2027 (launched: `feature/launch-prep` merged to `main`; see the Jan 2 record)
 > Sept 29: trimmed 3,005 → ~1,700 lines. Old session logs and shipped queues moved
 > verbatim to **`docs/history.md`** (a record, never a work order); their durable
 > rules are distilled in **`HARD-WON LESSONS`** below.
@@ -13,7 +13,7 @@ Vercel fallback: lads-travel-co.vercel.app
 Repo: dangelobraden43/LadsTravelCo
 Stack: React + Vite, React Router, Three.js (react-three-fiber)
 Email: brady@ladstravel.com (Google Workspace active)
-Posture: PREVIEW — **launch target JANUARY 1, 2027, quality-gated.**
+Posture: **LAUNCHED January 2, 2027.** Plans and the Club are on sale through `/pricing`.
 Structure: LLC. No charity, no nonprofit, no "free" anywhere on site.
 Frameworks: **10** React destination routes (**Poland retired Dec 14, 2026**, ruled by Brady: the
   founders have not been; `/poland` → `/global`, data at `retired/poland.js`, Krakow a copper research
@@ -282,6 +282,34 @@ own branch** (see Parallel Agent Workflow at the foot of this file), never in th
 shared checkout someone else is serving localhost from.
 
 ---
+
+## 🟢 JANUARY 2, 2027 — LAUNCHED: PRICING, CHECKOUT, LEGAL PAGES AND THE 2027 COPY GO LIVE (`feature/launch-prep` merged to `main` with this record)
+
+Brady, Jan 2: make every necessary update so the site is polished and ready to promote, working checkout included,
+and route the emails to brady@ladstravel.com. Read `git log` for the merge hash; confirm Vercel READY by SHA.
+
+1. **What the merge carries:** everything in the Dec 28–29 record below (`/pricing`, `/terms`, `/refunds`, the new
+   `/privacy`, `isLaunched()` copy, the six QA fixes, Club renewal events, the Dec 30 bucket-list refresh) plus Jan 2:
+   - **Thank-you page** asks for the trip when no request is linked, and promises no email. Terms and refund links sit
+     under the Pay button. **Longer is never sold from a card**: it reads "Ask for a quote".
+   - **Receipts:** a plan purchase sets `payment_intent_data.receipt_email`, so Stripe emails the receipt itself. The
+     email field is now required. A Club membership bills by invoice, which has no such field: its receipt needs
+     Stripe Settings → Emails.
+   - **Yearly renewal is stated** at checkout, on `/pricing` and on `/club`, under test.
+   - **Founder alerts go to brady@ only** (`FOUNDER_EMAILS`, and both Airtable automations).
+   - **New-year copy:** quiz opt-in, ended Christmas markets ("Ended Jan 1", never "Closed for 2027"), `/deals`
+     between-seasons advice now turns with the calendar, ski and Christmas verdicts are timeless.
+2. **Owed by Brady:** switch ON the two Airtable automations (the connector cannot, and the Playwright browser is not
+   signed in there); one real purchase, then refund it (no live payment has ever completed); Stripe Settings → Emails
+   for Club receipts; `MAILERSEND_API_KEY` for our own emails; attorney review of the three legal pages (published as
+   drafts on his word; questions in `internal/launch-prep/legal-questions.md`).
+3. 🚩 **Founder decision:** the Club year starts with the first trip, but Stripe renews on the purchase date. The pages
+   state both facts; the two dates can be months apart.
+4. **Connection faults on Brady's machine:** TLS fails intermittently (`EPROTO`, `BAD_RECORD_MAC`) in Node and Chrome
+   alike. McAfee and the ExpressVPN service are running; cause not proven. Retry a failed connector call before
+   treating it as a service fault.
+5. **Not done:** `/local` events were last researched Nov 11–16 and `/deals` has no January 2027 sales; both need a run.
+   `/trips` is still on `feature/sales-funnel`.
 
 ## 🟢 DECEMBER 28–29, 2026 — LAUNCH PREP BUILT ON `feature/launch-prep`, THE LIVE QA SWEEP, THREE FIX PASSES VERIFIED, THE RIO RUN (branch pushed; Brady's `/ship`)
 
@@ -2068,7 +2096,7 @@ not from memory, and not from this file's own previous record.**
 |---|---|
 | `main` | **Dec 15: the sales-funnel Phases 2 + 3 merge (`feature/sales-funnel` through `4981698`) rides with this record; read `git log` for the hash and confirm Vercel READY by SHA.** Dec 1: the `feature/local-3d` merge (27 commits: the 3D `/local` with landmarks and fares, `/bucket-list`, `/2027`, the deals refresh, the "free" pass, the `/outdoors` phone fix) rides with this record; read `git log` for the hash and check Vercel READY by SHA at the next `/morning` if the line below does not record it.** Nov 10: the `feature/nov-refresh` merge rides with the Nov 10 record (Parks Map as `/outdoors`, page refreshes). Read `git log` for the hash. Before it, Oct 21: the `feature/ryder-cup-2027` merge (which carries `feature/gorge-ridge-trip`) rides with the Oct 14–21 record. Read `git log` for the hash and check Vercel READY by SHA at the next `/morning`. Oct 12 `/deals` merge before it. |
 | Working tree | clean at merge |
-| Pending `/ship` | **Dec 29: `feature/launch-prep` (pricing page, legal drafts, launch ops, the six live-QA fixes, this record; `main` merged in at `be62f4a`; Brady reviews the preview).** `feature/stripe-checkout` shipped Dec 26. Then **`feature/sales-funnel`, Phase 4 only** (`/trips` + `/trips/<slug>`; the branch's first six commits merged Dec 15). Ships when the St Patrick's, Oktoberfest, Vivid Sydney and Galway Races runs are verified and Brady has reviewed the slate. Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
+| Pending `/ship` | `feature/launch-prep` shipped Jan 2. Open: **`feature/sales-funnel`, Phase 4 only** (`/trips` + `/trips/<slug>`; the branch's first six commits merged Dec 15). Ships when the St Patrick's, Oktoberfest, Vivid Sydney and Galway Races runs are verified and Brady has reviewed the slate. Also still unmerged: `feature/san-juan-costa-rica` (2 commits: the researched-tier FrameworkPage + a validator fix). |
 | Vercel | Confirm the production deployment for the merge SHA reached **READY** at the start of the next session if this session did not record it below. |
 
 **✅ SHIPPED SEPT 29 (see `SEPTEMBER 29, 2026 — THE RESEARCH AGENTS`):** the 14

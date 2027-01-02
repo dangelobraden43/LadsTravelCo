@@ -266,7 +266,7 @@ export function StepStart({ s, d, trip }) {
           checked={s.optIn}
           onChange={(e) => a.set('optIn')(e.target.checked)}
         />
-        <span>Send me the occasional Lads email: new guides and when the Travel Club opens.</span>
+        <span>Send me the occasional Lads email: new guides and Travel Club news.</span>
       </label>
     </>
   )

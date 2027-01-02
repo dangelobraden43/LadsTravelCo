@@ -56,13 +56,13 @@ const defaultRange = (today = todayISO()) => {
   return { from, to: clampISO(plusDays(from, 7)) }
 }
 /* A market whose published closing date has passed is closed. The data carries
- * no "annual" flag, so the wording names the year it closed for, never a promise
+ * no "annual" flag, so the wording names the day it ended, never a promise
  * that it reopens. */
 const closedLabel = (m, today) =>
   m.end && m.end < today
     ? m.annual
       ? 'Closed for the season; reopens next November'
-      : `Closed for ${m.end.slice(0, 4)}`
+      : `Ended ${fmt(m.end)}`
     : null
 const pct = (d) => Math.min(100, Math.max(0, ((Date.parse(d) - LO) / (HI - LO)) * 100))
 const fmt = (d) =>

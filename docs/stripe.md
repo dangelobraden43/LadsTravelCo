@@ -118,7 +118,7 @@ never moved backwards. An Airtable failure (lookup or write) answers **500** so 
 later rather than losing the order; a Stripe API failure during a Club event propagates to the
 same 500.
 
-Founder alerts go to **both** `brady@ladstravel.com` and `dawson@ladstravel.com`
+Founder alerts go to `brady@ladstravel.com`
 (`FOUNDER_EMAILS` in `api/_lib/mail.js`); reply-to is the buyer. Until `MAILERSEND_API_KEY` is
 set every email is a logged no-op (`[mail] skipped …` in Vercel runtime logs) and the two
 Airtable automations are the alerts (`docs/launch-ops.md`, "Not done").

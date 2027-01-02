@@ -123,6 +123,15 @@ const fmtShort = (d) =>
  * edition so nothing here is typed per season. Lives here rather than in the
  * page so the test can read Dec 28 and Jan 20 without a browser. */
 export function heroCopy(edition, sales, today = todayISO()) {
+  /* Between seasons the advice turns with the year: in December the next round is
+   * ahead and Christmas is still bookable, in January the round is now, and after
+   * that only the list is left to say. */
+  const between =
+    today.slice(0, 4) === String(edition.year)
+      ? 'The next round to watch is early January, when airlines have opened the spring travel sales in past years. Until then, book Christmas and New Year travel now, and use'
+      : today.slice(0, 7) === `${Number(edition.year) + 1}-01`
+        ? 'In past years airlines have opened spring travel sales in early January, so check the airlines you would fly before you book spring. Use'
+        : 'Use'
   const hs = heroState(edition, sales, today)
   const runsTo = hs.until ? `run to ${fmtShort(hs.until)}` : 'are still open'
   return {
@@ -150,7 +159,7 @@ export function heroCopy(edition, sales, today = todayISO()) {
       before: `Nothing worth buying is on sale yet. Use the next ${hs.daysToGo} days to look up what your trip costs today, so you’ll know a real deal when you see one.`,
       week: 'The sales are on. Check the travel dates and blackouts before you look at the percentage.',
       tail: `The big days are over, but a few sales ${runsTo}. The ones still open are at the top of the list below.`,
-      over: `The ${edition.year} sales have ended. The next round to watch is early January, when airlines have opened the spring travel sales in past years. Until then, book Christmas and New Year travel now, and use the ${edition.year} list below to see what each brand tends to repeat.`,
+      over: `The ${edition.year} sales have ended. ${between} the ${edition.year} list below to see what each brand tends to repeat.`,
     }[hs.state],
   }
 }

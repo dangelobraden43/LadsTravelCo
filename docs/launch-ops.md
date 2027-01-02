@@ -59,7 +59,7 @@ A sale starts one of two ways. Both end at the same Stripe checkout and the same
 5. Stripe calls `/api/stripe-webhook`. The webhook checks the signature and writes one
    **Orders** row: Status **Paid**, email, name, product, key, amount, currency, mode and
    the payment intent id. Intake and Trip are empty because nobody sent them a link.
-6. The Airtable automation on a new Orders row emails brady@ and dawson@ladstravel.com.
+6. The Airtable automation on a new Orders row emails brady@ladstravel.com.
 
 ### Door two: a founder sends a proposal link
 
@@ -81,8 +81,8 @@ A sale starts one of two ways. Both end at the same Stripe checkout and the same
 
 | Email | Who sends it | Status today |
 |---|---|---|
-| Alert to brady@ and dawson@ on a new Orders row | Airtable automation | Works once the automation is switched on in the Airtable UI |
-| Alert to brady@ and dawson@ when an Intakes row reaches New | Airtable automation | Works once the automation is switched on in the Airtable UI |
+| Alert to brady@ on a new Orders row | Airtable automation | Works once the automation is switched on in the Airtable UI |
+| Alert to brady@ when an Intakes row reaches New | Airtable automation | Works once the automation is switched on in the Airtable UI |
 | Stripe's own receipt to the buyer | Stripe | **Off** until turned on in the Stripe dashboard (Settings, Emails, Successful payments) |
 | Our "your order is in" note to the buyer | `api/_lib/mail.js` through MailerSend | **Does not send.** MailerSend is not configured; the function logs `[mail] skipped` and nothing else happens |
 | Our "Paid:" alert to the founder address | same | **Does not send**, same reason |
@@ -522,8 +522,8 @@ of them make the first weeks easier.
 |---|---|---|
 | **MailerSend**: account, `ladstravel.com` verified (SPF, DKIM, return path records into Cloudflare), API token, `MAILERSEND_API_KEY` in Vercel Production, redeploy | mailersend.com, Cloudflare, Vercel | No confirmation email to a traveller who sends a request, no order note to a buyer, no `Paid:` alert to the founder address. Everything relies on the Airtable automations and a founder's reply |
 | **Stripe receipts**: Settings, Emails, Successful payments on | `https://dashboard.stripe.com/settings/emails` | The buyer gets no receipt from anyone until a founder emails them |
-| **Airtable automation, new Orders row**: email brady@ and dawson@ | Airtable, base `appMZByKEjR93axZb`, Automations, switch on | A sale lands silently; it is found only in the daily check |
-| **Airtable automation, Intakes row reaches New**: email brady@ and dawson@ | same | A request lands silently; same |
+| **Airtable automation, new Orders row**: email brady@ | Airtable, base `appMZByKEjR93axZb`, Automations, switch on | A sale lands silently; it is found only in the daily check |
+| **Airtable automation, Intakes row reaches New**: email brady@ | same | A request lands silently; same |
 | **Intakes Status choices** Qualified, Proposal sent, Paid | Airtable, Intakes table, Status field header, Edit field, add options | The proposal stage is tracked in Notes at Needs follow-up. The connector cannot add select options, so this is a hand edit |
 | **A Club fields pass on Orders**: Year start, Plans used, Cancelled | Airtable, Orders table | Notes carries it until then |
 | ~~Renewal and cancellation events in the webhook~~ code done Dec 29 2026, events on the endpoint Dec 30 2026. **Still to do: give the Vercel Stripe key Subscriptions read if it is a restricted key** | Stripe, Developers, API keys, the restricted key, edit permissions | A renewal would 500 at the subscription read and Stripe would keep retrying; check before the first anniversary |
