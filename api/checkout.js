@@ -57,6 +57,9 @@ export function sessionSummary(s) {
     currency: s.currency || null,
     label: s.amount_total != null ? money(s.amount_total, s.currency) : null,
     key: s.metadata?.key || null,
+    /* Whether the order already has a trip request behind it. The token itself is a
+     * bearer link and never leaves the server. */
+    hasRequest: Boolean(s.metadata?.intake),
     mode: s.mode || null,
   }
 }

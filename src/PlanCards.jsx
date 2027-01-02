@@ -29,9 +29,21 @@ export function PlanCard({ plan, item, source, eyebrow }) {
             {item.interval && <span className="pc-price-interval">per {item.interval}</span>}
           </div>
           {plan.from && <p className="pc-fine">Quoted per trip after the call.</p>}
-          <Link className="pc-buy" to={buyPath(plan.key)} onClick={buy}>
-            Buy
-          </Link>
+          {plan.from ? (
+            /* Quoted per trip, so nobody is charged the starting price before the
+             * quote. A founder sends the /checkout link with the proposal. */
+            <Link
+              className="pc-buy"
+              to="/plan-your-trip"
+              onClick={() => track('plan_click', { source: `${source}_quote` })}
+            >
+              Ask for a quote
+            </Link>
+          ) : (
+            <Link className="pc-buy" to={buyPath(plan.key)} onClick={buy}>
+              Buy
+            </Link>
+          )}
         </>
       ) : (
         <>

@@ -3,7 +3,7 @@
  * Orders row once and emails once, and a row never moves backwards. */
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
-import { handleCheckout, listCatalog } from '../../api/checkout.js'
+import { handleCheckout, listCatalog, sessionSummary } from '../../api/checkout.js'
 import { handleWebhook } from '../../api/stripe-webhook.js'
 import { money, LOOKUP_KEY } from '../../api/_lib/stripe.js'
 import { FOUNDER_EMAILS } from '../../api/_lib/mail.js'
@@ -433,4 +433,28 @@ test('an Airtable failure on a Club event answers 500 so Stripe retries', async 
   const noSave = { ...good, upsertOrder: async () => ({ stored: false, id: null }) }
   const out = await handleWebhook(signEvent(event('invoice.paid', stripe._renew(subId))), { stripe, env, store: noSave, mailer })
   assert.equal(out.status, 500)
+})
+
+/* Jan 2 2027: what the thank-you page may say. No email is sent until a mail key
+ * exists, so the page never announces one, and a buyer with no trip request is
+ * asked for it. */
+test('the session summary says whether a trip request exists and never leaks its token', () => {
+  const token = 'a'.repeat(32)
+  const s = { status: 'complete', payment_status: 'paid', amount_total: 100, currency: 'usd', metadata: { key: 'plan-week', intake: token } }
+  assert.equal(sessionSummary(s).hasRequest, true)
+  assert.ok(!JSON.stringify(sessionSummary(s)).includes(token))
+  assert.equal(sessionSummary({ ...s, metadata: { key: 'plan-week' } }).hasRequest, false)
+})
+
+test('the checkout page promises no email, and links the terms and the refund page', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const page = await readFile(new URL('../../src/CheckoutPage.jsx', import.meta.url), 'utf8')
+  assert.ok(!/confirmation is on its way|has been told|confirmation email/i.test(page))
+  for (const to of ['/terms', '/refunds', '/plan-your-trip']) assert.ok(page.includes(`to="${to}"`), to)
+})
+
+test('a plan quoted per trip is never sold from a card at its starting price', async () => {
+  const { readFile } = await import('node:fs/promises')
+  const card = await readFile(new URL('../../src/PlanCards.jsx', import.meta.url), 'utf8')
+  assert.match(card, /plan\.from \? \([\s\S]*?to="\/plan-your-trip"[\s\S]*?\) : \(\s*<Link className="pc-buy" to=\{buyPath/)
 })
