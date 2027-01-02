@@ -57,6 +57,9 @@ export function sessionSummary(s) {
     currency: s.currency || null,
     label: s.amount_total != null ? money(s.amount_total, s.currency) : null,
     key: s.metadata?.key || null,
+    /* Whether the order already has a trip request behind it. The token itself is a
+     * bearer link and never leaves the server. */
+    hasRequest: Boolean(s.metadata?.intake),
     mode: s.mode || null,
   }
 }
@@ -108,6 +111,10 @@ export async function handleCheckout(req, { stripe }) {
      * the dashboard and a later purchase or refund has a person attached. */
     params.customer_creation = 'always'
     params.payment_intent_data = { metadata }
+    /* Stripe emails its own receipt to this address whatever the dashboard's email
+     * settings say. A Club membership bills through invoices, which have no such
+     * field: its receipt needs Settings -> Emails in the dashboard. */
+    if (EMAIL.test(email || '')) params.payment_intent_data.receipt_email = email
   } else {
     params.subscription_data = { metadata }
   }

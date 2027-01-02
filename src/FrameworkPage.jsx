@@ -1,7 +1,10 @@
 import React, { useState, useEffect, useMemo } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { SEO_DEFAULTS } from './utils/seo'
+import { track } from './utils/track.js'
+import { Nav } from './App'
 import Footer from './Footer'
 import { FARE_SOURCES } from './data/fareIntelligence.js'
 import './FrameworkPage.css'
@@ -369,9 +372,14 @@ export default function FrameworkPage({ data, heroImg }) {
         {/* Framework routes had NO canonical of their own, so they inherited
             the shell's homepage one and told search engines all 10 were
             duplicates of the front page. data.id is the route slug. */}
-        {data.id && <link rel="canonical" href={`https://ladstravel.com/${data.id}`} />}
-        {data.id && <meta property="og:url" content={`https://ladstravel.com/${data.id}`} />}
+        {data.id && <link rel="canonical" href={siteUrl(`/${data.id}`)} />}
+        {data.id && <meta property="og:url" content={siteUrl(`/${data.id}`)} />}
       </Helmet>
+      {/* The site nav. Until Dec 28 2026 the ten framework pages had no nav and
+          no visible way to ask for a trip: the only /plan-your-trip link was in
+          the footer. The nav is fixed and translucent, so it floats over the
+          hero photograph the way it does on the homepage. */}
+      <Nav scrolled={true} />
       {/* ===== HERO ===== */}
       <section className="fw-hero">
         {heroImg && (
@@ -397,6 +405,17 @@ export default function FrameworkPage({ data, heroImg }) {
                 <span className="fw-hero-stat-label">{s.label}</span>
               </div>
             ))}
+          </div>
+          {/* The one clear action on the page. Same button as the homepage
+              hero (hm-btn, from home/Home.css, which App.jsx loads site-wide). */}
+          <div className="fw-hero-actions">
+            <Link
+              className="hm-btn hm-btn--gold fw-hero-cta"
+              to="/plan-your-trip"
+              onClick={() => track('plan_click', { source: 'framework' })}
+            >
+              Plan a trip like this
+            </Link>
           </div>
         </div>
       </section>

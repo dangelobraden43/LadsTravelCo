@@ -4,6 +4,7 @@ import { Link, useLocation } from 'react-router-dom'
 import { Nav } from './App'
 import Footer from './Footer'
 import { track } from './utils/track'
+import { isLaunched } from './utils/launch.js'
 import './CheckoutPage.css'
 
 /* /checkout?buy=<lookup key>[&intake=<resume token>][&trip=<id>]
@@ -112,10 +113,13 @@ function Buy() {
       {phase === 'loading' && <h1 className="co-title">One moment.</h1>}
       {phase === 'off' && (
         <>
-          <h1 className="co-title">Payments are not open yet.</h1>
+          <h1 className="co-title">
+            {isLaunched() ? 'Checkout is not available right now.' : 'Payments are not open yet.'}
+          </h1>
           <p className="co-text">
-            We are setting this up. If a founder sent you here, reply to that email and we will sort
-            it out directly.
+            {isLaunched()
+              ? 'Nothing was charged. If a founder sent you here, reply to that email and we will sort it out directly.'
+              : 'We are setting this up. If a founder sent you here, reply to that email and we will sort it out directly.'}
           </p>
         </>
       )}
@@ -145,9 +149,16 @@ function Buy() {
             <span className="co-price-amount">{item.label}</span>
             {item.interval && <span className="co-price-interval">per {item.interval}</span>}
           </div>
+          {item.interval && (
+            <p className="co-text">
+              This membership renews every {item.interval}, on the date you buy it, until you
+              cancel. We write to you before it renews. To cancel, email{' '}
+              <a href="mailto:brady@ladstravel.com">brady@ladstravel.com</a>.
+            </p>
+          )}
           <form className="co-form" onSubmit={pay}>
             <label className="co-label" htmlFor="co-email">
-              Email for your receipt
+              {item.interval ? 'Email for your membership' : 'Email for your receipt'}
             </label>
             <input
               id="co-email"
@@ -155,6 +166,7 @@ function Buy() {
               type="email"
               inputMode="email"
               autoComplete="email"
+              required
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -166,6 +178,10 @@ function Buy() {
             <p className="co-fine">
               Payment is taken by Stripe on its own secure page. We never see your card details. You
               will come straight back here when it is done.
+            </p>
+            <p className="co-fine">
+              By paying you agree to the <Link to="/terms">terms</Link>. What can be refunded, and
+              when, is on the <Link to="/refunds">refund page</Link>.
             </p>
           </form>
         </>
@@ -205,11 +221,32 @@ function Success() {
           <h1 className="co-title">Thank you. Your payment went through.</h1>
           <p className="co-text">
             {order.product ? `${order.product}, ${order.label}.` : `${order.label}.`}
-            {order.email ? ` A confirmation is on its way to ${order.email}.` : ''}
+            {order.email ? ` Your order is under ${order.email}.` : ''}
           </p>
-          <p className="co-text">
-            A founder has been told and will be in touch with what you bought and anything we need
-            from you to finish it.
+          {order.hasRequest ? (
+            <p className="co-text">
+              We already have your trip request. A founder will write to you to set up the call.
+            </p>
+          ) : (
+            <>
+              <h2 className="co-next">Next: tell us about the trip</h2>
+              <p className="co-text">
+                Who is going, where, when and the budget. It takes a couple of minutes, and it is
+                what a founder reads before your call.
+                {order.email ? ' Use the same email so we can match it to your order.' : ''}
+              </p>
+              <Link
+                className="co-pay co-pay--link"
+                to="/plan-your-trip"
+                onClick={() => track('plan_click', { source: 'checkout_success' })}
+              >
+                Tell us about the trip
+              </Link>
+            </>
+          )}
+          <p className="co-fine">
+            Any question about your order:{' '}
+            <a href="mailto:brady@ladstravel.com">brady@ladstravel.com</a>
           </p>
         </>
       )}
@@ -217,8 +254,8 @@ function Success() {
         <>
           <h1 className="co-title">Thank you. Your payment is on its way.</h1>
           <p className="co-text">
-            Your bank is still confirming it, which can take a day or two. We will email you the
-            moment it clears.
+            Your bank is still confirming it, which can take a few days. Your order is recorded and
+            a founder will write to you once it clears.
           </p>
         </>
       )}
@@ -235,8 +272,9 @@ function Success() {
         <>
           <h1 className="co-title">We could not find that order.</h1>
           <p className="co-text">
-            If you have just paid, your confirmation email is the record. Reply to it with any
-            question.
+            If you have just paid, your payment is safe with Stripe. Write to{' '}
+            <a href="mailto:brady@ladstravel.com">brady@ladstravel.com</a> and a founder will find
+            it.
           </p>
         </>
       )}

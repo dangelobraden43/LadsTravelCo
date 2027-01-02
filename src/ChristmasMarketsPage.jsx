@@ -6,6 +6,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Nav } from './App'
 import Footer from './Footer'
 import { NEW_IMAGES, BATCH3_IMAGES } from './images-paths'
@@ -20,6 +21,7 @@ import {
   VALIDATED,
   CHECKED_ON,
 } from './data/christmasMarkets.js'
+import { todayISO } from './utils/deals.js'
 import './ChristmasMarketsPage.css'
 
 const PHOTOS = {
@@ -38,7 +40,30 @@ const PHOTOS = {
 }
 const LO = Date.parse('2026-11-01')
 const HI = Date.parse('2027-01-15')
+const LO_ISO = '2026-11-01'
+const HI_ISO = '2027-01-15'
 const XMAS = '2026-12-25'
+/* The finder opens on today, clamped to the season, for a week: on Dec 28 the
+ * old fixed Dec 2–9 default said 26 of 26 were open while 15 had closed. */
+const clampISO = (d) => (d < LO_ISO ? LO_ISO : d > HI_ISO ? HI_ISO : d)
+const plusDays = (iso, n) => {
+  const t = new Date(`${iso}T12:00:00`)
+  t.setDate(t.getDate() + n)
+  return t.toLocaleDateString('en-CA')
+}
+const defaultRange = (today = todayISO()) => {
+  const from = clampISO(today)
+  return { from, to: clampISO(plusDays(from, 7)) }
+}
+/* A market whose published closing date has passed is closed. The data carries
+ * no "annual" flag, so the wording names the day it ended, never a promise
+ * that it reopens. */
+const closedLabel = (m, today) =>
+  m.end && m.end < today
+    ? m.annual
+      ? 'Closed for the season; reopens next November'
+      : `Ended ${fmt(m.end)}`
+    : null
 const pct = (d) => Math.min(100, Math.max(0, ((Date.parse(d) - LO) / (HI - LO)) * 100))
 const fmt = (d) =>
   new Date(`${d}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })
@@ -115,18 +140,27 @@ function Lights() {
 }
 
 function Finder() {
-  const [from, setFrom] = useState('2026-12-02')
-  const [to, setTo] = useState('2026-12-09')
+  const [today] = useState(() => todayISO())
+  const [range] = useState(() => defaultRange(today))
+  const [from, setFrom] = useState(range.from)
+  const [to, setTo] = useState(range.to)
   const [filter, setFilter] = useState('all')
-  const [sel, setSel] = useState('rathausplatz')
   const ok = from && to && to >= from
   const test = FILTERS.find((f) => f[0] === filter)[2]
   const rows = MARKETS.filter(test)
   const isOpen = (m) => ok && m.end && m.start <= to && m.end >= from
   /* No published closing date: open on your dates is possible but unconfirmed. */
   const isMaybe = (m) => ok && !m.end && m.start <= to
+  const isClosed = (m) => Boolean(closedLabel(m, today))
+  /* Start on a market that is open on the default dates, not one that has closed. */
+  const [sel, setSel] = useState(
+    () =>
+      (MARKETS.find((mk) => mk.end && mk.start <= range.to && mk.end >= range.from) || MARKETS[0])
+        .id
+  )
   const openCount = rows.filter(isOpen).length
   const maybeCount = rows.filter(isMaybe).length
+  const closedCount = rows.filter(isClosed).length
   const m = byId[sel]
 
   return (
@@ -169,6 +203,7 @@ function Finder() {
               <>
                 <b>{openCount}</b> of {rows.length} open while you&rsquo;re there
                 {maybeCount > 0 && <small> · {maybeCount} not yet confirmed</small>}
+                {closedCount > 0 && <small> · {closedCount} already closed</small>}
               </>
             ) : (
               'Pick a leave date after you arrive'
@@ -209,19 +244,21 @@ function Finder() {
             {rows.map((mk) => {
               const open = isOpen(mk)
               const maybe = isMaybe(mk)
+              const closed = closedLabel(mk, today)
               const end = mk.end || mk.start
               const width = mk.end ? pct(end) - pct(mk.start) : 6
               return (
                 <button
                   key={mk.id}
                   type="button"
-                  className={`xm-row${open ? ' is-open' : ''}${maybe ? ' is-maybe' : ''}${sel === mk.id ? ' is-sel' : ''}`}
+                  className={`xm-row${open ? ' is-open' : ''}${maybe ? ' is-maybe' : ''}${closed ? ' is-closed' : ''}${sel === mk.id ? ' is-sel' : ''}`}
                   onClick={() => setSel(mk.id)}
-                  aria-label={`${mk.city}, ${mk.name}: ${fmt(mk.start)} to ${mk.end ? fmt(mk.end) : 'closing date not yet published'}${open ? ', open on your dates' : maybe ? ', may be open on your dates; closing date not yet published' : ''}`}
+                  aria-label={`${mk.city}, ${mk.name}: ${fmt(mk.start)} to ${mk.end ? fmt(mk.end) : 'closing date not yet published'}${closed ? `, ${closed.toLowerCase()}` : open ? ', open on your dates' : maybe ? ', may be open on your dates; closing date not yet published' : ''}`}
                 >
                   <span className="xm-name">
                     {mk.city}
                     <small>{mk.name}</small>
+                    {closed && <small className="xm-closed">{closed}</small>}
                   </span>
                   <span className="xm-track" aria-hidden="true">
                     <span
@@ -259,6 +296,7 @@ function Finder() {
           <div className="xm-detail" aria-live="polite">
             <span className="xm-when">
               {fmt(m.start)} – {m.end ? fmt(m.end) : 'closing date not yet published'}
+              {closedLabel(m, today) && <> · {closedLabel(m, today)}</>}
             </span>
             <h3>
               {m.city} · {m.name}
@@ -395,10 +433,10 @@ export default function ChristmasMarketsPage() {
       <Helmet>
         <title>European Christmas Markets 2026 · The Lads Travel Co.</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href="https://ladstravel.com/christmas-markets" />
+        <link rel="canonical" href={siteUrl('/christmas-markets')} />
         <meta property="og:title" content="European Christmas Markets 2026 · The Lads Travel Co." />
         <meta property="og:description" content={description} />
-        <meta property="og:url" content="https://ladstravel.com/christmas-markets" />
+        <meta property="og:url" content={siteUrl('/christmas-markets')} />
       </Helmet>
       <Nav scrolled={true} />
       <main className="xm-page">
@@ -527,7 +565,7 @@ export default function ChristmasMarketsPage() {
                 height="420"
               />
               <div>
-                <span className="xm-tag xm-tag-gold">Validated · we were there</span>
+                <span className="xm-tag xm-tag-gold">From our own trips</span>
                 <h2 className="xm-h3">{VALIDATED.title}</h2>
                 <blockquote>{VALIDATED.quote}</blockquote>
                 <Link className="xm-btn xm-btn-ghost" to={VALIDATED.href}>

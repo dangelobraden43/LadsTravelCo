@@ -20,6 +20,7 @@ export const NAV_ITEMS = [
   { label: 'Upcoming trips', to: '/2027' },
   { label: 'Destinations', to: '/global' },
   { label: 'Club', to: '/club' },
+  { label: 'Pricing', to: '/pricing' },
 ]
 
 export const GUIDE_ITEMS = [

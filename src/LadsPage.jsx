@@ -5,6 +5,7 @@ import LadsSection from './LadsSection'
 import './LadsSection.css'
 import Footer from './Footer'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { TOTAL_SPOTS } from './utils/siteStats.js'
 
 function useReveal(threshold = 0.15) {
@@ -53,8 +54,8 @@ export default function LadsPage() {
           name="description"
           content="Meet the founders of The Lads Travel Co. and how we plan trips: AI research, independent fact-checking and hands-on planning."
         />
-        <link rel="canonical" href="https://ladstravel.com/lads" />
-        <meta property="og:url" content="https://ladstravel.com/lads" />
+        <link rel="canonical" href={siteUrl('/lads')} />
+        <meta property="og:url" content={siteUrl('/lads')} />
       </Helmet>
       <Nav scrolled={true} />
       <div style={{ background: 'var(--bg)', minHeight: '100vh', paddingTop: 80 }}>

@@ -114,3 +114,22 @@
 .co-link:hover {
   text-decoration: underline;
 }
+
+/* After payment: the one thing we need next (Jan 2 2027). */
+.co-next {
+  margin: 28px 0 8px;
+  font-family: var(--editorial);
+  font-weight: 500;
+  font-size: 1.35rem;
+  color: var(--cream);
+}
+.co-pay--link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  margin: 8px 0 20px;
+}
+.co-fine a {
+  color: var(--gold);
+}

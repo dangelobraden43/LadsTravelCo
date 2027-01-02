@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { track } from '../utils/track.js'
-import { LAUNCH_LABEL } from '../utils/launch.js'
+import { LAUNCH_LABEL, isLaunched } from '../utils/launch.js'
 
 /* The hero. One headline, one plain description, two actions.
  *
@@ -67,7 +67,13 @@ export default function Hero({ onPlan }) {
           </Link>
         </div>
         <p className="hm-hero-fine">
-          Trip inquiries are open now. Frameworks go on sale {LAUNCH_LABEL}.
+          {isLaunched() ? (
+            <>
+              Trip inquiries are open. <Link to="/pricing">See plans and pricing.</Link>
+            </>
+          ) : (
+            `Trip inquiries are open now. Frameworks go on sale ${LAUNCH_LABEL}.`
+          )}
         </p>
       </div>
 

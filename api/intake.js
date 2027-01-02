@@ -3,14 +3,16 @@ import { hardLimits } from '../src/intake/limits.js'
 import { mintToken } from './_lib/token.js'
 import { checkSpam } from './_lib/spam.js'
 import { createStore } from './_lib/store.js'
-import { createMailer, confirmationText, founderText, FOUNDER_EMAIL } from './_lib/mail.js'
+import { createMailer, confirmationText, founderText, FOUNDER_EMAILS } from './_lib/mail.js'
+import { SITE_ORIGIN } from '../src/utils/site.js'
 
 const TOKEN = /^[0-9a-f]{32}$/
 /* Statuses the client may set. Anything else in Airtable was set by a founder and
  * is never overwritten from the site (Oct 6 review #6). 'New' is client-owned so
  * the full quiz can land on a row the quick request already opened (Dec 14 2026). */
 const CLIENT_STATUSES = ['Draft', 'New']
-const SITE = 'https://ladstravel.com'
+/* The www host, from the one place the site states its origin (the apex 307s). */
+const SITE = SITE_ORIGIN
 
 const datesLine = (d) =>
   d.dateMode === 'fixed'
@@ -116,7 +118,7 @@ export async function handleIntake(req, { store, env, now, fetchImpl, mailer }) 
     const [toTraveller] = await Promise.all([
       mail.send({ to: data.email, toName: data.name, subject: 'Your trip request is with us', text: confirmationText({ ...common, resumeUrl }) }),
       mail.send({
-        to: FOUNDER_EMAIL,
+        to: FOUNDER_EMAILS,
         subject: `New trip request: ${data.name}, ${destinationLine(data) || 'help choose'}`,
         text: founderText({ ...common, email: data.email, budget: fields.Budget, stage: fields.Stage, trip: data.tripName, airtableHint: `Resume: ${resumeUrl}` }),
         replyTo: data.email,

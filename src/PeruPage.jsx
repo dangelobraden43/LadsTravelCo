@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState, useCallback, lazy, Suspense } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Nav } from './App'
 import Footer from './Footer'
 import {
@@ -701,8 +702,14 @@ function RouteSection() {
       </Reveal>
 
       <Reveal variant="fade">
+        {/* PERU_SOURCE.label and .note are the data file's own provenance
+            record (EXIF tags, manifest dates, what the media does and does not
+            prove). They are never rendered; the reader gets the fact they
+            establish. Only `tripDates` is read off the record. */}
         <p className="peru-note">
-          Provenance: {PERU_SOURCE.label}. {PERU_SOURCE.note}
+          The day markers follow the founders&rsquo; own trip, {PERU_SOURCE.tripDates}: each one
+          sits where that day&rsquo;s photographs were taken, not where a name was looked up. The
+          saved places are from Brady&rsquo;s own list.
         </p>
       </Reveal>
     </section>
@@ -986,23 +993,18 @@ function TrekDay({ anchor, index, onLit }) {
 
         <h3 className="peru-day-name">{anchorName(anchor)}</h3>
 
-        <div className="peru-day-coord">
-          <span className="peru-day-coord-val">
-            {anchor.lat}, {anchor.lng}
-          </span>
-          <span className="peru-day-coord-src">
-            {anchor.coordSource}
-            {anchor.coordPrecision ? ` / ${anchor.coordPrecision}` : ''}
-          </span>
-        </div>
-
-        {anchor.note && <p className="peru-day-note">{anchor.note}</p>}
+        {/* PROVENANCE IS NOT COPY. Until Dec 28 2026 this card printed the
+            anchor's raw coordinate, its `coordSource` / `coordPrecision`
+            ("EXIF GPS / 2dp, day-cluster"), its `note` (engineering working
+            notes: "FLAG 2 ... Needs Brady", "Globe.jsx already carries a
+            comingSoon pin") and the manifest's own heading under a
+            "MANIFEST HEADING" label. All of it is how WE know the pin is
+            right; none of it is something a traveller reads. The data keeps
+            every field; the page renders the day, the name, the date and the
+            media count. `tools/tests/peru-provenance.test.mjs` fails if any
+            of those keys is rendered again. */}
 
         <div className="peru-day-foot">
-          <span className="peru-day-manifest">
-            <span className="peru-day-manifest-label">MANIFEST HEADING</span>
-            {anchor.manifestLabel}
-          </span>
           <span className="peru-day-media">
             {anchor.photos} photos / {anchor.videos} clips
           </span>
@@ -1313,11 +1315,14 @@ function Places() {
       ))}
 
       <Reveal variant="fade">
+        {/* PERU_SAVED_SOURCE's owner, read date and note are our paperwork
+            about the list (who owns it, when it was read, how the visited
+            split was ruled). None of that is rendered. */}
         <p className="peru-note">
-          Source: {PERU_SAVED_SOURCE.label}, owned by {PERU_SAVED_SOURCE.owner}, read{' '}
-          {PERU_SAVED_SOURCE.capturedAt}. Every coordinate was read off Google&rsquo;s own record
-          for a place Brady had already saved. No name was ever typed into a search box and the
-          first result accepted.
+          Every place above is from Brady&rsquo;s own saved list from the trip,{' '}
+          {PERU_SAVED_SOURCE.tripDates}. Every coordinate was read off Google&rsquo;s own record for
+          a place he had already saved. No name was ever typed into a search box and the first
+          result accepted.
         </p>
       </Reveal>
     </section>
@@ -1447,10 +1452,10 @@ export default function PeruPage() {
             and a founder says it ships. */}
         {/* noindex lifted Sept 8 2026: Brady ruled the page public. The
             honesty lives in the data and the sourcing, not in hiding it. */}
-        <link rel="canonical" href="https://ladstravel.com/peru" />
+        <link rel="canonical" href={siteUrl('/peru')} />
         <meta property="og:title" content="Peru · The Lads Travel Co." />
         <meta property="og:description" content={description} />
-        <meta property="og:url" content="https://ladstravel.com/peru" />
+        <meta property="og:url" content={siteUrl('/peru')} />
         <meta property="og:type" content="website" />
       </Helmet>
 

@@ -11,6 +11,7 @@
 import React, { useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Nav } from './App'
 import Footer from './Footer'
 import { visibleEvents, todayISO } from './utils/events'
@@ -103,7 +104,7 @@ export default function Schedule2027Page() {
       <Helmet>
         <title>The 2027 travel schedule | The Lads Travel Co.</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href="https://ladstravel.com/2027" />
+        <link rel="canonical" href={siteUrl('/2027')} />
       </Helmet>
       <Nav scrolled={true} />
       <main className="bucket-page sc-page">

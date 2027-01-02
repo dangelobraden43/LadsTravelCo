@@ -29,9 +29,15 @@
   inset: 0;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0%, var(--fw-bg) 100%);
 }
+/* The site nav is fixed at the top of the page (Dec 28 2026), so the back
+   link, the sticky section pills and anything else pinned to the top sit
+   below its height. One variable, measured against .nav--scrolled. */
+.fw-page {
+  --site-nav-h: 64px;
+}
 .fw-hero-back {
   position: absolute;
-  top: 24px;
+  top: calc(var(--site-nav-h) + 16px);
   left: 32px;
   z-index: 10;
   font-family: var(--mono);
@@ -54,6 +60,12 @@
   margin: 0 auto;
   padding: 0 32px 80px;
   width: 100%;
+}
+.fw-hero-actions {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .fw-hero-badge {
   display: inline-block;
@@ -117,7 +129,7 @@
 /* ===== STICKY NAV ===== */
 .fw-nav {
   position: sticky;
-  top: 0;
+  top: var(--site-nav-h);
   z-index: 50;
   background: var(--fw-bg);
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -796,8 +808,11 @@
     padding: 60px 24px;
   }
   .fw-hero-back {
-    top: 16px;
+    top: calc(var(--site-nav-h) + 12px);
     left: 20px;
+  }
+  .fw-hero-actions .hm-btn {
+    flex: 1 1 100%;
   }
 }
 @media (max-width: 480px) {
@@ -1113,4 +1128,13 @@
   .fw-fi-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Fare source links: 44px tap targets on phones (QA sweep, Dec 28 2026). */
+.fw-fi-sources a {
+  display: inline-block;
+  padding: 10px 4px;
+  margin: -10px 0;
+  min-height: 44px;
+  line-height: 24px;
 }

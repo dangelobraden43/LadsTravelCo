@@ -10,12 +10,20 @@ import { handleCompanion } from '../../api/companion.js'
 import { handleCheckout } from '../../api/checkout.js'
 import { fakeStripe } from './fake-stripe.mjs'
 
-/* /api/checkout against a fake Stripe holding two made-up test items, so the
- * /checkout page can be clicked through locally. Test fixtures, never prices. */
+/* /api/checkout against a fake Stripe holding made-up test items, so /checkout,
+ * /pricing and /club can be clicked through locally. The six lookup keys match
+ * the real dashboard; every amount below is a FIXTURE for the local server and
+ * has nothing to do with the real price, which lives only in Stripe. */
 const stripe = fakeStripe({
   prices: [
     { lookup_key: 'test-item', unit_amount: 1234, name: 'Test item (local only)', description: 'A fixture for the local dev server.' },
     { lookup_key: 'test-plan', unit_amount: 5678, name: 'Test plan (local only)', recurring: { interval: 'year' } },
+    { lookup_key: 'plan-weekend', unit_amount: 1111, name: 'Custom trip plan: Weekend (fixture)', description: 'Local fixture, not a price.' },
+    { lookup_key: 'plan-week', unit_amount: 2222, name: 'Custom trip plan: Week (fixture)', description: 'Local fixture, not a price.' },
+    { lookup_key: 'plan-two-weeks', unit_amount: 3333, name: 'Custom trip plan: Two weeks (fixture)', description: 'Local fixture, not a price.' },
+    { lookup_key: 'plan-longer', unit_amount: 4444, name: 'Custom trip plan: Longer (fixture)', description: 'Local fixture, not a price.' },
+    { lookup_key: 'club-three-trips', unit_amount: 5555, name: 'Lads Travel Club: three trips (fixture)', recurring: { interval: 'year' } },
+    { lookup_key: 'club-six-trips', unit_amount: 6666, name: 'Lads Travel Club: six trips (fixture)', recurring: { interval: 'year' } },
   ],
 })
 

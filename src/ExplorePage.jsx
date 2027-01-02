@@ -4,6 +4,7 @@ import { Nav } from './App'
 import PhotoStrip from './PhotoStrip'
 import Footer from './Footer'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { IMAGES, NEW_IMAGES, BATCH3_IMAGES, HERO_IMAGES, HEIC_HERO_IMAGES } from './images-paths'
 import { gsap } from './utils/animations'
 import CloudImage from './CloudImage'
@@ -240,8 +241,8 @@ export default function ExplorePage() {
           name="description"
           content="Every destination we have a framework for, on one globe and one list. Places we have been are marked; so are researched ones. Pick a place and tell us about your group."
         />
-        <link rel="canonical" href="https://ladstravel.com/global" />
-        <meta property="og:url" content="https://ladstravel.com/global" />
+        <link rel="canonical" href={siteUrl('/global')} />
+        <meta property="og:url" content={siteUrl('/global')} />
       </Helmet>
       <Nav scrolled={true} />
       <div style={{ background: '#141210', minHeight: '100vh' }}>
@@ -259,7 +260,7 @@ export default function ExplorePage() {
         >
           <img
             src={IMAGES.montserrat}
-            alt=""
+            alt="The serrated peaks of Montserrat above Catalonia"
             loading="eager"
             style={{
               position: 'absolute',

@@ -7,6 +7,32 @@ export default [
   js.configs.recommended,
   prettier,
   {
+    /* Vercel functions and the node tooling: plain modules with node globals and
+     * no React. Kept apart from the src/ block so the hooks rules never apply. */
+    files: ['api/**/*.js', 'tools/**/*.mjs'],
+    languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
+      globals: {
+        console: 'readonly',
+        process: 'readonly',
+        Buffer: 'readonly',
+        fetch: 'readonly',
+        URL: 'readonly',
+        URLSearchParams: 'readonly',
+        setTimeout: 'readonly',
+        clearTimeout: 'readonly',
+        setInterval: 'readonly',
+        clearInterval: 'readonly',
+        performance: 'readonly',
+        Intl: 'readonly',
+      },
+    },
+    rules: {
+      'no-unused-vars': 'warn',
+    },
+  },
+  {
     files: ['src/**/*.{js,jsx}'],
     plugins: {
       react,

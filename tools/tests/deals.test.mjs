@@ -5,10 +5,15 @@ import assert from 'node:assert/strict'
 import {
   saleStatus,
   currentSales,
+  patternSales,
+  editionSales,
+  seasonOver,
   coversTrip,
   blackoutHits,
   missesSpringBreak,
   heroState,
+  heroCopy,
+  lastOpenDate,
   shiftYears,
 } from '../../src/utils/deals.js'
 import { EDITION, SALES } from '../../src/data/holidayDeals.js'
@@ -50,6 +55,15 @@ test('outside sale week an older check does not hide it', () => {
   const early = { ...sale, bookStart: null, bookBy: '2026-12-15', checkedOn: '2026-10-01' }
   assert.equal(saleStatus(early, ed, '2026-11-10'), 'live')
 })
+test('no published end date: live inside the watch window, "end not published" after it', () => {
+  const open = { ...sale, bookBy: null, checkedOn: '2026-12-01' }
+  assert.equal(saleStatus(open, ed, '2026-11-28'), 'live')
+  assert.equal(saleStatus(open, ed, '2026-12-05'), 'live')
+  assert.equal(saleStatus(open, ed, '2026-12-06'), 'end-unpublished')
+  assert.deepEqual(currentSales([open], ed, '2026-12-06'), [])
+  assert.equal(seasonOver(ed, '2026-12-05'), false)
+  assert.equal(seasonOver(ed, '2026-12-06'), true)
+})
 test('a trip inside the window with no blackout is covered', () => {
   assert.equal(coversTrip(sale, '2027-01-20', '2027-01-27'), true)
 })
@@ -73,6 +87,72 @@ test('hero: countdown before, week during, tail after Travel Tuesday, over at th
   assert.equal(heroState(ed, [], '2026-12-03').state, 'tail')
   assert.equal(heroState(ed, [{ ...sale, bookBy: '2026-12-15' }], '2026-12-10').state, 'tail')
   assert.equal(heroState(ed, [], '2026-12-10').state, 'over')
+})
+test('hero: a sale with no end date cannot hold the page in the tail past the watch window', () => {
+  const open = { ...sale, bookBy: null }
+  assert.equal(heroState(ed, [open], '2026-12-04').state, 'tail')
+  assert.equal(heroState(ed, [open], '2026-12-06').state, 'over')
+})
+test('the tail says how long the open sales run, from their own book-by dates', () => {
+  const a = { ...sale, bookBy: '2026-12-10' }
+  const b = { ...sale, bookBy: '2026-12-15' }
+  const c = { ...sale, bookBy: null }
+  assert.equal(lastOpenDate([a, b, c], ed, '2026-12-03'), '2026-12-15')
+  assert.equal(lastOpenDate([c], ed, '2026-12-03'), null)
+  assert.equal(heroState(ed, [a, b], '2026-12-08').until, '2026-12-15')
+})
+test('the pattern is last year before the season and this year’s record after it', () => {
+  const last = { ...sale, year: 2025 }
+  const before = patternSales([sale, last], ed, '2026-11-01')
+  assert.deepEqual(
+    before.map((p) => [p.sale.year, p.shift]),
+    [[2025, -1]]
+  )
+  const after = patternSales([sale, last], ed, '2027-01-20')
+  assert.deepEqual(
+    after.map((p) => [p.sale.year, p.shift]).sort(),
+    [
+      [2025, -1],
+      [2026, 0],
+    ]
+  )
+  assert.deepEqual(editionSales([sale, last], ed), [sale])
+})
+
+/* The real data, on three injected clocks. */
+test('REAL DATA, Nov 25 2026: before the sales, counting down, nothing open', () => {
+  const copy = heroCopy(EDITION, SALES, '2026-11-25')
+  assert.equal(copy.state, 'before')
+  assert.match(copy.title, /coming/)
+  assert.match(copy.now, /next 2 days/)
+  assert.equal(seasonOver(EDITION, '2026-11-25'), false)
+})
+test('REAL DATA, Dec 28 2026: the season is over, the hero says so, no 2026 sale is live', () => {
+  const today = '2026-12-28'
+  assert.equal(seasonOver(EDITION, today), true)
+  const copy = heroCopy(EDITION, SALES, today)
+  assert.equal(copy.state, 'over')
+  assert.doesNotMatch(copy.title, /coming/i)
+  assert.doesNotMatch(copy.now, /mid-December|coming/i)
+  assert.match(copy.title, /over for 2026/)
+  assert.deepEqual(currentSales(SALES, EDITION, today), [])
+  for (const s of editionSales(SALES, EDITION)) {
+    const st = saleStatus(s, EDITION, today)
+    assert.ok(['expired', 'end-unpublished'].includes(st), `${s.id} reads ${st} on Dec 28`)
+    if (!s.bookBy) assert.equal(st, 'end-unpublished', `${s.id} has no bookBy`)
+  }
+})
+test('REAL DATA, Jan 20 2027: between seasons, no live 2026 sale, both years in the pattern', () => {
+  const today = '2027-01-20'
+  const copy = heroCopy(EDITION, SALES, today)
+  assert.equal(copy.state, 'over')
+  assert.deepEqual(currentSales(SALES, EDITION, today), [])
+  const years = new Set(patternSales(SALES, EDITION, today).map((p) => p.sale.year))
+  assert.deepEqual([...years].sort(), [2025, 2026])
+})
+test('REAL DATA: the hero never types a year; it reads the edition', () => {
+  const copy = heroCopy({ ...EDITION, year: 2031, watchUntil: '2031-12-15' }, [], '2032-01-20')
+  assert.match(copy.title, /2031/)
 })
 
 test('the data: every sale has a source, a check date and a region', () => {

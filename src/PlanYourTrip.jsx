@@ -7,6 +7,7 @@
 import { useEffect, useReducer, useRef, useState } from 'react'
 import { useParams, useSearchParams, Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import './PlanYourTrip.css'
 import { emptyIntake, validateIntake } from './intake/schema.js'
 import { reduceIntake, serializeDraft, parseDraft } from './intake/draft.js'
@@ -553,7 +554,7 @@ export default function PlanYourTrip({ companion = false }) {
           content="Tell us about your trip and we research it for you: where to go, when, where to stay and what to book, checked and sourced."
         />
         {!INTAKE_LIVE && <meta name="robots" content="noindex, nofollow" />}
-        {!companion && <link rel="canonical" href="https://ladstravel.com/plan-your-trip" />}
+        {!companion && <link rel="canonical" href={siteUrl('/plan-your-trip')} />}
       </Helmet>
       <div className="pyt-page">
         {companion ? <CompanionFlow invite={invite} /> : <Organiser />}

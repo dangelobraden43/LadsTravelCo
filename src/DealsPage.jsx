@@ -6,16 +6,21 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Nav } from './App'
 import Footer from './Footer'
 import {
   todayISO,
   saleStatus,
+  isPastStatus,
   currentSales,
   lastYearSales,
+  editionSales,
+  patternSales,
+  seasonOver,
   coversTrip,
   blackoutHits,
-  heroState,
+  heroCopy,
   shiftYears,
 } from './utils/deals.js'
 import {
@@ -61,25 +66,21 @@ function Sources({ list }) {
 }
 
 function Hero({ today }) {
-  const hs = heroState(EDITION, SALES, today)
+  /* Every word here is chosen by the dates in the data (src/utils/deals.js heroCopy). */
+  const copy = heroCopy(EDITION, SALES, today)
   const { blackFriday, cyberMonday, travelTuesday } = EDITION.dates
-  const now = {
-    before: `Nothing worth buying is on sale yet. Use the next ${hs.daysToGo} days to look up what your trip costs today, so you’ll know a real deal when you see one.`,
-    week: 'The sales are on. Check the travel dates and blackouts before you look at the percentage.',
-    tail: 'The big days are over, but a few sales run into mid-December. The ones still open are at the top of the list below.',
-    over: 'This year’s sales are over. The next big round is the first week of January.',
-  }[hs.state]
   return (
-    <header className="dl-hero">
+    <header className="dl-hero" data-state={copy.state}>
       <div className="dl-wrap">
         <p className="dl-eyebrow">Holiday travel sales {EDITION.year}</p>
         <h1>
-          The travel sales are coming. <em>Here’s how to use them.</em>
+          {copy.title} <em>{copy.titleEm}</em>
         </h1>
-        <p className="dl-lede">
-          When they run, whether they’ll cover the trip you want, and what to check before you pay.
-        </p>
-        <ol className="dl-dates" aria-label={`${EDITION.year} sale dates`}>
+        <p className="dl-lede">{copy.lede}</p>
+        <ol
+          className="dl-dates"
+          aria-label={`${EDITION.year} sale dates${copy.state === 'over' ? ', now past' : ''}`}
+        >
           <li>
             <b>{fmt(blackFriday)}</b>Black Friday
           </li>
@@ -92,7 +93,7 @@ function Hero({ today }) {
         </ol>
         <div className="dl-now" role="status">
           <span>Right now</span>
-          <p>{now}</p>
+          <p>{copy.now}</p>
         </div>
       </div>
     </header>
@@ -206,22 +207,39 @@ function Checker({ today }) {
   const [region, setRegion] = useState('us')
   const dated = (s) => s.travelStart && s.travelEnd
   const current = currentSales(SALES, EDITION, today).filter(dated)
-  const usingLastYear = current.length === 0
-  const pool = (usingLastYear ? lastYearSales(SALES, EDITION).filter(dated) : current).filter(
-    (s) => region === 'all' || s.region === region
-  )
+  const over = seasonOver(EDITION, today)
+  /* No open sale with a window: test the trip against the pattern instead,
+   * each sale's window moved by the years between its season and this one. */
+  const usingPattern = current.length === 0
+  const pool = (
+    usingPattern
+      ? patternSales(SALES, EDITION, today).filter(({ sale }) => dated(sale))
+      : current.map((s) => ({ sale: s, shift: 0 }))
+  ).filter(({ sale }) => region === 'all' || sale.region === region)
+  const years = new Set(pool.map(({ sale }) => sale.year))
   const valid = from && to && from <= to
-  const back = (d) => (usingLastYear ? shiftYears(d, -1) : d)
   const rows = valid
     ? pool
-        .map((s) => ({
-          s,
-          ok: coversTrip(s, back(from), back(to)),
-          hits: blackoutHits(s, back(from), back(to)),
-        }))
-        .sort((a, b) => Number(b.ok) - Number(a.ok) || a.s.brand.localeCompare(b.s.brand))
+        .map(({ sale: s, shift }) => {
+          const f = shift ? shiftYears(from, shift) : from
+          const t = shift ? shiftYears(to, shift) : to
+          return { s, ok: coversTrip(s, f, t), hits: blackoutHits(s, f, t) }
+        })
+        .sort(
+          (a, b) =>
+            Number(b.ok) - Number(a.ok) || a.s.brand.localeCompare(b.s.brand) || b.s.year - a.s.year
+        )
     : []
   const yes = rows.filter((r) => r.ok).length
+  /* True only before this season's sales exist; once they have run it is a record. */
+  const notYetAnnounced = usingPattern && !over && editionSales(SALES, EDITION).length === 0
+  const patternNote = !usingPattern
+    ? ''
+    : notYetAnnounced
+      ? ' This year’s haven’t been announced, so put in your dates and see which of last year’s sales would have covered the same week.'
+      : over
+        ? ` The ${EDITION.year} sales have ended, so put in your dates and see which of them, and last year’s, would have covered the same week.`
+        : ' None of this year’s open sales publishes a travel window yet, so put in your dates and see which of last year’s sales would have covered the same week.'
 
   return (
     <section id="check" className="dl-section dl-check">
@@ -229,8 +247,7 @@ function Checker({ today }) {
         <h2 className="dl-h2">Would a sale cover your dates?</h2>
         <p className="dl-sub">
           Each sale only covers trips inside its own dates.
-          {usingLastYear &&
-            ' This year’s haven’t been announced, so put in your dates and see which of last year’s sales would have covered the same week.'}
+          {patternNote}
         </p>
         <div className="dl-controls">
           <label>
@@ -262,11 +279,11 @@ function Checker({ today }) {
         ) : (
           <>
             <p className="dl-answer" aria-live="polite">
-              {usingLastYear && 'Last year, '}
+              {usingPattern && (years.size > 1 ? 'In past seasons, ' : 'Last year, ')}
               <b>
                 {yes} of {rows.length}
               </b>{' '}
-              {usingLastYear ? 'sales would have covered' : 'sales cover'} {fmt(from)} to {fmt(to)}.
+              {usingPattern ? 'sales would have covered' : 'sales cover'} {fmt(from)} to {fmt(to)}.
             </p>
             <ul className="dl-results">
               {rows.map(({ s, ok, hits }) => (
@@ -274,7 +291,10 @@ function Checker({ today }) {
                   <span className="dl-mark" aria-hidden="true">
                     {ok ? '✓' : '✕'}
                   </span>
-                  <span className="dl-r-brand">{s.brand}</span>
+                  <span className="dl-r-brand">
+                    {s.brand}
+                    {years.size > 1 && <small> {s.year}</small>}
+                  </span>
                   <span className="dl-r-why">
                     {ok
                       ? s.summary
@@ -300,18 +320,24 @@ function SaleRow({ sale, today }) {
       : sale.travelEnd
         ? `Until ${fmt(sale.travelEnd)}`
         : null
-  const booking =
-    status === 'last-year'
+  const past = isPastStatus(status)
+  /* A sale that has run reads as a record ("ran … to …"); one with no published
+   * end date says so rather than pretending to a date. */
+  const booking = past
+    ? sale.bookBy
       ? sale.bookStart
         ? `${fmt(sale.bookStart)} to ${fmt(sale.bookBy)}`
         : `Until ${fmt(sale.bookBy)}`
-      : sale.bookStart && status === 'announced'
-        ? `Opens ${fmt(sale.bookStart)}`
-        : sale.bookBy
-          ? `Ends ${fmt(sale.bookBy)}`
-          : 'On now, no end date given'
+      : sale.bookStart
+        ? `From ${fmt(sale.bookStart)}; no end date published`
+        : 'No dates published'
+    : sale.bookStart && status === 'announced'
+      ? `Opens ${fmt(sale.bookStart)}`
+      : sale.bookBy
+        ? `Ends ${fmt(sale.bookBy)}`
+        : 'On now, no end date given'
   return (
-    <li className="dl-row">
+    <li className="dl-row" data-status={status}>
       <details>
         <summary>
           <span className="dl-row-brand">{sale.brand}</span>
@@ -324,7 +350,7 @@ function SaleRow({ sale, today }) {
               </span>
             )}
             <span>
-              <i>{status === 'last-year' ? 'Sale ran' : 'Booking'}</i>
+              <i>{past ? 'Sale ran' : 'Booking'}</i>
               {booking}
             </span>
           </span>
@@ -337,6 +363,13 @@ function SaleRow({ sale, today }) {
             {sale.blackouts?.length > 0 && (
               <li>Blacked out: {sale.blackouts.map(blackoutText).join(', ')}.</li>
             )}
+            {status === 'end-unpublished' && (
+              <li>
+                The brand did not publish an end date. We stopped listing this sale as open when the
+                season’s watch window closed on {fmtLong(EDITION.watchUntil)}; it may have ended
+                earlier.
+              </li>
+            )}
           </ul>
           <a href={sale.src} target="_blank" rel="noopener noreferrer">
             Source: {host(sale.src)}
@@ -347,13 +380,34 @@ function SaleRow({ sale, today }) {
   )
 }
 
+function Grouped({ sales, today }) {
+  return GROUPS.map(([g, label]) => {
+    const rows = sales.filter((s) => s.group === g)
+    if (!rows.length) return null
+    return (
+      <div key={g} className="dl-group">
+        <h4>{label}</h4>
+        <ul className="dl-rows">
+          {rows.map((s) => (
+            <SaleRow key={s.id} sale={s} today={today} />
+          ))}
+        </ul>
+      </div>
+    )
+  })
+}
+
 function SalesList({ today }) {
   const current = currentSales(SALES, EDITION, today)
-  const past = lastYearSales(SALES, EDITION)
+  const over = seasonOver(EDITION, today)
+  const lastYear = lastYearSales(SALES, EDITION)
+  const lastYearLabel = lastYear.length ? Math.max(...lastYear.map((s) => s.year)) : null
   return (
     <section id="sales" className="dl-section">
       <div className="dl-wrap">
-        <h2 className="dl-h2">The sales to watch</h2>
+        <h2 className="dl-h2">
+          {over ? 'What ran, and what to expect next' : 'The sales to watch'}
+        </h2>
         {current.length > 0 && (
           <>
             <h3 className="dl-h3">Announced for {EDITION.year}</h3>
@@ -364,25 +418,24 @@ function SalesList({ today }) {
             </ul>
           </>
         )}
-        <h3 className="dl-h3">What ran last year</h3>
-        <p className="dl-sub">
-          Most brands repeat the same kind of sale each year, so last year’s is the best guide to
-          what’s coming. Tap any line for the fine print.
-        </p>
-        {GROUPS.map(([g, label]) => {
-          const rows = past.filter((s) => s.group === g)
-          if (!rows.length) return null
-          return (
-            <div key={g} className="dl-group">
-              <h4>{label}</h4>
-              <ul className="dl-rows">
-                {rows.map((s) => (
-                  <SaleRow key={s.id} sale={s} today={today} />
-                ))}
-              </ul>
-            </div>
-          )
-        })}
+        {over && (
+          <>
+            <h3 className="dl-h3">What ran in {EDITION.year}</h3>
+            <p className="dl-sub">
+              Every sale below has ended. Most brands repeat the same kind of sale each year, so
+              this is the best guide to the next round. Tap any line for the fine print.
+            </p>
+            <Grouped sales={editionSales(SALES, EDITION)} today={today} />
+          </>
+        )}
+        <h3 className="dl-h3">{over ? `What ran in ${lastYearLabel}` : 'What ran last year'}</h3>
+        {!over && (
+          <p className="dl-sub">
+            Most brands repeat the same kind of sale each year, so last year’s is the best guide to
+            what’s coming. Tap any line for the fine print.
+          </p>
+        )}
+        <Grouped sales={lastYear} today={today} />
       </div>
     </section>
   )
@@ -390,16 +443,18 @@ function SalesList({ today }) {
 
 export default function DealsPage() {
   const today = useMemo(() => todayISO(), [])
-  const description = `When the ${EDITION.year} Black Friday, Cyber Monday and Travel Tuesday travel sales run, whether they cover your trip, and five things to check before you pay.`
+  const description = seasonOver(EDITION, today)
+    ? `What the ${EDITION.year} Black Friday, Cyber Monday and Travel Tuesday travel sales covered, what to expect from the next round, and five things to check before you pay.`
+    : `When the ${EDITION.year} Black Friday, Cyber Monday and Travel Tuesday travel sales run, whether they cover your trip, and five things to check before you pay.`
   return (
     <>
       <Helmet>
         <title>{`${EDITION.name} · The Lads Travel Co.`}</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href="https://ladstravel.com/deals" />
+        <link rel="canonical" href={siteUrl('/deals')} />
         <meta property="og:title" content={`${EDITION.name} · The Lads Travel Co.`} />
         <meta property="og:description" content={description} />
-        <meta property="og:url" content="https://ladstravel.com/deals" />
+        <meta property="og:url" content={siteUrl('/deals')} />
       </Helmet>
       <Nav scrolled={true} />
       <main className="dl-page">
@@ -432,9 +487,10 @@ export default function DealsPage() {
           <div className="dl-wrap">
             <p>
               No brand pays to be on this page, and none of these links earn us anything. Every fact
-              was checked against the brand’s own page or a named source: this year’s sales on{' '}
-              {fmtLong(LIVE_CHECKED_ON)}, last year’s on {fmtLong(CHECKED_ON)}. Sales drop off this
-              page when they end.
+              was checked against the brand’s own page or a named source: the {EDITION.year} sales
+              on {fmtLong(LIVE_CHECKED_ON)}, the year before on {fmtLong(CHECKED_ON)}. A sale leaves
+              the open list when its published end date passes, or, when the brand printed none,
+              when the season’s watch window closes on {fmtLong(EDITION.watchUntil)}.
             </p>
           </div>
         </section>

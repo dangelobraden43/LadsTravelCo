@@ -11,6 +11,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Helmet } from 'react-helmet-async'
+import { siteUrl } from './utils/site.js'
 import { Nav } from './App'
 import Footer from './Footer'
 import { IMAGES, BATCH3_IMAGES, NEW_IMAGES } from './images-paths'
@@ -127,7 +128,7 @@ export default function BucketListPage() {
       <Helmet>
         <title>Bucket List: the trips you build a year around | The Lads Travel Co.</title>
         <meta name="description" content={description} />
-        <link rel="canonical" href="https://ladstravel.com/bucket-list" />
+        <link rel="canonical" href={siteUrl('/bucket-list')} />
       </Helmet>
 
       <Nav scrolled={true} />
@@ -160,7 +161,7 @@ export default function BucketListPage() {
               <Reveal key={ev.id} delay={i * 90}>
                 <article className="event-card">
                   <div className="event-card-img-wrap">
-                    <img src={ev.img} alt="" className="event-card-img" loading="lazy" />
+                    <img src={ev.img} alt={ev.name} className="event-card-img" loading="lazy" />
                     <div className="event-card-tint" />
                     {eventStatus(ev, today) === 'now' ? (
                       <span className="event-pill event-pill--now">HAPPENING NOW</span>

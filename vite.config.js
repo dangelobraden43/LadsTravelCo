@@ -5,6 +5,7 @@ import viteCompression from 'vite-plugin-compression';
 import sitemap from 'vite-plugin-sitemap';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { SITE_ORIGIN } from './src/utils/site.js';
 
 /* BUILD-TIME CANONICAL STATS.
  *
@@ -130,14 +131,21 @@ export default defineConfig({
     viteCompression({ algorithm: 'gzip', threshold: 1024 }),
     viteCompression({ algorithm: 'brotliCompress', threshold: 1024 }),
     sitemap({
-      hostname: 'https://ladstravel.com',
+      hostname: SITE_ORIGIN,
+      // public/404.html is Vercel's not-found page, not a page to index.
+      exclude: ['/404'],
+      // The plugin adds '/' itself; listing it here shipped the homepage twice
+      // in every sitemap until Dec 28 2026.
       dynamicRoutes: [
-        '/',
         '/global', '/outdoors', '/bucket-list', '/local', '/2027',
         '/dublin', '/rome', '/spain', '/australia', '/iceland', '/prague', '/vienna',
         '/munich', '/michigan',
         '/peru',
         '/club',
+        '/pricing',
+        '/privacy',
+        '/terms',
+        '/refunds',
         '/plan-your-trip',
         '/christmas-markets',
         '/deals',
@@ -156,6 +164,10 @@ export default defineConfig({
         '/michigan': 0.7,
         '/peru': 0.9,
         '/club': 0.8,
+        '/pricing': 0.9,
+        '/privacy': 0.3,
+        '/terms': 0.3,
+        '/refunds': 0.3,
         '/plan-your-trip': 0.9,
         '/christmas-markets': 0.8,
         '/deals': 0.8,

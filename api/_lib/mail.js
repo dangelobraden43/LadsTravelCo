@@ -4,19 +4,29 @@
  * logged no-op, so the quiz works the same before and after the account exists.
  * Nothing here is ever a reason to fail an intake: a lost email is a nuisance, a
  * lost request is a lost customer. */
+import { SITE_ORIGIN } from '../../src/utils/site.js'
 
 const ENDPOINT = 'https://api.mailersend.com/v1/email'
-export const FOUNDER_EMAIL = 'brady@ladstravel.com'
+/* Every founder alert goes to Brady's mailbox (his call, Jan 2 2027). The first
+ * address is also the default sender and reply-to: it is the mailbox a traveller writes back
+ * to, and it must be on the domain MailerSend has verified. */
+export const FOUNDER_EMAILS = ['brady@ladstravel.com']
+export const FOUNDER_EMAIL = FOUNDER_EMAILS[0]
 const FROM_NAME = 'The Lads Travel Co.'
+
+const recipients = (to) => (Array.isArray(to) ? to : [to]).filter(Boolean)
 
 export function createMailer(env, fetchImpl = fetch) {
   const key = env.MAILERSEND_API_KEY
   const from = env.MAIL_FROM || FOUNDER_EMAIL
   const live = Boolean(key)
 
+  /* `to` is one address or an array of them; `toName` applies only to a single
+   * recipient. */
   async function send({ to, toName, subject, text, replyTo }) {
+    const list = recipients(to)
     if (!live) {
-      console.log(`[mail] skipped (no MAILERSEND_API_KEY): "${subject}" -> ${to}`)
+      console.log(`[mail] skipped (no MAILERSEND_API_KEY): "${subject}" -> ${list.join(', ')}`)
       return { sent: false, skipped: true }
     }
     try {
@@ -25,7 +35,7 @@ export function createMailer(env, fetchImpl = fetch) {
         headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
         body: JSON.stringify({
           from: { email: from, name: FROM_NAME },
-          to: [{ email: to, name: toName || undefined }],
+          to: list.map((email) => ({ email, name: list.length === 1 ? toName || undefined : undefined })),
           reply_to: { email: replyTo || FOUNDER_EMAIL, name: 'Brady at The Lads Travel Co.' },
           subject,
           text,
@@ -70,7 +80,7 @@ export function confirmationText({ name, destination, dates, party, resumeUrl })
     '',
     'Brady and Dawson',
     'The Lads Travel Co.',
-    'https://ladstravel.com',
+    SITE_ORIGIN,
   ]
   return lines.join('\n')
 }
@@ -105,7 +115,7 @@ export function orderText({ name, product, label }) {
     '',
     'Brady and Dawson',
     'The Lads Travel Co.',
-    'https://ladstravel.com',
+    SITE_ORIGIN,
   ].join('\n')
 }
 
@@ -115,7 +125,7 @@ export function orderFounderText({ Name, Email, Product, Key, label, Intake, Tri
     '',
     `Bought:   ${Product || Key}`,
     `Paid:     ${label}`,
-    Intake ? `Request:  https://ladstravel.com/plan-your-trip?resume=${Intake}` : 'Request:  none linked',
+    Intake ? `Request:  ${SITE_ORIGIN}/plan-your-trip?resume=${Intake}` : 'Request:  none linked',
     Trip ? `Trip:     ${Trip}` : null,
     `Session:  ${session}`,
     '',
@@ -123,4 +133,56 @@ export function orderFounderText({ Name, Email, Product, Key, label, Intake, Tri
   ]
     .filter((l) => l !== null)
     .join('\n')
+}
+
+/* The Club's second year and after (Dec 29 2026). Three founder-only notes: a
+ * renewal that paid, a renewal attempt that failed, and a membership that ended.
+ * Stripe emails the member itself about receipts and failed cards when those are
+ * switched on in the dashboard; these tell the founders what to do next. */
+export function renewalFounderText({ Name, Email, Product, Key, label, period, subscription, invoice, previous }) {
+  return [
+    `${Name || '(no name)'} <${Email}>`,
+    '',
+    `Renewed:  ${Product || Key}`,
+    `Paid:     ${label}`,
+    `Period:   ${period}`,
+    `Subscription: ${subscription}`,
+    `Invoice:  ${invoice}`,
+    previous ? `Previous order row: ${previous}` : 'Previous order row: none found by customer id',
+    '',
+    'A new Paid row is in Airtable (Lads Intakes -> Orders), Mode subscription. Reset the',
+    'plans-used count in its Notes and send the welcome-back note.',
+  ].join('\n')
+}
+
+export function renewalFailedFounderText({ Name, Email, Product, Key, label, attempt, nextAttempt, subscription, invoice }) {
+  return [
+    `${Name || '(no name)'} <${Email}>`,
+    '',
+    `Renewal payment failed: ${Product || Key}`,
+    `Amount due: ${label}`,
+    `Attempt:  ${attempt}`,
+    `Next try: ${nextAttempt || 'none scheduled'}`,
+    `Subscription: ${subscription}`,
+    `Invoice:  ${invoice}`,
+    '',
+    'A Pending row for this invoice is in Airtable (Lads Intakes -> Orders). Stripe emails',
+    'the member about the card when dashboard emails are on. If the next try pays, the row',
+    'moves to Paid on its own; if Stripe gives up, the subscription ends and you get a note.',
+  ].join('\n')
+}
+
+export function cancellationFounderText({ Name, Email, Product, Key, reason, endedOn, subscription, row }) {
+  return [
+    `${Name || '(no name)'} <${Email}>`,
+    '',
+    `Club membership ended: ${Product || Key}`,
+    `Ended:    ${endedOn}`,
+    `Reason:   ${reason || 'not given'}`,
+    `Subscription: ${subscription}`,
+    row ? `Order row: ${row} (a Cancelled line is in its Notes; Status unchanged)` : 'Order row: none found by customer id; record it by hand',
+    '',
+    'If they are inside the refund window, refund in the Stripe dashboard (docs/launch-ops.md,',
+    'section 5). Otherwise nothing else to do: the subscription will not renew.',
+  ].join('\n')
 }

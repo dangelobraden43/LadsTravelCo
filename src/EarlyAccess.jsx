@@ -2,7 +2,7 @@ import React, { useState } from 'react'
 import { track } from './utils/track.js'
 import { Link } from 'react-router-dom'
 import { FRAMEWORKS } from './data/canonical.js'
-import { LAUNCH_LABEL } from './utils/launch.js'
+import { LAUNCH_LABEL, isLaunched } from './utils/launch.js'
 import './EarlyAccess.css'
 
 /* THE TRAVEL CLUB INTEREST LIST.
@@ -42,6 +42,9 @@ function Chip({ on, children, ...rest }) {
 }
 
 export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
+  /* After launch day the list is how members hear news; before it, how they
+   * hear what the Club includes. Same form, two true sentences. */
+  const live = isLaunched()
   const [stage, setStage] = useState('email') // email -> details -> done
   const [email, setEmail] = useState('')
   const [busy, setBusy] = useState(false)
@@ -128,13 +131,15 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
                 </>
               ) : (
                 <>
-                  Hear what it includes <em>before anyone else.</em>
+                  {live ? 'Hear member news ' : 'Hear what it includes '}
+                  <em>{live ? 'as it happens.' : 'before anyone else.'}</em>
                 </>
               )}
             </h2>
             <p className="ea-lede">
-              The Club opens {LAUNCH_LABEL}. Leave your email and you hear what it includes before
-              anyone else, with no obligation.
+              {live
+                ? 'The Club is open. Leave your email and you hear member news as it happens, with no obligation.'
+                : `The Club opens ${LAUNCH_LABEL}. Leave your email and you hear what it includes before anyone else, with no obligation.`}
               {compact && (
                 <>
                   {' '}
@@ -252,8 +257,14 @@ export default function EarlyAccess({ variant = 'full', source = 'unknown' }) {
               We will be <em>in touch.</em>
             </h2>
             <p className="ea-lede">
-              You are on the list. The next time you hear from us it will be worth opening, and the
-              Club opens {LAUNCH_LABEL}.
+              {live ? (
+                <>
+                  You are on the list. The next time you hear from us it will be worth opening. The
+                  Club is open now: <Link to="/club">see what a year includes</Link>.
+                </>
+              ) : (
+                `You are on the list. The next time you hear from us it will be worth opening, and the Club opens ${LAUNCH_LABEL}.`
+              )}
             </p>
             <p className="ea-fine">
               Anything else, we are at{' '}

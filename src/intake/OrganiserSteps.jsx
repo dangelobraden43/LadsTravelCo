@@ -2,6 +2,7 @@
  * branching are ported from the prototype Brady approved on Oct 6 2026
  * (docs/superpowers/specs/2026-10-06-intake-prototype.html). */
 import * as O from './options.js'
+import { SITE_ORIGIN } from '../utils/site.js'
 import { hardLimits } from './limits.js'
 import { nightsBetween, nightsLabel } from './schema.js'
 import { Chips, Seg, TilePair, Counter, Ranker, ListAdd, Typeahead } from './Controls.jsx'
@@ -265,7 +266,7 @@ export function StepStart({ s, d, trip }) {
           checked={s.optIn}
           onChange={(e) => a.set('optIn')(e.target.checked)}
         />
-        <span>Send me the occasional Lads email: new guides and when the Travel Club opens.</span>
+        <span>Send me the occasional Lads email: new guides and Travel Club news.</span>
       </label>
     </>
   )
@@ -524,7 +525,7 @@ export function StepCrew({ s, d, invites, onCopy }) {
         <div className="pyt-companions">
           {s.companions.map((c, i) => {
             const inv = invites[c.name]
-            const url = inv ? `https://ladstravel.com/plan-your-trip/join/${inv}` : ''
+            const url = inv ? `${SITE_ORIGIN}/plan-your-trip/join/${inv}` : ''
             return (
               <div className="pyt-comp" key={`${c.name}-${i}`}>
                 <span className="pyt-avatar" aria-hidden="true">

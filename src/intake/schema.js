@@ -7,7 +7,9 @@ export function emptyIntake() {
     phone: '',
     occasion: '',
     heard: '',
-    optIn: true,
+    /* Unticked by default (Dec 29 2026): consent is something the traveller gives,
+     * not something they have to take back. The server accepts either value. */
+    optIn: false,
     /* An upcoming trip the request is built around (a bucketList.js id and its
      * name), set when the quiz opens from a "Customize this trip" link. */
     trip: '',
