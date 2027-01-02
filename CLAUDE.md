@@ -1,5 +1,5 @@
 # THE LADS TRAVEL CO. — CLAUDE.md
-## Last Updated: January 2, 2027 (launched: `feature/launch-prep` merged to `main`; see the Jan 2 record)
+## Last Updated: January 2, 2027, afternoon (launched; a trip request now leads to payment, see the first Jan 2 record)
 > Sept 29: trimmed 3,005 → ~1,700 lines. Old session logs and shipped queues moved
 > verbatim to **`docs/history.md`** (a record, never a work order); their durable
 > rules are distilled in **`HARD-WON LESSONS`** below.
@@ -282,6 +282,22 @@ own branch** (see Parallel Agent Workflow at the foot of this file), never in th
 shared checkout someone else is serving localhost from.
 
 ---
+
+## 🟢 JANUARY 2, 2027 (AFTERNOON) — A REQUEST NOW LEADS TO PAYMENT, AND THE ALERTS ARE ON (`feature/pay-after-request`, merged to `main` with this record)
+
+Brady sent a real request from his phone: no email arrived and nothing asked him to pay. Two causes.
+
+1. **Email:** the request was saved, but both Airtable automations were off and `MAILERSEND_API_KEY` is not set, so nobody
+   was told. Both automations ("New trip request: email Brady", "New order: email Brady") were switched on Jan 2 in
+   Brady's signed-in Chrome. This supersedes "Owed by Brady: switch ON the two Airtable automations" below.
+   ⛔ The traveller still gets no email from us: that needs `MAILERSEND_API_KEY`. Setting it also turns on the site's
+   own founder alerts, which duplicate the Airtable ones: switch the Airtable pair off then.
+2. **Payment:** both Received screens ended on "a founder will reply". They now carry `src/intake/PayForPlan.jsx`: the
+   three fixed plans at Stripe's own prices, the one that fits the trip length first (`src/intake/planFor.js`), linking
+   to `/checkout?buy=<key>&intake=<token>`, so the order lands beside the request. Trips of 17+ nights and groups over
+   six are told a founder will quote them. A paid request is remembered on the device and not asked again; the thank-you
+   page links to `/plan-your-trip?ordered=1` for people who bought first. Tests: `pay-after-request.test.mjs`.
+3. **Payment stays optional at request time:** someone who wants to talk first does nothing and is still a New lead.
 
 ## 🟢 JANUARY 2, 2027 — LAUNCHED: PRICING, CHECKOUT, LEGAL PAGES AND THE 2027 COPY GO LIVE (`feature/launch-prep` merged to `main` with this record)
 

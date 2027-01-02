@@ -26,6 +26,8 @@ const SOURCES = [
   'src/PlanCards.jsx',
   'src/utils/catalogue.js',
   'src/useCatalogue.js',
+  'src/intake/PayForPlan.jsx',
+  'src/intake/planFor.js',
 ]
 
 test('no literal dollar amount in the pricing, Club or card source', () => {

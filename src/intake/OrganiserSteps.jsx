@@ -5,6 +5,7 @@ import * as O from './options.js'
 import { SITE_ORIGIN } from '../utils/site.js'
 import { hardLimits } from './limits.js'
 import { nightsBetween, nightsLabel } from './schema.js'
+import PayForPlan from './PayForPlan.jsx'
 import { Chips, Seg, TilePair, Counter, Ranker, ListAdd, Typeahead } from './Controls.jsx'
 
 const INTEREST_NAMES = Object.keys(O.INTERESTS)
@@ -123,7 +124,7 @@ export function StepStart({ s, d, trip }) {
     <>
       <Head
         kicker="Plan my trip"
-        lede="Six things and your request is with us. A founder reads it and replies by email. The rest of the quiz is optional and makes the plan sharper."
+        lede="Six things and your request is with us. Then book your plan online, or wait to hear from a founder first. The rest of the quiz is optional and makes the plan sharper."
       >
         Tell us about the trip. <em>We&rsquo;ll do the research.</em>
       </Head>
@@ -274,7 +275,7 @@ export function StepStart({ s, d, trip }) {
 
 /* After the six things land: the request is in, and the detail steps are offered,
  * not required. */
-export function StepQuickSent({ s, stored, resumeUrl, onContinue, onCopy }) {
+export function StepQuickSent({ s, stored, resume, ordered, resumeUrl, onContinue, onCopy }) {
   return (
     <div className="pyt-done">
       <div className="pyt-bigstamp">
@@ -287,10 +288,7 @@ export function StepQuickSent({ s, stored, resumeUrl, onContinue, onCopy }) {
         Got it, {s.name}. <em>Your request is in.</em>
       </h1>
       {stored ? (
-        <p className="pyt-lede">
-          A founder reads every request and replies by email, usually with a question or two before
-          the research starts.
-        </p>
+        <p className="pyt-lede">A founder reads every request and writes to you by email.</p>
       ) : (
         <p className="pyt-lede">
           We couldn&rsquo;t save this automatically. Email it to{' '}
@@ -298,6 +296,7 @@ export function StepQuickSent({ s, stored, resumeUrl, onContinue, onCopy }) {
           there.
         </p>
       )}
+      <PayForPlan s={s} resume={stored ? resume : ''} ordered={ordered} />
       <div className="pyt-card">
         <b>Ten more minutes makes the plan sharper.</b>
         <p className="pyt-hint">
@@ -1082,7 +1081,7 @@ export function StepReview({ s, onGoto, errors }) {
   )
 }
 
-export function StepSent({ s, stored, calUrl }) {
+export function StepSent({ s, stored, resume, ordered, calUrl }) {
   const how = s.contact === 'Text' ? 'text' : s.contact === 'Call' ? 'call' : 'email'
   return (
     <div className="pyt-done">
@@ -1107,6 +1106,7 @@ export function StepSent({ s, stored, calUrl }) {
           there.
         </p>
       )}
+      <PayForPlan s={s} resume={stored ? resume : ''} ordered={ordered} />
       <div className="pyt-card">
         <b>Rather talk it through?</b>
         <p className="pyt-hint">
@@ -1118,7 +1118,10 @@ export function StepSent({ s, stored, calUrl }) {
             Book a call
           </a>
         ) : (
-          <p className="pyt-hint">Reply to our email and we&rsquo;ll set up a time.</p>
+          <p className="pyt-hint">
+            Write to <span className="pyt-select">brady@ladstravel.com</span> and we&rsquo;ll set up
+            a time.
+          </p>
         )}
       </div>
     </div>

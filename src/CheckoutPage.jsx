@@ -5,6 +5,7 @@ import { Nav } from './App'
 import Footer from './Footer'
 import { track } from './utils/track'
 import { isLaunched } from './utils/launch.js'
+import { notePaying, confirmPaid } from './intake/planFor.js'
 import './CheckoutPage.css'
 
 /* /checkout?buy=<lookup key>[&intake=<resume token>][&trip=<id>]
@@ -56,7 +57,9 @@ function Buy() {
   /* The initial phase is decided from the URL, not set in an effect (the lint rule
    * react-hooks/set-state-in-effect is an error in this repo's pre-commit). */
   const [state, setState] = useState(() => ({ phase: key ? 'loading' : 'missing', item: null }))
-  const [email, setEmail] = useState('')
+  /* A buyer coming from their trip request brings its email in router state. */
+  const { state: from } = useLocation()
+  const [email, setEmail] = useState(from?.email || '')
   const [paying, setPaying] = useState(false)
   const [error, setError] = useState('')
 
@@ -97,6 +100,7 @@ function Buy() {
         }),
       })
       if (!ok || !json.url) throw new Error(json.error || 'checkout failed')
+      notePaying(intake)
       window.location.assign(json.url)
     } catch {
       setError(
@@ -203,6 +207,7 @@ function Success() {
         if (!live) return
         if (!ok) return setState({ phase: 'missing', order: null })
         setState({ phase: json.paid ? 'paid' : json.pending ? 'pending' : 'open', order: json })
+        if (json.paid || json.pending) confirmPaid()
         if (json.paid) track('checkout_paid', { key: json.key || undefined })
       })
       .catch(() => live && setState({ phase: 'missing', order: null }))
@@ -237,7 +242,7 @@ function Success() {
               </p>
               <Link
                 className="co-pay co-pay--link"
-                to="/plan-your-trip"
+                to="/plan-your-trip?ordered=1"
                 onClick={() => track('plan_click', { source: 'checkout_success' })}
               >
                 Tell us about the trip

@@ -107,6 +107,8 @@ function tripPrefill(e) {
 function Organiser() {
   const [params] = useSearchParams()
   const tripId = params.get('trip') || ''
+  /* Set by the thank-you page: this traveller bought a plan before telling us the trip. */
+  const ordered = params.get('ordered') === '1'
   const [draft] = useState(loadDraft)
   const [s, d] = useReducer(reduceIntake, null, () => ({
     ...emptyIntake(),
@@ -454,11 +456,15 @@ function Organiser() {
         {step === 0 && <StepStart s={s} d={d} trip={tripInfo} />}
         {step >= 1 && step < REVIEW && <View s={s} d={d} invites={invites} onCopy={copy} />}
         {step === REVIEW && <StepReview s={s} onGoto={go} errors={problems.map((p) => p.text)} />}
-        {step === SENT && <StepSent s={s} stored={stored} calUrl={CAL_URL} />}
+        {step === SENT && (
+          <StepSent s={s} stored={stored} resume={resume} ordered={ordered} calUrl={CAL_URL} />
+        )}
         {step === QUICK_SENT && (
           <StepQuickSent
             s={s}
             stored={stored}
+            resume={resume}
+            ordered={ordered}
             resumeUrl={resumeUrl}
             onCopy={copy}
             onContinue={() => {

@@ -733,6 +733,45 @@ button.pyt-stamp.is-done {
 .pyt-cta {
   justify-self: start;
 }
+.pyt-plans {
+  display: grid;
+  gap: 8px;
+}
+.pyt-plan {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 56px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--pyt-line);
+  background: var(--elevated);
+  color: var(--cream);
+  text-decoration: none;
+}
+.pyt-plan small {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--cream2);
+}
+.pyt-plan-price {
+  font-family: var(--editorial);
+  font-size: 20px;
+}
+.pyt-plan.is-fit {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: #141210;
+}
+.pyt-plan.is-fit small {
+  color: #141210;
+}
+.pyt-plan:focus-visible {
+  outline: 2px solid var(--cream);
+  outline-offset: 2px;
+}
 .pyt-hp {
   position: absolute;
   left: -9999px;
@@ -817,4 +856,16 @@ button.pyt-stamp.is-done {
 .pyt-trip span:last-child {
   font-size: 14px;
   opacity: 0.75;
+}
+
+/* A link inside a sentence that is really a button (copy your link). */
+button.pyt-lnk {
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  background: none;
+  color: var(--gold);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
 }
