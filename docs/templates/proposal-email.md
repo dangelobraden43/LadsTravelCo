@@ -15,13 +15,12 @@ The checkout link uses the `www` host and the Intakes row's Resume token. The ke
 
 Hi <first name>,
 
-Good talking with you. Here is what we would build for <destination>, <dates>, for
+Thank you for the details. Here is what we would build for <destination>, <dates>, for
 <number> of you.
 
 What you get:
 
-- A call first, about twenty minutes, to get the detail right. (We have had this one.
-  Delete this line if so, or keep it if the call is still to come.)
+- A founder planning it from your answers, with any questions by email. A call if you want one.
 - A researched plan on a private link, with the source beside every fact: where to stay,
   what to do each day, what to book and when, what to skip and why.
 - One round of changes after you have read it.
@@ -36,7 +35,7 @@ To go ahead, pay here. The price is shown at checkout:
 
 https://www.ladstravel.com/checkout?buy=<key>&intake=<Resume token>
 
-<Custom quote only: "The price is <amount>, as we agreed on the call." Delete otherwise.>
+<Custom quote only: "The price is <amount>, as we agreed." Delete otherwise.>
 
 Once it is through you will hear from one of us within a business day to confirm the
 delivery date and anything else we need.

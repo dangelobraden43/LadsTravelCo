@@ -305,6 +305,11 @@ Brady sent a real request from his phone: no email arrived and nothing asked him
    six are told a founder will quote them. A paid request is remembered on the device and not asked again; the thank-you
    page links to `/plan-your-trip?ordered=1` for people who bought first. Tests: `pay-after-request.test.mjs`.
 3. **Payment stays optional at request time:** someone who wants to talk first does nothing and is still a New lead.
+4. **THE CALL IS OPTIONAL (Brady, Jan 2).** This supersedes "a call is included in every plan" (Dec 26) everywhere below.
+   Planning runs by email from the trip form; a customer may ask for a call. **The full refund runs until the research
+   starts, and we email the customer that day** (`docs/templates/order-reply.md`, Version C: no email sent means the full
+   refund still stands). Changed together: `/pricing`, `/terms`, `/refunds`, checkout, the order email, the templates and
+   the six Stripe product descriptions (text only, prices untouched). `plan-terms.test.mjs` keeps the pages in step.
 
 ## 🟢 JANUARY 2, 2027 — LAUNCHED: PRICING, CHECKOUT, LEGAL PAGES AND THE 2027 COPY GO LIVE (`feature/launch-prep` merged to `main` with this record)
 

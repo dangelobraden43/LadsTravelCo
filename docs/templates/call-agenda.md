@@ -1,4 +1,4 @@
-# Call agenda (twenty minutes)
+# Call agenda (twenty minutes, only when a customer asks for a call)
 
 Copy this into the Intakes row Notes before the call and fill it in as you go. Read the
 Intakes row and the Orders row first so you never ask what they already told us.
@@ -72,5 +72,5 @@ After the call
 
 - Notes into the Intakes row. Status to **Run started**.
 - Delivery date and re-check date into the calendar.
-- Send the confirmation email (order-reply, Version B, adapted).
+- Send the confirmation email (order-reply, Version B, adapted), then Version C the day the research starts.
 - Start the run: `/research <destination>` or the trip-guide skill, from a fresh session.

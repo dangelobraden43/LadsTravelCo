@@ -187,7 +187,7 @@ export async function handleWebhook({ rawBody, signature }, { stripe, env, store
             to: fields.Email,
             toName: fields.Name,
             subject: 'Your order with The Lads Travel Co.',
-            text: orderText({ name: fields.Name, product: product || fields.Key, label }),
+            text: orderText({ name: fields.Name, product: product || fields.Key, label, hasRequest: Boolean(fields.Intake) }),
           }),
           mail.send({
             to: FOUNDER_EMAILS,

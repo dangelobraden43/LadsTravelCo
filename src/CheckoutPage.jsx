@@ -230,14 +230,15 @@ function Success() {
           </p>
           {order.hasRequest ? (
             <p className="co-text">
-              We already have your trip request. A founder will write to you to set up the call.
+              We already have your trip request. A founder will email you with any questions, and
+              again on the day the research starts.
             </p>
           ) : (
             <>
               <h2 className="co-next">Next: tell us about the trip</h2>
               <p className="co-text">
                 Who is going, where, when and the budget. It takes a couple of minutes, and it is
-                what a founder reads before your call.
+                what a founder plans from.
                 {order.email ? ' Use the same email so we can match it to your order.' : ''}
               </p>
               <Link

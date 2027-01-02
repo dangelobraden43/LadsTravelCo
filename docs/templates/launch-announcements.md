@@ -5,8 +5,8 @@ Ready to paste, in the founders' voice: plain and professional. Written December
 Rules every draft here obeys, and every edit must keep:
 
 - **No price.** Prices live in Stripe and on `/pricing`. The words are "the price is on the page".
-- **Never "free"**, "no cost", "complimentary". The call is "included".
-- **No turnaround promise.** The delivery date is agreed on the call; nothing public says
+- **Never "free"**, "no cost", "complimentary". A call is optional, for anyone who asks.
+- **No turnaround promise.** The delivery date is agreed by email; nothing public says
   "within 48 hours" or "in a week".
 - **The register is "from our own trips", "visited", "researched".** Not "walked",
   "validated", "checked in person", "WE DID THIS". No quips, no slang, no exclamation marks
@@ -30,13 +30,12 @@ Square brackets mark the one or two words a founder fills in.
 
 > Today we open paid trip planning.
 >
-> Tell us where you want to go, when, who is coming and what you want to spend. We get on
-> a call with you, research the trip properly, and send you a plan on a private link with
+> Tell us where you want to go, when, who is coming and what you want to spend. A founder
+> reads your answers, researches the trip properly, and sends you a plan on a private link with
 > the source beside every fact. You book everything yourself. Ten days before you leave,
 > we re-check the whole thing and tell you what changed.
 >
-> One rate for any group up to six, priced by how long you are away. A call with one of us
-> is included in every plan. The Lads Travel Club is open too: three or six trips a year,
+> One rate for any group up to six, priced by how long you are away. The Lads Travel Club is open too: three or six trips a year,
 > and your year starts the day your first trip does.
 >
 > Everything is on the pricing page, link in bio. If you would rather start with the trip,
@@ -52,9 +51,9 @@ caption, never in place of a sentence.
 | Frame | On screen | Text |
 |---|---|---|
 | 1 | A photograph from one of our own trips (Salkantay, the Cliffs, Dublin) | **Paid trip planning opens today.** |
-| 2 | Plain text on the dark background | **How it works.** You tell us the trip. We call you. We research it and build the plan. You book it yourself. |
+| 2 | Plain text on the dark background | **How it works.** You tell us the trip. We ask what we need to. We research it and build the plan. You book it yourself. |
 | 3 | A screenshot of a plan page with a source visible | **Every fact carries its source.** If we could not confirm it, the plan says so. |
-| 4 | Plain text | **One rate for the group**, up to six people. Priced by the length of the trip. A call is included. |
+| 4 | Plain text | **One rate for the group**, up to six people. Priced by the length of the trip. |
 | 5 | Plain text | **The Lads Travel Club.** Three or six trips a year, a monthly note, and your year starts with your first trip. |
 | 6 | The `/2027` page | **What people are planning for 2027:** St Patrick's in Dublin, the eclipse over Spain, Ryder Cup week, Oktoberfest. Tap to see the year. Link sticker: `https://www.ladstravel.com/2027` |
 | 7 | The pricing page | **The price is on the page.** Link sticker: `https://www.ladstravel.com/pricing` |
@@ -85,8 +84,8 @@ trip they mentioned.
 ### To someone who has mentioned a trip
 
 > Hey [name]. You mentioned [Dublin in March / the eclipse trip / Oktoberfest] a while
-> back. As of today Dawson and I do this properly: we research the whole trip, get on a
-> call with you, and send you a plan with sources, then re-check it before you go. One
+> back. As of today Dawson and I do this properly: we research the whole trip around
+> your answers and send you a plan with sources, then re-check it before you go. One
 > rate for the group, and the price is on the page: https://www.ladstravel.com/pricing
 >
 > If you want to skip the page and just tell us the trip, this takes two minutes:
@@ -106,7 +105,7 @@ trip they mentioned.
 ### The follow-up, once, two weeks later
 
 > Hey [name]. Following up once on the trip. If the timing is wrong, no problem at all.
-> If it is right, the form is here and we can get on a call this week or next:
+> If it is right, the form is here:
 > https://www.ladstravel.com/plan-your-trip
 
 One follow-up. If there is no reply, the next message is about something else entirely.
@@ -128,8 +127,8 @@ signed up to hear about the Club, so the Club comes first. Plain text, no images
 >
 > Here is what we now do.
 >
-> A trip plan. You tell us where, when, who and your budget. We get on a call with you,
-> research the trip, and send you a plan on a private link with the source beside every
+> A trip plan. You tell us where, when, who and your budget. We work from your
+> answers, research the trip, and send you a plan on a private link with the source beside every
 > fact. One round of changes is included. Ten days before you leave we re-check everything
 > and tell you what moved. You book it all yourself; we never hold your money for a hotel
 > or a flight. One rate for any group up to six, priced by how long you are away.
@@ -169,8 +168,7 @@ signed up to hear about the Club, so the Club comes first. Plain text, no images
 > labelled researched. Ten days before you leave, we re-check it all and tell you what
 > changed. You book everything yourself.
 >
-> It is one rate for any group up to six, priced by the length of the trip, and a call with
-> one of us is included. The Lads Travel Club, three or six trips a year, is open as well.
+> It is one rate for any group up to six, priced by the length of the trip. The Lads Travel Club, three or six trips a year, is open as well.
 >
 > The site has been a preview since the spring. Thank you to everyone who read it, used it
 > and told us what was wrong. It is a better product for it.
@@ -190,7 +188,7 @@ and leave the rest.
 For the Instagram bio, the LinkedIn headline, and anywhere a short description is needed.
 
 > Researched trip plans you can check, from two founders in Michigan. One rate for your
-> group, a call included, and a re-check before you go. ladstravel.com/pricing
+> group, and a re-check before you go. ladstravel.com/pricing
 
 Shorter, where the field is tight:
 

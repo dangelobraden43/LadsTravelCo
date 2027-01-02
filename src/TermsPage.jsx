@@ -16,7 +16,7 @@ import './TermsPage.css'
  * charity, plain short sentences. The register for the founders' own travel
  * is "from our own trips / visited / researched". */
 
-const UPDATED = 'December 28, 2026'
+const UPDATED = 'January 2, 2027'
 
 const SECTIONS = [
   ['who', 'Who we are'],
@@ -166,23 +166,24 @@ export default function TermsPage() {
               by either side. Stripe&rsquo;s own terms apply to the payment itself.
             </p>
             <p className="terms-p">
-              Trip plans are sold one at a time by trip length. Each plan includes a planning call,
-              the written plan on a private link, one round of changes, and a re-check ten days
-              before you leave. The Club is sold as a yearly membership and is described in section{' '}
-              {num('club')}.
+              Trip plans are sold one at a time by trip length. Each plan includes the written plan
+              on a private link, one round of changes, and a re-check ten days before you leave. The
+              Club is sold as a yearly membership and is described in section {num('club')}.
             </p>
           </Section>
 
           <Section id="delivery" n={num('delivery')} title="Delivery">
             <ul className="terms-list">
               <li>
-                <strong>The call.</strong> After you pay, we arrange a call with you. We use it to
-                understand your group, your dates, your budget and what you want from the trip.
+                <strong>Your details.</strong> We plan from what you tell us in the trip form and by
+                email: your group, your dates, your budget and what you want from the trip. You may
+                ask for a call, but you do not need one.
               </li>
               <li>
-                <strong>The delivery date.</strong> We agree the delivery date with you on the call.
-                It depends on the trip and on how soon you leave. If we cannot deliver by the date
-                we agreed, we tell you as soon as we know and you may cancel for a full refund.
+                <strong>The start and the delivery date.</strong> We agree the delivery date with
+                you by email, and we email you on the day we start the research. It depends on the
+                trip and on how soon you leave. If we cannot deliver by the date we agreed, we tell
+                you as soon as we know and you may cancel for a full refund.
               </li>
               <li>
                 <strong>The private link.</strong> The plan is delivered as a web page at a private
@@ -191,8 +192,8 @@ export default function TermsPage() {
               </li>
               <li>
                 <strong>One round of changes.</strong> After delivery you may ask for one round of
-                changes within the scope of the trip you described on the call. A different
-                destination, different dates or a much larger group is a new plan, not a change.
+                changes within the scope of the trip you described to us. A different destination,
+                different dates or a much larger group is a new plan, not a change.
               </li>
               <li>
                 <strong>The ten-day re-check.</strong> About ten days before you leave we read the
@@ -201,8 +202,8 @@ export default function TermsPage() {
               </li>
             </ul>
             <p className="terms-p">
-              We need you to answer in reasonable time. If we cannot reach you for the call or for
-              details we need, delivery waits until we can.
+              We need you to answer in reasonable time. If we cannot reach you for details we need,
+              delivery waits until we can.
             </p>
           </Section>
 
@@ -248,10 +249,10 @@ export default function TermsPage() {
           <Section id="refunds" n={num('refunds')} title="Refunds and cancellation">
             <p className="terms-p">
               Our <Link to="/refunds">Refund and Cancellation Policy</Link> is part of these terms.
-              In short: a one-time plan is fully refundable until the planning call happens, and a
-              Club membership is fully refundable in its first 14 days or until the first plan is
-              delivered, whichever is later. After that the policy explains what applies. Refunds go
-              back to the payment method you used, through Stripe.
+              In short: a one-time plan is fully refundable until we start the research, which we
+              tell you by email, and a Club membership is fully refundable in its first 14 days or
+              until the first plan is delivered, whichever is later. After that the policy explains
+              what applies. Refunds go back to the payment method you used, through Stripe.
             </p>
           </Section>
 

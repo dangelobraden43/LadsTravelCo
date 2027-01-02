@@ -14,7 +14,9 @@ export default function PayForPlan({ s, resume, ordered }) {
     return (
       <div className="pyt-card">
         <b>Your plan is paid for.</b>
-        <p className="pyt-hint">A founder will write to you to set up the call.</p>
+        <p className="pyt-hint">
+          A founder will email you with any questions, and again on the day the research starts.
+        </p>
       </div>
     )
 
@@ -56,8 +58,8 @@ export default function PayForPlan({ s, resume, ordered }) {
     <div className="pyt-card">
       <b>Book your plan</b>
       <p className="pyt-hint">
-        One price for the whole group. It pays for the founder call, the researched plan, one round
-        of changes and a re-check before you go. Flights, stays and tickets are yours to book.
+        One price for the whole group. It pays for the researched plan, one round of changes and a
+        re-check before you go. Flights, stays and tickets are yours to book.
       </p>
       <div className="pyt-plans">
         {plans.map((p) => (
@@ -80,8 +82,8 @@ export default function PayForPlan({ s, resume, ordered }) {
         ))}
       </div>
       <p className="pyt-hint">
-        Full refund if you cancel before the founder call. Want to talk first? Do nothing: a founder
-        will write to you.
+        Full refund if you cancel before we start the research, and we email you the day we start.
+        Want to talk first? Do nothing: a founder will write to you.
       </p>
     </div>
   )

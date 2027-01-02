@@ -25,8 +25,8 @@ const INCLUDED = [
     'A plan is priced by trip length, not by head. Six friends pay the same as two.',
   ],
   [
-    'A call with a founder first',
-    'Before any research starts, a founder talks the trip through with you: who is going, what the budget is, what the group wants out of it.',
+    'A founder plans it with you',
+    'You tell us who is going, the budget and what the group wants out of it. A founder reads it all and emails you any questions before the research starts. Rather talk? Ask for a call.',
   ],
   [
     'A researched plan built for that group and budget',
@@ -61,8 +61,8 @@ const CLUB_YEAR = [
     'A question about any of your trips gets a founder reply inside two business days.',
   ],
   [
-    'The six-trip year adds a planning call',
-    'At the start of the year, a call to lay out the trips ahead so the research can start early.',
+    'The six-trip year starts with a planning session',
+    'At the start of the year we lay out the trips ahead with you, by email or on a call, so the research can start early.',
   ],
   [
     'Your year starts with your first trip',
@@ -85,7 +85,7 @@ const FAQ = [
   ],
   [
     'What if our trip is longer than two weeks?',
-    'Choose Longer. Trips of seventeen nights and up are quoted per trip after the founder call, starting from the Longer price above.',
+    'Choose Longer. Trips of seventeen nights and up are quoted per trip once a founder has your details, starting from the Longer price above.',
   ],
   [
     'What if we take more trips than our Club year covers?',
@@ -93,7 +93,7 @@ const FAQ = [
   ],
   [
     'What is the refund policy?',
-    'A single plan is refunded in full if you cancel before the founder call. Club membership can be cancelled at any time, with a full refund in the first 14 days or until your first plan is delivered. The refund page has the full policy, and brady@ladstravel.com answers anything it does not cover.',
+    'A single plan is refunded in full if you cancel before we start the research, and we email you the day we start. Club membership can be cancelled at any time, with a full refund in the first 14 days or until your first plan is delivered. The refund page has the full policy, and brady@ladstravel.com answers anything it does not cover.',
   ],
 ]
 
@@ -144,8 +144,9 @@ export default function PricingPage() {
             One rate for the group, <em>priced by the length of the trip.</em>
           </h1>
           <p className="pr-lede">
-            Pick the plan that fits how long you are away. Every plan includes a founder call, the
-            researched plan, one round of changes and a re-check before you go.
+            Pick the plan that fits how long you are away. Every plan includes a founder working
+            from your answers, the researched plan, one round of changes and a re-check before you
+            go.
           </p>
         </section>
 

@@ -15,25 +15,25 @@ import './RefundPage.css'
  * amount: refunds are described as "full" or "a portion", and the amounts are
  * whatever Stripe charged. */
 
-const UPDATED = 'December 28, 2026'
+const UPDATED = 'January 2, 2027'
 
 const PLAN_STAGES = [
   {
-    when: 'Before the planning call',
+    when: 'Before the research starts',
     what: (
       <>
-        <strong>Full refund.</strong> Nothing has started. Email us and we refund the whole amount
-        you paid.
+        <strong>Full refund.</strong> We email you on the day we start the research. Cancel any time
+        before that email and we refund the whole amount you paid.
       </>
     ),
   },
   {
-    when: 'After the call, before delivery',
+    when: 'After the research starts, before delivery',
     what: (
       <>
-        <strong>A refund less the call.</strong> The call and the research that follows it are real
-        work, so we keep a portion that reflects the work done and refund the rest. We tell you the
-        figure before we process it.
+        <strong>A refund less the work done.</strong> The research is real work, so we keep a
+        portion that reflects the work done and refund the rest. We tell you the figure before we
+        process it.
       </>
     ),
   },
@@ -109,8 +109,8 @@ export default function RefundPage() {
               One-time trip plans
             </h2>
             <p className="refund-p">
-              A trip plan has three stages: the planning call, the work, and delivery on your
-              private link. What you get back depends on where we are when you cancel.
+              A trip plan has three stages: your details, the research, and delivery on your private
+              link. What you get back depends on where we are when you cancel.
             </p>
             <div className="refund-stages">
               {PLAN_STAGES.map((s) => (

@@ -29,9 +29,9 @@ the site; a price with no lookup key is invisible on purpose.
 | `club-six-trips` | Lads Travel Club, six plans in a year | Yearly |
 
 Every plan, whichever size, comes with the same five things. They are the promise, so they
-are what the call, the research and the re-check are built around:
+are what the questions, the research and the re-check are built around:
 
-1. A call first, about twenty minutes.
+1. A founder plans it from their answers, with questions by email. A call only if they ask (Jan 2 2027).
 2. A researched plan on a private link, with the sources beside every fact.
 3. One round of changes.
 4. A re-check ten days before departure.
@@ -103,14 +103,14 @@ the research state.
 | Step | Orders Status | Intakes Status | Who |
 |---|---|---|---|
 | Webhook writes the row | Paid | unchanged | system |
-| First reply sent, call booked | Paid | Needs follow-up (waiting on them to pick a time) | founder |
-| Call done, delivery date agreed | Paid | Run started | founder |
+| First reply sent with any questions | Paid | Needs follow-up (waiting on their answers) | founder |
+| Delivery date agreed, **"we start today" email sent** | Paid | Run started | founder |
 | Research run finished, founder reviewing | Paid | In review | founder |
 | Private link sent | Paid | Delivered | founder |
 | Round of changes done, re-check done | Delivered | Delivered | founder |
 
 A buyer from door one has no Intakes row. Create one by hand in Airtable with their name,
-email and what you learn on the call, so the research state has somewhere to live, and put
+email and what they tell you, so the research state has somewhere to live, and put
 the Orders row's session id in the Intakes Notes so the two can be found from each other.
 
 ### Step 1. The new Paid row
@@ -124,12 +124,15 @@ the Orders row's session id in the Intakes Notes so the two can be found from ea
 ### Step 2. Reply within one business day
 
 Send `docs/templates/order-reply.md`. It thanks them, says what they bought in plain words,
-and offers two or three call times. Nothing about price beyond "as shown at checkout".
-Move the Intakes row to **Needs follow-up** while you wait on a time.
+and asks the one or two things you still need. Nothing about price beyond "as shown at checkout".
+Move the Intakes row to **Needs follow-up** while you wait on answers.
 
-### Step 3. The call (twenty minutes)
+### Step 3. Settle the details (by email; a call only if they ask)
 
-Agenda: `docs/templates/call-agenda.md`. The call has three jobs:
+⛔ **The day you start the research, send the "we start today" email** (`order-reply.md`, Version C).
+The full refund ends at that email (`/refunds`), so no email means the full refund still stands.
+
+If they want a call, use `docs/templates/call-agenda.md`. Either way there are three jobs:
 
 1. **Learn the trip.** Where, when, who (up to six), how they like to travel, what they have
    already booked, what must happen and what must not, budget as a range.
@@ -137,10 +140,10 @@ Agenda: `docs/templates/call-agenda.md`. The call has three jobs:
    that the plan arrives on a private link with sources, that there is one round of changes.
 3. **Agree the delivery date.** Write it down and repeat it back. The date has to leave
    room for the research run, your review, their round of changes, and the re-check ten
-   days before departure. If the trip is less than three weeks away, say so on the call and
+   days before departure. If the trip is less than three weeks away, say so and
    agree a tighter plan.
 
-After the call, put the notes in the Intakes row (the Notes field, or the Answers field if
+Put the notes in the Intakes row (the Notes field, or the Answers field if
 you prefer the quiz shape) and move it to **Run started**.
 
 ### Step 4. The research run
@@ -239,7 +242,7 @@ site only ever writes Draft and New; everything after that is yours.
 |---|---|---|
 | Draft | Autosaved before a request was sent | Leave it; it may become New |
 | **New** | A request landed, nobody has read it | Read it, reply, move it |
-| Needs follow-up | Waiting on them (a question, a call time, a proposal) | Chase after three business days |
+| Needs follow-up | Waiting on them (a question, a proposal) | Chase after three business days |
 | Run started | Paid and the research run is going | Review when the packet lands |
 | In review | You are reading the packet or guide | Deliver |
 | Delivered | The plan is with them | Re-check ten days out |
@@ -253,7 +256,7 @@ on). Check the table daily regardless; see section 7.
 
 1. **Read the row the day it lands.** Six fields tell you the destination, dates, group size
    and budget. Decide if it is a trip we can plan well. If not, say so kindly and close it.
-2. **Reply with a question or two, or offer the call.** Keep the thread on brady@ or
+2. **Reply with a question or two.** Offer a call only if they want one. Keep the thread on brady@ or
    dawson@ so the whole conversation is in one place. Move the row to **Needs follow-up**.
 3. **Pick the product.** Weekend, week, two weeks, or longer, by the length of their trip.
    Club if they talk about more than one trip in the year.
@@ -268,7 +271,7 @@ on). Check the table daily regardless; see section 7.
    amount you agreed, because the one-off price was made for them.
 5. **Wait on the Orders table.** When they pay, a row appears with their Intake token. From
    there it is the order loop, section 2, starting at the first reply (which, if you have
-   already talked, can be short: the call time, or the delivery date confirmed).
+   already talked, can be short: the delivery date confirmed).
 6. If they do not pay within a week, one gentle follow-up. After two, **Closed**.
 
 Note on statuses: the proposal stage has no Status of its own. The list today is Draft, New,
@@ -296,7 +299,7 @@ A Club purchase is a yearly Stripe subscription (`club-three-trips` or `club-six
 
 ### Each trip
 
-Every Club trip runs through the order loop in section 2: call, run, review, link, one
+Every Club trip runs through the order loop in section 2: questions, run, review, link, one
 round of changes, re-check. Create an Intakes row per trip (or ask them to use
 `/plan-your-trip` so the row writes itself) and put the Orders session id in its Notes so
 the trip is traceable to the membership. When a plan is delivered, update the
@@ -406,7 +409,7 @@ Refunded is final: a later Stripe event never moves the row back.
 A bank-debit payment completed the session before the money cleared. Stripe sends
 `async_payment_succeeded` when it clears (hours to a few days) and the row moves to Paid,
 or `async_payment_failed` and it moves to **Failed**. Reply to the customer within one
-business day anyway, saying the payment is being processed and the call can be booked;
+business day anyway, saying the payment is being processed;
 start the research run only when the row says Paid.
 
 ### Duplicate purchase
@@ -417,9 +420,8 @@ Refunded on its own; note "duplicate of <session>" in both rows.
 
 ### A buyer with no intake
 
-A `/pricing` sale carries no Resume token. Everything you need comes from the first reply
-and the call. Create an Intakes row by hand after the call (or send them the
-`/plan-your-trip` link with the note that it saves you both a call's worth of questions)
+A `/pricing` sale carries no Resume token. Everything you need comes from the form and your emails. Send them the
+`/plan-your-trip` link (their order email carries it too), or create an Intakes row by hand,
 and cross-reference the session id in Notes.
 
 ### A Longer trip that needs a custom quote
@@ -428,7 +430,7 @@ and cross-reference the session id in Notes.
 several countries, a large group inside the limit of six, very detailed requirements) and
 you want to quote it:
 
-1. Agree the scope on the call. Decide the amount; that is a founder decision and is made
+1. Agree the scope with them. Decide the amount; that is a founder decision and is made
    by a founder, not by anything in this repo.
 2. Stripe dashboard, `https://dashboard.stripe.com/products`, the **plan-longer** product,
    **Add another price**. One-time, the amount you agreed. Under Advanced, lookup key

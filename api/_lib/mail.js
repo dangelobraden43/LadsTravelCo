@@ -109,15 +109,19 @@ export function founderText({ name, email, destination, dates, party, budget, st
  * is what Stripe charged, printed from Stripe's own figure; Stripe sends its own
  * receipt too when the dashboard has receipts on, so this one is about what
  * happens next, not the money. */
-export function orderText({ name, product, label }) {
+export function orderText({ name, product, label, hasRequest }) {
   const first = (name || '').trim().split(/\s+/)[0] || 'there'
   return [
     `Hi ${first},`,
     '',
     `Thank you. Your payment of ${label} for ${product} has gone through.`,
     '',
-    'A founder has been told and will be in touch from this address with what you',
-    'bought and anything we need from you to finish it. Reply here with any question.',
+    ...(hasRequest
+      ? ['We have your trip request. If you have not finished the detailed questions, the', 'link in your first email from us picks up where you left off.']
+      : ['Next, tell us about the trip. It takes a couple of minutes:', `  ${SITE_ORIGIN}/plan-your-trip?ordered=1`]),
+    '',
+    'A founder will email you with any questions, and again on the day the research',
+    'starts. Would you rather talk it through? Reply and ask for a call.',
     '',
     'Brady and Dawson',
     'The Lads Travel Co.',

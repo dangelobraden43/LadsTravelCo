@@ -32,7 +32,7 @@ export const CLUB = [
   {
     key: 'club-six-trips',
     name: 'Six trips',
-    summary: 'A year of six plans, each up to two weeks, with a planning call at the start.',
+    summary: 'A year of six plans, each up to two weeks, with a planning session at the start.',
   },
 ]
 

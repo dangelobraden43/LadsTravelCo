@@ -28,7 +28,7 @@ export function PlanCard({ plan, item, source, eyebrow }) {
             <span className="pc-price-amount">{item.label}</span>
             {item.interval && <span className="pc-price-interval">per {item.interval}</span>}
           </div>
-          {plan.from && <p className="pc-fine">Quoted per trip after the call.</p>}
+          {plan.from && <p className="pc-fine">Quoted per trip once we have your details.</p>}
           {plan.from ? (
             /* Quoted per trip, so nobody is charged the starting price before the
              * quote. A founder sends the /checkout link with the proposal. */

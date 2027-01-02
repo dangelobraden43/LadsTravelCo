@@ -12,29 +12,23 @@ No price beyond "as shown at checkout".
 
 ## Version A: a buyer you have not spoken to
 
-**Subject:** Your plan with The Lads Travel Co.: next step, a short call
+**Subject:** Your plan with The Lads Travel Co.: next step
 
 Hi <first name or "there">,
 
 Thank you. Your payment for <product name> has gone through, at the price shown at
 checkout.
 
-Next is a twenty-minute call so we can get the detail right before we start the research.
-Would any of these work?
+If you have not told us about the trip yet, this is where we start. It takes a couple of
+minutes, and the longer questions after it make the plan sharper:
 
-- <day, date, time and time zone>
-- <day, date, time and time zone>
-- <day, date, time and time zone>
+https://www.ladstravel.com/plan-your-trip?ordered=1
 
-If none do, send a couple of times that suit you.
+<Or, if their request is linked: "Two things we need from you: <question>, <question>.">
 
-If you have ten minutes before then, this saves us both a lot of questions on the call:
-
-https://www.ladstravel.com/plan-your-trip
-
-On the call we will agree the date your plan arrives. After that: a private link with the
-source beside every fact, one round of changes, and a re-check ten days before you leave.
-You book everything yourself.
+Once we have that, I will propose a delivery date, and I will email you on the day we start
+the research. You can cancel for a full refund until then. If you would rather talk it
+through, say so and we will set up a call.
 
 <first name of founder>
 The Lads Travel Co.
@@ -57,6 +51,25 @@ before <departure date>.
 Delete otherwise.>
 
 Reply here with anything that changes in the meantime.
+
+<first name of founder>
+The Lads Travel Co.
+
+---
+
+## Version C: the day the research starts (always send it)
+
+The full refund ends with this email, so it goes out before any research does.
+
+**Subject:** We start your <destination> plan today
+
+Hi <first name>,
+
+We are starting the research on your <destination> trip today. Your plan arrives by
+<delivery date> on a private link.
+
+From today a cancellation is refunded less the work already done, as set out here:
+https://www.ladstravel.com/refunds
 
 <first name of founder>
 The Lads Travel Co.
